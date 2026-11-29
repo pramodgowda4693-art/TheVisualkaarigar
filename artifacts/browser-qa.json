@@ -1,0 +1,626 @@
+{
+  "checks": [
+    {
+      "name": "Default light theme",
+      "pass": true
+    },
+    {
+      "name": "Home 320×568",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "scroll": 320,
+        "broken": [],
+        "h1": 300,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 375×812",
+      "pass": true,
+      "details": {
+        "width": 375,
+        "scroll": 375,
+        "broken": [],
+        "h1": 351,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 390×844",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "scroll": 390,
+        "broken": [],
+        "h1": 366,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 430×932",
+      "pass": true,
+      "details": {
+        "width": 430,
+        "scroll": 430,
+        "broken": [],
+        "h1": 406,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 768×1024",
+      "pass": true,
+      "details": {
+        "width": 768,
+        "scroll": 760,
+        "broken": [],
+        "h1": 721.609375,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 1024×768",
+      "pass": true,
+      "details": {
+        "width": 1024,
+        "scroll": 1016,
+        "broken": [],
+        "h1": 544.96875,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 1280×800",
+      "pass": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1272,
+        "broken": [],
+        "h1": 676.6875,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 1440×900",
+      "pass": true,
+      "details": {
+        "width": 1440,
+        "scroll": 1432,
+        "broken": [],
+        "h1": 766.078125,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 1920×1080",
+      "pass": true,
+      "details": {
+        "width": 1920,
+        "scroll": 1912,
+        "broken": [],
+        "h1": 1013.90625,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Home 844×390",
+      "pass": true,
+      "details": {
+        "width": 844,
+        "scroll": 836,
+        "broken": [],
+        "h1": 793.8125,
+        "gradient": 0
+      }
+    },
+    {
+      "name": "Motion 0",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-456.508px, 83.559px) rotate(-10deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-232.046px, 21.0618px) rotate(-5deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(232.046px, 21.0618px) rotate(5deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(456.508px, 83.559px) rotate(10deg) scale(1)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0.25",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-475.578px, -19.8798px) rotate(5.98143deg) scale(0.930081)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-237.793px, 44.9722px) rotate(2.99072deg) scale(0.930081)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0px, -19.9768px) rotate(0deg) scale(0.930081)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(237.793px, 44.9722px) rotate(-2.99072deg) scale(0.930081)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(475.578px, -19.8798px) rotate(-5.98143deg) scale(0.930081)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0.45",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-24.3982px, 17.9665px) rotate(-13.9824deg) scale(0.999938)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-12.1991px, 9.03174px) rotate(-6.99118deg) scale(0.999938)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0px, -0.017634px) rotate(0deg) scale(0.999938)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(12.1991px, 9.03174px) rotate(6.99118deg) scale(0.999938)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(24.3982px, 17.9665px) rotate(13.9824deg) scale(0.999938)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0.68",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-550.896px, 123.801px) rotate(-15.9982deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-332.33px, 43.6295px) rotate(-9.99733deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-102.903px, 4.1183px) rotate(-3.99644deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(129.888px, 6.5747px) rotate(2.00444deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(358.434px, 50.9027px) rotate(8.00533deg) scale(1)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0.9",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-173.155px, 38.9091px) rotate(-5.02477deg) scale(1)",
+          "opacity": "0.314048"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-104.457px, 13.7114px) rotate(-3.14048deg) scale(1)",
+          "opacity": "0.314048"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-32.3451px, 1.29449px) rotate(-1.25619deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(40.824px, 2.06409px) rotate(0.628096deg) scale(1)",
+          "opacity": "0.314048"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(112.659px, 15.9951px) rotate(2.51238deg) scale(1)",
+          "opacity": "0.314048"
+        }
+      ]
+    },
+    {
+      "name": "Motion 1",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-0.555044px, 0.124722px) rotate(-0.0161068deg) scale(1)",
+          "opacity": "0.00100667"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-0.334835px, 0.0439517px) rotate(-0.0100667deg) scale(1)",
+          "opacity": "0.00100667"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-0.103681px, 0.00414947px) rotate(-0.0040267deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0.130861px, 0.00661641px) rotate(0.00201335deg) scale(1)",
+          "opacity": "0.00100667"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0.361126px, 0.0512719px) rotate(0.00805339deg) scale(1)",
+          "opacity": "0.00100667"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0.45",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-25.5756px, 18.3164px) rotate(-14.006deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-12.9579px, 9.10356px) rotate(-7.00896deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-0.307722px, 0.0123155px) rotate(-0.0119511deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(12.3525px, 8.99275px) rotate(6.98506deg) scale(1)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(25.0001px, 18.0984px) rotate(13.9821deg) scale(1)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Motion 0",
+      "pass": true,
+      "details": [
+        {
+          "transform": "translate(-50%, -50%) translate(-456.534px, 83.4202px) rotate(-9.97856deg) scale(0.999906)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(-232.054px, 21.0939px) rotate(-4.98928deg) scale(0.999906)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(0px, -0.0268031px) rotate(0deg) scale(0.999906)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(232.054px, 21.0939px) rotate(4.98928deg) scale(0.999906)",
+          "opacity": "1"
+        },
+        {
+          "transform": "translate(-50%, -50%) translate(456.534px, 83.4202px) rotate(9.97856deg) scale(0.999906)",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "name": "Header reappears on upward scroll",
+      "pass": true
+    },
+    {
+      "name": "Progressive gallery",
+      "pass": true
+    },
+    {
+      "name": "Gallery opens",
+      "pass": true
+    },
+    {
+      "name": "Lightbox locks background scrolling",
+      "pass": true
+    },
+    {
+      "name": "Gallery keyboard next",
+      "pass": true
+    },
+    {
+      "name": "Touch swipe advances photo",
+      "pass": true
+    },
+    {
+      "name": "Lightbox focus stays in dialog",
+      "pass": true
+    },
+    {
+      "name": "Escape and focus restoration",
+      "pass": true
+    },
+    {
+      "name": "Gallery load more",
+      "pass": true
+    },
+    {
+      "name": "Direct category route",
+      "pass": true
+    },
+    {
+      "name": "Honest empty collection",
+      "pass": true
+    },
+    {
+      "name": "Shareable project filters",
+      "pass": true
+    },
+    {
+      "name": "Filter survives reload",
+      "pass": true
+    },
+    {
+      "name": "/work 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/work 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services/weddings 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services/weddings 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services/food-beverage 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/services/food-beverage 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/about 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/about 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/pricing 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/pricing 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/contact 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/contact 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/book?service=weddings 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/book?service=weddings 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/work/outdoor-couple-portraits 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/work/outdoor-couple-portraits 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/privacy 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/privacy 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/terms 390",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "/terms 1440",
+      "pass": true,
+      "details": {
+        "overflow": false,
+        "broken": [],
+        "h1": 1
+      }
+    },
+    {
+      "name": "Service is preselected",
+      "pass": true
+    },
+    {
+      "name": "Invalid form focuses first error",
+      "pass": true
+    },
+    {
+      "name": "Honest prepared enquiry",
+      "pass": true
+    },
+    {
+      "name": "Instagram destination",
+      "pass": true
+    },
+    {
+      "name": "Copy enquiry or manual copy fallback",
+      "pass": true
+    },
+    {
+      "name": "Contact actions use Kartik’s number",
+      "pass": true
+    },
+    {
+      "name": "Mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "Mobile navigation",
+      "pass": true
+    },
+    {
+      "name": "Theme persists",
+      "pass": true
+    },
+    {
+      "name": "Reduced motion has no pinned stage",
+      "pass": true
+    },
+    {
+      "name": "FAQ opens with native control",
+      "pass": true
+    },
+    {
+      "name": "No runtime errors",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "consoleErrors": []
+}

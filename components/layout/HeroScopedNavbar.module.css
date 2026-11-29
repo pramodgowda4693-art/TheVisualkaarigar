@@ -1,0 +1,144 @@
+.header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 12px 0;
+  pointer-events: none;
+}
+
+.capsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  box-shadow: 0 6px 24px #11130f1a;
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 18px;
+  padding-inline: 15px 6px;
+}
+
+.content[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.content :global(.studio-brand__mark) {
+  width: 40px;
+}
+
+.content :global(.studio-brand__wordmark) {
+  width: 110px;
+}
+
+.nav, .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav a {
+  padding: 7px 9px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.nav a:hover, .nav a[aria-current="page"] {
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+}
+
+.actions :global(.studio-icon-button) {
+  width: 44px;
+  height: 44px;
+}
+
+.actions .book {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.actions :is(.menu, .call) {
+  display: none;
+}
+
+.expand {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.expand:disabled {
+  pointer-events: none;
+}
+
+.capsule :focus-visible {
+  outline-offset: -3px;
+}
+
+:global(body:has([data-story-dark="true"])) .capsule {
+  color: #f7f5ee;
+  border-color: #ffffff50;
+  background: #151812ed;
+}
+
+:global(body:has([data-story-dark="true"])) .content :global(.studio-brand img) {
+  filter: brightness(0) invert(1);
+}
+
+:global(body:has([data-story-dark="true"])) .nav a {
+  color: #f7f5ee;
+}
+
+:global(body:has([data-story-dark="true"])) .nav a:is(:hover, [aria-current="page"]) {
+  background: #ffffff20;
+}
+
+:global(body:has([data-story-dark="true"])) .actions :global(.studio-icon-button) {
+  border-color: #ffffff59;
+}
+
+:global(body:has([data-story-dark="true"])) .book {
+  color: #20231b;
+  background: #d5dcc1;
+}
+
+@media (max-width: 1199px) {
+  .nav { display: none; }
+  .actions .menu { display: inline-flex; }
+}
+
+@media (max-width: 599px) {
+  .content { gap: 12px; padding-inline-start: 10px; }
+  .actions { gap: 4px; }
+  .actions .book { display: none; }
+  .actions .call { display: inline-flex; }
+}
+
+@media (max-width: 359px) {
+  .content :global(.studio-brand__wordmark) { width: 75px; }
+}
+
+@media (max-width: 319px) {
+  .content :global(.studio-brand__wordmark) { display: none; }
+}

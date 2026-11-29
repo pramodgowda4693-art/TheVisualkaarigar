@@ -1,0 +1,1128 @@
+﻿[
+    {
+        "id":  "img007",
+        "project":  "live-vocal-performance",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist sings into a handheld microphone beneath warm draped lights",
+        "width":  1620,
+        "height":  2160,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/8c9c9bd1-88bb-405b-9ae7-418ac24cdd56_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/live-vocal-performance/performance.webp",
+        "thumbnailPath":  "/media/thumbs/live-vocal-performance--performance.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  47,
+                           "y":  16
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "img008",
+        "project":  "live-vocal-performance",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Two photographs of a vocalist performing beneath fabric canopies and string lights",
+        "width":  1620,
+        "height":  2160,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/c2a2ee7b-6349-4c7a-aa99-4f2eee73b632_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/live-vocal-performance/photo-essay.webp",
+        "thumbnailPath":  "/media/thumbs/live-vocal-performance--photo-essay.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/couple-portrait.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "A couple in soft neutral clothing lean together against a pale wall",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/e414dab9-8aca-4a4e-8902-e8f4bd033785_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/couple-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--couple-portrait.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  38
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/walking-together.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "The couple move hand in hand outdoors",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/51777714-431c-4f06-9176-228825aa00eb_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/walking-together.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--walking-together.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/portrait-through-greenery.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "The couple touch foreheads through soft foreground greenery",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/portrait-through-greenery.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--portrait-through-greenery.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/shared-laughter.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "A close portrait of the couple laughing together",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/shared-laughter.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--shared-laughter.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/hands-and-fabric.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "A detail of the couple holding hands",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/ff6f4d66-fdb4-4853-bec5-0bf738df6d21_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/hands-and-fabric.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--hands-and-fabric.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "outdoor-couple-portraits/playful-run.jpg",
+        "project":  "outdoor-couple-portraits",
+        "category":  [
+                         "weddings"
+                     ],
+        "alt":  "The couple run hand in hand along an outdoor path",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/outdoor-couple-portraits/playful-run.webp",
+        "thumbnailPath":  "/media/thumbs/outdoor-couple-portraits--playful-run.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/group-cheering.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "Guests cheer and throw their arms in the air at an indoor gathering",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/5a4bf311-978b-4099-8a67-64d13373c6ad_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/group-cheering.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--group-cheering.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  30
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/singing-in-red.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "A guest in red sings into a microphone",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/053407f7-617e-4552-bf7f-a608790be777_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/singing-in-red.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--singing-in-red.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/dancing-together.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "Two guests smile together in a warmly lit room",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/d04b53f7-bb73-4072-acff-a424a5235bd8_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/dancing-together.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--dancing-together.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/sunglasses-portrait.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "A smiling guest in sunglasses poses at the gathering",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/e02023a8-80d8-4d68-9aec-a7c84535bc2b_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/sunglasses-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--sunglasses-portrait.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/crowd-moments.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "A three-image sequence of guests singing and dancing",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/740f6e86-6713-4545-9fa0-3df2128e821e_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/crowd-moments.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--crowd-moments.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "celebration-in-song/dance-floor.jpg",
+        "project":  "celebration-in-song",
+        "category":  [
+                         "celebrations",
+                         "parties"
+                     ],
+        "alt":  "A guest smiles with arms outstretched on the dance floor",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/f2a41ea5-17fd-42c2-8429-8928eeef505c_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/celebration-in-song/dance-floor.webp",
+        "thumbnailPath":  "/media/thumbs/celebration-in-song--dance-floor.webp",
+        "featured":  true,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/portrait-on-stone-steps.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "A woman in an ivory and gold sari stands beside stone steps",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/portraits-in-ivory/portrait-on-stone-steps.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--portrait-on-stone-steps.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  24
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/seated-portrait.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "A woman rests an arm on a stone ledge beside pink flowers",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/c5d77419-c8a0-41cf-81ef-d72c56c8e62c_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/portraits-in-ivory/seated-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--seated-portrait.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/portrait-by-the-water.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "An ivory-clad woman holds flowers above green water",
+        "width":  1261,
+        "height":  1680,
+        "aspectRatio":  0.7505952380952381,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/portraits-in-ivory/portrait-by-the-water.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--portrait-by-the-water.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/flowers-and-fabric.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "A close-up of a brass bowl, pink flowers and ivory fabric",
+        "width":  1261,
+        "height":  1680,
+        "aspectRatio":  0.7505952380952381,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/portraits-in-ivory/flowers-and-fabric.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--flowers-and-fabric.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/flower-close-up.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "A woman holds pale pink flowers near her face",
+        "width":  1261,
+        "height":  1680,
+        "aspectRatio":  0.7505952380952381,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/portraits-in-ivory/flower-close-up.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--flower-close-up.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "portraits-in-ivory/portrait-in-motion.jpg",
+        "project":  "portraits-in-ivory",
+        "category":  [
+                         "portraits"
+                     ],
+        "alt":  "A woman lifts a hand as gold-edged fabric moves around her",
+        "width":  1261,
+        "height":  1680,
+        "aspectRatio":  0.7505952380952381,
+        "originalPath":  null,
+        "optimizedPath":  "/media/projects/portraits-in-ivory/portrait-in-motion.webp",
+        "thumbnailPath":  "/media/thumbs/portraits-in-ivory--portrait-in-motion.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-ceremony/garland-portrait.jpg",
+        "project":  "family-ceremony",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "A baby wearing a flower garland looks toward the camera",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/cefb8363-0ec6-416e-b592-9531126360a7_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-ceremony/garland-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/family-ceremony--garland-portrait.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  30
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-ceremony/decorated-cradle.jpg",
+        "project":  "family-ceremony",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "A baby lies in a cradle dressed with flowers",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/b360e068-7c3b-45b7-a4ab-c7cfd6230177_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-ceremony/decorated-cradle.webp",
+        "thumbnailPath":  "/media/thumbs/family-ceremony--decorated-cradle.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-ceremony/family-member-at-ceremony.jpg",
+        "project":  "family-ceremony",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "A woman in a deep pink sari smiles at the gathering",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/b9ce5241-0c85-4656-8d26-14956d6d86e5_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-ceremony/family-member-at-ceremony.webp",
+        "thumbnailPath":  "/media/thumbs/family-ceremony--family-member-at-ceremony.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-ceremony/ceremony-moments.jpg",
+        "project":  "family-ceremony",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "Two photographs show the decorated cradle and family members nearby",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/76571592-6c2e-4444-a130-ad9edb6b7396_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-ceremony/ceremony-moments.webp",
+        "thumbnailPath":  "/media/thumbs/family-ceremony--ceremony-moments.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-ceremony/family-together.jpg",
+        "project":  "family-ceremony",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "A collage of family members interacting with the baby outdoors",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/fa75e9e8-1a96-45a4-9021-a3b20296be7f_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-ceremony/family-together.webp",
+        "thumbnailPath":  "/media/thumbs/family-ceremony--family-together.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/crowd-and-city-lights.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A performer raises an arm toward an outdoor crowd against the city skyline after dark",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/fcc32372-5881-4b55-9e8e-ff64436c1648_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/crowd-and-city-lights.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--crowd-and-city-lights.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  52
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/dusk-from-the-decks.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A view from the decks over the festival crowd at dusk",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/1d0af524-e2b8-4ecf-b2ab-d4a9a67f12e2_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/dusk-from-the-decks.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--dusk-from-the-decks.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/green-lasers.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Green laser lines sweep across the silhouetted audience",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/014ce9ce-3b36-478a-ae34-cf0d50fd8f03_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/green-lasers.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--green-lasers.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/orange-smoke.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Bright orange smoke columns frame the outdoor stage",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/a6931963-4191-4734-afb7-5a546bb238ac_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/orange-smoke.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--orange-smoke.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/red-lasers-and-smoke.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Red laser beams and smoke spread over the stage",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/c4f1e856-a488-4a8b-b4df-a71050ad4b2b_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/red-lasers-and-smoke.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--red-lasers-and-smoke.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "festival-after-dark/pyrotechnics-and-crowd.jpg",
+        "project":  "festival-after-dark",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Silhouetted hands rise in front of flame effects at the stage",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/2a16a76b-3630-4dbe-8f59-501cce83e3e8_rw_3840.jpg",
+        "optimizedPath":  "/media/projects/festival-after-dark/pyrotechnics-and-crowd.webp",
+        "thumbnailPath":  "/media/thumbs/festival-after-dark--pyrotechnics-and-crowd.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-portraits/family-with-baby.jpg",
+        "project":  "family-portraits",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "Two adults cradle a baby in soft natural light",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/dfa75bbf-daa0-420b-8793-7e0e814753bc_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-portraits/family-with-baby.webp",
+        "thumbnailPath":  "/media/thumbs/family-portraits--family-with-baby.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  24
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-portraits/outdoor-baby-portrait.jpg",
+        "project":  "family-portraits",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "An adult cradles a baby beside garden greenery",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/c820451b-3c4e-4d1a-b9db-216a3781d4f0_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-portraits/outdoor-baby-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/family-portraits--outdoor-baby-portrait.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-portraits/small-hand-detail.jpg",
+        "project":  "family-portraits",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "A close-up of the baby\u0027s hand and white clothing",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/51e2c22a-1167-4686-9830-5099237e7bc4_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/family-portraits/small-hand-detail.webp",
+        "thumbnailPath":  "/media/thumbs/family-portraits--small-hand-detail.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "family-portraits/family-diptych.jpg",
+        "project":  "family-portraits",
+        "category":  [
+                         "celebrations"
+                     ],
+        "alt":  "Two framed photographs of the family with the baby",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/28cdc891-9772-4240-ab53-94b178d1cabe_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/family-portraits/family-diptych.webp",
+        "thumbnailPath":  "/media/thumbs/family-portraits--family-diptych.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/performers-under-stage-truss.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Two vocalists perform beneath a steel stage truss and blue lights",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/cc39f2c9-5ae0-4527-be17-532cce4a5325_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/performers-under-stage-truss.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--performers-under-stage-truss.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  48
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/performers-facing-crowd.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Two vocalists raise their arms toward the crowd at an outdoor show",
+        "width":  1680,
+        "height":  1260,
+        "aspectRatio":  1.3333333333333333,
+        "originalPath":  "images/a5c84c1c-7ab4-44df-aa9d-d43e36ae9cdb_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/performers-facing-crowd.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--performers-facing-crowd.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/raised-microphone.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist in black and red raises a microphone above the stage",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/42cfdb23-386b-40ac-8153-61fb2352c6de_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/raised-microphone.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--raised-microphone.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/backlit-vocalist.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist reaches upward in a bright wash of stage light",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/5ef5ec6b-6ada-42ea-a87b-0ccec801f945_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/backlit-vocalist.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--backlit-vocalist.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/blue-stage-light.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist sings beneath a wash of blue light",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/cd7c1a84-7a9f-4031-bdf0-b73e939f097c_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/blue-stage-light.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--blue-stage-light.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "open-air-live-set/views-from-the-stage.jpg",
+        "project":  "open-air-live-set",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Three photographs from the stage looking out toward the audience",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/ce5a8a71-8d4c-41c7-90ed-a85496a25e5f_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/open-air-live-set/views-from-the-stage.webp",
+        "thumbnailPath":  "/media/thumbs/open-air-live-set--views-from-the-stage.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "classical-music-on-stage/flute-on-stage.jpg",
+        "project":  "classical-music-on-stage",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A flautist performs on a stage lit in warm amber and green",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/def88736-832d-452a-b1ae-39d61aff7f1b_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/classical-music-on-stage/flute-on-stage.webp",
+        "thumbnailPath":  "/media/thumbs/classical-music-on-stage--flute-on-stage.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  35
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "classical-music-on-stage/seated-string-player.jpg",
+        "project":  "classical-music-on-stage",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A seated musician plays a string instrument against a blue stage backdrop",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/356b8dcb-dc68-4d4e-bf38-42d9d209c5e5_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/classical-music-on-stage/seated-string-player.webp",
+        "thumbnailPath":  "/media/thumbs/classical-music-on-stage--seated-string-player.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "classical-music-on-stage/musicians-in-ochre.jpg",
+        "project":  "classical-music-on-stage",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Two musicians in ochre clothing perform side by side",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/800fbfea-251c-4650-ac37-937c7ecc797f_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/classical-music-on-stage/musicians-in-ochre.webp",
+        "thumbnailPath":  "/media/thumbs/classical-music-on-stage--musicians-in-ochre.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "classical-music-on-stage/percussion-on-stage.jpg",
+        "project":  "classical-music-on-stage",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A seated musician performs beside a stage microphone",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/eb2d091b-cb94-4692-b733-49fac1fcc0a0_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/classical-music-on-stage/percussion-on-stage.webp",
+        "thumbnailPath":  "/media/thumbs/classical-music-on-stage--percussion-on-stage.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "classical-music-on-stage/musicians-and-audience.jpg",
+        "project":  "classical-music-on-stage",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A photo sequence showing the performers and the audience in the hall",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/b785744b-0cc2-42c2-9a8e-f0873d7c67c9_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/classical-music-on-stage/musicians-and-audience.webp",
+        "thumbnailPath":  "/media/thumbs/classical-music-on-stage--musicians-and-audience.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "the-yellow-diary-live/spotlit-guitarist.jpg",
+        "project":  "the-yellow-diary-live",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist photographed from below beneath bright white spotlights",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/ec01ca22-f383-4547-beb9-db395c68f878_rw_1920.png",
+        "optimizedPath":  "/media/projects/the-yellow-diary-live/spotlit-guitarist.webp",
+        "thumbnailPath":  "/media/thumbs/the-yellow-diary-live--spotlit-guitarist.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  33
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "the-yellow-diary-live/yellow-diary-stage.jpg",
+        "project":  "the-yellow-diary-live",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A performer stands beneath The Yellow Diary logo and purple stage lights",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/f4119c43-8d91-430d-b2af-c881fbf1ef77_rw_1920 (1).png",
+        "optimizedPath":  "/media/projects/the-yellow-diary-live/yellow-diary-stage.webp",
+        "thumbnailPath":  "/media/thumbs/the-yellow-diary-live--yellow-diary-stage.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "the-yellow-diary-live/blue-lit-duo.jpg",
+        "project":  "the-yellow-diary-live",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "Two performers share the stage under deep blue lighting",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/2f572707-5638-4bf3-a008-986d6c895091_rw_1920.png",
+        "optimizedPath":  "/media/projects/the-yellow-diary-live/blue-lit-duo.webp",
+        "thumbnailPath":  "/media/thumbs/the-yellow-diary-live--blue-lit-duo.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "the-yellow-diary-live/smoke-and-spotlight.jpg",
+        "project":  "the-yellow-diary-live",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist at the microphone appears in silhouette against lit stage haze",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/5538732b-b467-479b-8092-31254e022c2e_rw_1920.png",
+        "optimizedPath":  "/media/projects/the-yellow-diary-live/smoke-and-spotlight.webp",
+        "thumbnailPath":  "/media/thumbs/the-yellow-diary-live--smoke-and-spotlight.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "the-yellow-diary-live/green-beams.jpg",
+        "project":  "the-yellow-diary-live",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A performer stretches both arms wide beneath green beams",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/16e31918-040e-4a92-93ac-c4729d6afada_rw_1920.png",
+        "optimizedPath":  "/media/projects/the-yellow-diary-live/green-beams.webp",
+        "thumbnailPath":  "/media/thumbs/the-yellow-diary-live--green-beams.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "live-music-in-colour/magenta-vocals.jpg",
+        "project":  "live-music-in-colour",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A vocalist wearing a purple drape sings into a microphone under pink stage lighting",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/0671f8a8-20e5-4ea3-8fee-e6633e289490_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/live-music-in-colour/magenta-vocals.webp",
+        "thumbnailPath":  "/media/thumbs/live-music-in-colour--magenta-vocals.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  49,
+                           "y":  29
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "live-music-in-colour/guitar-in-magenta.jpg",
+        "project":  "live-music-in-colour",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A musician plays electric guitar in a wash of magenta light",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/5cd35e02-48e2-42ee-bc2b-b9bf165a9ac1_rw_1920 (1).jpg",
+        "optimizedPath":  "/media/projects/live-music-in-colour/guitar-in-magenta.webp",
+        "thumbnailPath":  "/media/thumbs/live-music-in-colour--guitar-in-magenta.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "live-music-in-colour/red-lit-audience.jpg",
+        "project":  "live-music-in-colour",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A two-image composition of the audience and stage under red lighting",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/4be2e14b-e380-4159-8734-f05c8f4caa57_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/live-music-in-colour/red-lit-audience.webp",
+        "thumbnailPath":  "/media/thumbs/live-music-in-colour--red-lit-audience.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "live-music-in-colour/purple-stage-portrait.jpg",
+        "project":  "live-music-in-colour",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A guitarist sings at a microphone against a violet stage backdrop",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/423e27a4-4521-49f4-a279-8a7b07e9f733_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/live-music-in-colour/purple-stage-portrait.webp",
+        "thumbnailPath":  "/media/thumbs/live-music-in-colour--purple-stage-portrait.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    },
+    {
+        "id":  "live-music-in-colour/bassist-in-the-spotlight.jpg",
+        "project":  "live-music-in-colour",
+        "category":  [
+                         "live-concerts"
+                     ],
+        "alt":  "A bassist plays a pale electric instrument under pink light",
+        "width":  1260,
+        "height":  1680,
+        "aspectRatio":  0.75,
+        "originalPath":  "images/10ac01f1-3cce-487f-8caf-d9382cb29140_rw_1920.jpg",
+        "optimizedPath":  "/media/projects/live-music-in-colour/bassist-in-the-spotlight.webp",
+        "thumbnailPath":  "/media/thumbs/live-music-in-colour--bassist-in-the-spotlight.webp",
+        "featured":  false,
+        "focalPoint":  {
+                           "x":  50,
+                           "y":  50
+                       },
+        "classificationConfidence":  "visually reviewed; project and occasion names are descriptive"
+    }
+]
