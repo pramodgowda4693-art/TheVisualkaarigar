@@ -95,9 +95,9 @@ export function HeroScopedNavbar() {
               ))}
             </nav>
             <div className={styles.actions}>
-              <a className={`studio-button studio-button--gold ${styles.book}`} href={siteConfig.contact.phoneHref}>
-                Let’s talk
-              </a>
+              <Link className={`studio-button studio-button--gold ${styles.book}`} href="/book" aria-current={pathname === "/book" ? "page" : undefined}>
+                Book a Shoot
+              </Link>
               <ThemeToggle />
               <a className={`studio-icon-button ${styles.call}`} href={siteConfig.contact.phoneHref} aria-label={`Call founder ${siteConfig.contact.founder}`}>
                 <Phone size={17} aria-hidden="true" />

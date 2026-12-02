@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { navLinks, siteConfig } from "@/content/site";
+import { workCategories } from "@/content/work-categories";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -15,7 +16,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
     const menu = dialog.current;
     if (!menu || !isOpen) return;
 
-    const desktop = window.matchMedia("(min-width: 1200px)");
+    const desktop = window.matchMedia("(min-width: 820px)");
     const closeOnDesktop = () => {
       if (desktop.matches) menu.close();
     };
@@ -49,8 +50,18 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
           </Link>
         ))}
       </nav>
-      <div className="mobile-services"><Link href="/services/weddings" onClick={close}>Weddings</Link><Link href="/services/corporate-events" onClick={close}>Corporate</Link><Link href="/services/celebrations" onClick={close}>Celebrations</Link><Link href="/services/live-concerts" onClick={close}>Live events</Link></div>
-      <a className="studio-button studio-button--gold" href={siteConfig.contact.phoneHref}>Call Kartik · {siteConfig.contact.displayPhone}</a>
+      <nav className="mobile-services" aria-label="Work categories">
+        {workCategories.map(category => (
+          <Link href={`/work/${category.slug}`} key={category.slug} onClick={close} aria-current={pathname === `/work/${category.slug}` ? "page" : undefined}>{category.label}</Link>
+        ))}
+      </nav>
+      <Link className="studio-button studio-button--gold" href="/book" onClick={close}>Book a Shoot</Link>
+      <div className="mobile-services mobile-useful-links">
+        <Link href="/gallery" onClick={close}>Gallery</Link>
+        <Link href="/pricing" onClick={close}>Pricing</Link>
+        <Link href="/about#faq" onClick={close}>FAQs</Link>
+        <a href={siteConfig.contact.phoneHref}>Call Kartik</a>
+      </div>
       <div className="studio-actions"><a href={siteConfig.social.instagram} target="_blank" rel="noreferrer">Instagram</a><ThemeToggle /></div>
     </dialog>
   );

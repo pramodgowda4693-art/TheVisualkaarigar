@@ -11,6 +11,7 @@ const desktopScatter = [[.08, .51, -20], [.2, .88, -12], [.8, .85, 14], [.37, 1.
 const mobileScatter = [[.02, .63, -20], [.39, .77, -10], [.97, .63, 16], [.19, .99, -14], [.78, .98, 9], [.52, 1.35, 0]];
 const cardArrival = [.63, .7, .6, .8, .86, .53];
 const planeWaypoints = [[0, -.06, .68], [.24, .13, .63], [.48, .33, .43], [.64, .39, .36], [.79, .32, .33], [1, 0, 0]];
+const introEnd = 5.4;
 
 function interpolatePose(a: Pose, b: Pose, t: number): Pose {
   return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t), mix(a[3], b[3], t)];
@@ -53,13 +54,13 @@ export function animateStudioHero(root: HTMLDivElement) {
   const manifesto = element("manifesto");
   const track = element("track");
   const headline = element("headline");
+  const letters = Array.from(headline.querySelectorAll<HTMLElement>("[data-hero-letter]"));
   const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-story-card]"));
   const items = Array.from(root.querySelectorAll<HTMLElement>("[data-story-item]"));
-  const letters = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-letter]"));
   const iconRow = root.querySelector<HTMLElement>("[data-hero-icons]")!;
   const icons = Array.from(iconRow.children) as HTMLElement[];
   const plane = root.querySelector<HTMLElement>("[data-hero-plane]")!;
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const staticLayout = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 600px)");
 
   let frame = 0;
   let lastTime = 0;
@@ -71,6 +72,7 @@ export function animateStudioHero(root: HTMLDivElement) {
   let w = 0, h = 0, cardWidth = 0, navHeight = 0;
   let sequenceTop = 0, sequenceDistance = 1, manifestoTop = 0, manifestoDistance = 1, trackWidth = 0;
   let iconWidth = 0, iconStep = 0, iconX = 0, iconY = 0;
+  let headlineLeft = 0, headlineWidth = 0;
   let mobile = false;
   let needsMeasure = true;
 
@@ -88,11 +90,17 @@ export function animateStudioHero(root: HTMLDivElement) {
     iconWidth = icons[0].offsetWidth;
     iconStep = icons[1].offsetLeft - icons[0].offsetLeft;
     iconX = (w - (icons.length - 1) * iconStep) / 2;
-    iconY = iconRow.offsetTop + iconRow.offsetHeight / 2;
+    const openingRect = opening.getBoundingClientRect();
+    const titleRect = headline.getBoundingClientRect();
+    const firstLine = headline.firstElementChild!.getBoundingClientRect();
+    headlineLeft = titleRect.left - openingRect.left;
+    headlineWidth = titleRect.width;
+    iconY = firstLine.top - openingRect.top + firstLine.height / 2;
+    iconRow.style.top = `${iconY - iconWidth / 2}px`;
     needsMeasure = false;
   };
 
-  const showHeadline = () => {
+  const finishIntro = () => {
     letters.forEach(letter => letter.style.removeProperty("clip-path"));
     iconRow.style.visibility = "hidden";
     plane.style.visibility = "hidden";
@@ -110,17 +118,18 @@ export function animateStudioHero(root: HTMLDivElement) {
       plane.style.opacity = String(1 - fade);
       plane.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${angle}deg) scale(${1 - .4 * fade})`;
     }
-    const morph = Math.max(0, (t - 1.87) / .195);
+    const reveal = range(t, 1.87, 5.26);
     letters.forEach((letter, i) => {
-      const wipe = range(morph - i, .25, .88);
+      const wipe = range(reveal * letters.length - i, .15, .92);
       letter.style.clipPath = `inset(-15% ${(1 - wipe) * 100}% -20% 0)`;
     });
+    const morph = reveal * 17;
     iconRow.style.visibility = t >= 1.27 ? "visible" : "hidden";
     icons.forEach((icon, i) => {
       const arrive = range(t, 1.27 + i * .065, 1.61 + i * .065);
       const consume = range(morph, i * 2.4, i * 2.4 + 1.55);
       const glide = ease(range(morph, 0, 12));
-      const textEdge = headline.offsetLeft + headline.offsetWidth - (1 - glide) * headline.offsetWidth * .54;
+      const textEdge = headlineLeft + headlineWidth * (.46 + .54 * glide);
       const x = mix(iconX + i * iconStep, Math.min(w - iconWidth / 2, textEdge + i * iconWidth * .34), glide);
       icon.style.opacity = String(clamp(arrive * 2.5) * (1 - consume));
       icon.style.transform = `translateX(${x - iconWidth / 2 - i * iconStep}px) rotate(${-80 * consume}deg) scale(${backOut(arrive)}, ${backOut(arrive) * (1 - consume * .86)})`;
@@ -141,7 +150,7 @@ export function animateStudioHero(root: HTMLDivElement) {
       return interpolatePose(pile, arc, ease(range(p, .31, .41)));
     }
     if (i >= 6) return [pile[0], pile[1], pile[2], ease(range(p, .21 + (i - 6) * .009, .31))];
-    const fan = arcPose(i - 2.5, cardWidth, w * (mobile ? 1.42 : 1), w / 2, h * (mobile ? .82 : .86));
+    const fan = arcPose(i - 2.5, cardWidth, w * (mobile ? 1.42 : 1), w / 2, h * (mobile ? .755 : .82));
     if (!introDone && p < .004) {
       const arrival = range(t, cardArrival[i], cardArrival[i] + .72);
       return interpolatePose([fan[0], h + cardWidth, 8, 1], fan, backOut(arrival));
@@ -164,11 +173,12 @@ export function animateStudioHero(root: HTMLDivElement) {
     if (!introDone && !introPlaying && !introStart) introStart = time;
     const introTime = introStart ? (time - introStart) / 1000 : 0;
     if (!introDone) {
-      if (y - sequenceTop > h * .1 || introTime >= 5.4) showHeadline();
+      if (y - sequenceTop > h * .1 || introTime >= introEnd) finishIntro();
       else paintIntro(introTime);
     }
 
-    const openingFade = 1 - ease(range(y - sequenceTop, h * .09, h * .29));
+    const openingFade = opening.contains(document.activeElement) && document.activeElement?.matches(":focus-visible")
+      ? 1 : 1 - ease(range(y - sequenceTop, h * .09, h * .29));
     opening.style.opacity = String(openingFade);
     opening.inert = openingFade < .15;
 
@@ -230,7 +240,7 @@ export function animateStudioHero(root: HTMLDivElement) {
   };
 
   function schedule() {
-    if (!frame && !motion.matches) frame = requestAnimationFrame(tick);
+    if (!frame && !staticLayout.matches) frame = requestAnimationFrame(tick);
   }
 
   const resize = () => {
@@ -253,8 +263,6 @@ export function animateStudioHero(root: HTMLDivElement) {
       if (cards.includes(node)) {
         node.style.removeProperty("transform");
         node.style.removeProperty("opacity");
-      } else if (letters.includes(node)) {
-        node.style.removeProperty("clip-path");
       } else {
         node.removeAttribute("style");
       }
@@ -268,16 +276,17 @@ export function animateStudioHero(root: HTMLDivElement) {
 
   const setup = () => {
     reset();
-    if (motion.matches) return;
+    if (staticLayout.matches) return;
     root.dataset.storyAnimated = "true";
     resize();
   };
   observer.observe(root);
+  observer.observe(headline);
   observer.observe(track);
   introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-studio-intro"] });
   window.addEventListener("resize", resize);
   window.addEventListener("scroll", schedule, { passive: true });
-  motion.addEventListener("change", setup);
+  staticLayout.addEventListener("change", setup);
   setup();
 
   return () => {
@@ -286,6 +295,6 @@ export function animateStudioHero(root: HTMLDivElement) {
     introObserver.disconnect();
     window.removeEventListener("resize", resize);
     window.removeEventListener("scroll", schedule);
-    motion.removeEventListener("change", setup);
+    staticLayout.removeEventListener("change", setup);
   };
 }

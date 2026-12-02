@@ -123,7 +123,7 @@
   background: #d5dcc1;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 819px) {
   .nav { display: none; }
   .actions .menu { display: inline-flex; }
 }

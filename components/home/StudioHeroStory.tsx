@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { animateStudioHero } from "./animateStudioHero";
 import styles from "./StudioHeroStory.module.css";
@@ -12,7 +12,7 @@ const photographs = [
   ["family-ceremony--garland-portrait", "A portrait wearing a garland at a family ceremony"],
   ["the-yellow-diary-live--spotlit-guitarist", "A guitarist playing under a bright spotlight"],
   ["portraits-in-ivory--portrait-on-stone-steps", "A portrait in an ivory sari on stone steps"],
-  ["outdoor-couple-portraits--couple-portrait", "A couple sharing a quiet moment outdoors"],
+  ["outdoor-couple-portraits--portrait-through-greenery", "A couple touch foreheads among soft foreground greenery"],
   ["live-music-in-colour--magenta-vocals", "A vocalist under magenta stage lighting"],
   ["celebration-in-song--dancing-together", "Guests dancing together at a celebration"],
   ["family-portraits--family-with-baby", "A family holding their baby"],
@@ -34,7 +34,7 @@ const pixelArt = [
 ];
 
 const pixelColors: Record<string, string> = { k: "#26291f", b: "#8a9475", w: "#f7f5ee", p: "#dbab90" };
-const headline = siteConfig.tagline;
+const headline = ["Visual Stories,", "Crafted with Intent."] as const;
 
 function PixelIcon({ pixels = 0 }: { pixels?: number }) {
   return (
@@ -46,11 +46,14 @@ function PixelIcon({ pixels = 0 }: { pixels?: number }) {
   );
 }
 
-function AnimatedWords({ text }: { text: string }) {
+function AnimatedWords({ text, wipe = false }: { text: string; wipe?: boolean }) {
   return <span aria-hidden="true">{text.split(" ").map((word, i) => (
-    <span className={styles.word} key={i}>{Array.from(word, (letter, j) => (
-      <span key={j} style={{ "--letter-order": j } as CSSProperties}>{letter}</span>
-    ))}</span>
+    <Fragment key={i}>
+      {wipe && i > 0 ? " " : null}
+      <span className={styles.word}>{Array.from(word, (letter, j) => (
+        <span key={j} data-hero-letter={wipe ? "" : undefined} style={wipe ? undefined : { "--letter-order": j } as CSSProperties}>{letter}</span>
+      ))}</span>
+    </Fragment>
   ))}</span>;
 }
 
@@ -68,13 +71,16 @@ export function StudioHeroStory() {
         <header className={styles.opening} data-story-opening>
           <div className={styles.heroCopy}>
             <p className={styles.brand}>{siteConfig.name}</p>
-            <h1 id="home-title" className={styles.headline} aria-label={headline}>
-              <span className={styles.headlineVisual} aria-hidden="true" data-story-headline>{Array.from(headline, (letter, i) => (
-                <span key={i} data-hero-letter className={i >= 11 ? styles.accent : undefined}>{letter === " " ? "\u00a0" : letter}</span>
-              ))}</span>
+            <h1 id="home-title" className={styles.headline} data-story-headline aria-label={headline.join(" ")}>
+              <AnimatedWords text={headline[0]} wipe /><br />
+              <em className={styles.accent}><AnimatedWords text={headline[1]} wipe /></em>
             </h1>
             <p className={styles.description}>{siteConfig.description}</p>
-            <Link className={styles.action} href="/work">Explore our work <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <p className={styles.location}>Based in Bengaluru. Available for assignments across locations.</p>
+            <div className={styles.heroActions}>
+              <Link className="studio-button studio-button--gold" href="/work">Explore Our Work</Link>
+              <Link className="studio-button studio-button--outline" href="/book">Book a Shoot</Link>
+            </div>
           </div>
           <div className={styles.icons} data-hero-icons aria-hidden="true">
             {pixelArt.map((_, i) => <span key={i}><PixelIcon pixels={i} /></span>)}
@@ -82,7 +88,7 @@ export function StudioHeroStory() {
           <div className={styles.plane} data-hero-plane aria-hidden="true"><PixelIcon /></div>
           <div className={styles.storyControls}>
             <span aria-hidden="true"><ArrowDown size={15} /> Scroll to explore</span>
-            <a href="#studio-overview">Skip to studio <ArrowDownRight size={15} aria-hidden="true" /></a>
+            <a href="#home-services">Skip to services</a>
           </div>
         </header>
 
@@ -90,14 +96,14 @@ export function StudioHeroStory() {
           <div className={styles.cards} aria-hidden="true">
             {photographs.map(([file, alt], i) => (
               <figure className={styles.card} data-story-card key={file} style={{ "--fan-slot": i - 2.5 } as CSSProperties}>
-                <Image src={`/media/thumbs/${file}.webp`} alt={alt} fill sizes="(max-width: 819px) 30vw, 220px" loading={i < 6 ? "eager" : "lazy"} />
+                <Image src={`/media/thumbs/${file}.webp`} alt={alt} fill sizes="(max-width: 819px) 30vw, 220px" priority={i === 2 || i === 3} loading={i === 2 || i === 3 ? undefined : "lazy"} />
               </figure>
             ))}
           </div>
           <section className={styles.process} data-story-process aria-labelledby="hero-process-title">
             <h2 id="hero-process-title">From the first <em>conversation</em><br /> to the final <em>frame.</em></h2>
             <p>Portraits, celebrations and stories told through photography and film.</p>
-            <Link className={styles.action} href="/gallery">View the gallery <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <Link className={styles.action} href="/gallery">View the gallery</Link>
           </section>
           <section className={styles.lens} data-story-lens aria-labelledby="hero-lens-title">
             <div className={styles.lensImage} data-story-lens-image>
@@ -136,7 +142,7 @@ export function StudioHeroStory() {
               <AnimatedWords text="The Visual Kaarigar." />
             </div>
           </div>
-          <a className={styles.continue} href="#studio-overview">Meet the studio <ArrowDownRight size={17} aria-hidden="true" /></a>
+          <a className={styles.continue} href="#home-services">What we capture</a>
         </div>
       </section>
     </div>

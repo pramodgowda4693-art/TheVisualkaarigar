@@ -1,12 +1,27 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FAQPreview } from "@/components/home/FAQPreview";
 import { StudioStory } from "@/components/home/StudioStory";
+import { StudioExperience } from "@/components/home/StudioExperience";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { siteConfig } from "@/content/site";
 export const metadata: Metadata = { title: "The Studio & Kartik Shigli", description: "Meet Team TVK, led by founder Kartik Shigli. Four perspectives, one creative vision.", alternates:{canonical:"/about"} };
 export default function AboutPage() {
-  return <><PageMasthead eyebrow="The studio" title={<>Behind every frame,<br /><em>a creative mind.</em></>} description="We pay attention. To the light, the people and the moments that pass between the moments. That is where our stories begin." photo={{src:"/media/projects/portraits-in-ivory/portrait-by-the-water.webp",alt:"A portrait in ivory beside green water and stone steps"}} />
+  return <><PageMasthead eyebrow="The Studio" title={<>Meet <em>Team TVK.</em></>} description="We’re a four-person photography and cinematography studio led by Kartik Shigli. We look for honest expressions, beautiful light and the small details that make a story yours." />
     <StudioStory showLink={false} />
-    <section className="founder-section studio-section site-shell"><div><p className="studio-kicker">A conversation with the founder</p><h2 className="studio-title">{siteConfig.contact.founder}</h2><p className="founder-role">Founder, The Visual Kaarigar</p></div><div><p>Every project begins with understanding what matters to you. Talk directly with Kartik about your ideas, the occasion and the photographs or film you want to create.</p><div className="studio-actions"><a href={siteConfig.contact.phoneHref} className="studio-button studio-button--gold">Call Kartik</a><a href={siteConfig.social.instagram} className="studio-text-link" target="_blank" rel="noreferrer">Meet TVK on Instagram</a></div></div></section><FAQPreview expanded /></>;
+    <StudioExperience />
+    <section className="studio-section site-shell founder-introduction">
+      <h2 className="studio-title">Four perspectives.<br /><em>One creative vision.</em></h2>
+      <div className="founder-copy">
+        <p>Every assignment starts with what matters to you. We work together on the creative direction, then use light, movement and perspective to capture the people and atmosphere that give the project its character.</p>
+        <p>Based in Bengaluru, we’re available for photography, cinematography and creative collaborations across locations.</p>
+        <div className="studio-actions">
+          <Link className="studio-button studio-button--gold" href="/book">Book a Shoot</Link>
+          <a className="studio-text-link" href={siteConfig.social.instagram} target="_blank" rel="noreferrer">Meet TVK on Instagram</a>
+        </div>
+      </div>
+    </section>
+    <FAQPreview expanded />
+  </>;
 }
 

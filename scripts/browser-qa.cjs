@@ -1,5 +1,5 @@
 const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'),{spawn}=require('child_process');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'out'),artifacts=path.join(root,'artifacts');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'out'),artifacts=process.env.TVK_QA_OUTPUT || path.join(root,'artifacts');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain','.xml':'application/xml'};
 const server=require('./preview.cjs').createPreviewServer();
@@ -12,6 +12,7 @@ async function viewport(width,height){await send('Emulation.setDeviceMetricsOver
 async function screenshot(name){console.log('Screenshot',name);await delay(600);const {data}=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});fs.writeFileSync(path.join(artifacts,name+'.png'),Buffer.from(data,'base64'));}
 async function click(selector){return evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);}
 async function main(){
+ fs.mkdirSync(artifacts,{recursive:true});
  await new Promise(r=>server.listen(4174,'127.0.0.1',r));console.log('QA server ready');
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'tvk-exhibition-'));
  chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--remote-debugging-port=0','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-background-networking','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
@@ -22,7 +23,8 @@ async function main(){
  const captureWidth=process.argv.includes('--mobile')?390:process.argv.includes('--tablet')?768:1440;
  const captureHeight=process.argv.includes('--mobile')?844:process.argv.includes('--tablet')?1024:900;
  const captureRoute=process.argv.find(a=>a.startsWith('--route='))?.slice(8)||'/';
- console.log('Chrome connected');await send('Page.enable');await send('Runtime.enable');await send('Log.enable');if(process.argv.includes('--reduced'))await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await viewport(captureWidth,captureHeight);await navigate(captureRoute);console.log('Page loaded');
+ console.log('Chrome connected');await send('Page.enable');await send('Runtime.enable');await send('Log.enable');await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:process.argv.includes('--reduced')?'reduce':'no-preference'}]});await viewport(captureWidth,captureHeight);
+ if(process.argv.includes('--capture')||process.argv.includes('--optimize'))await navigate(captureRoute);
  if(process.argv.includes('--capture')){
   await evaluate(`Promise.all(Array.from(document.querySelectorAll('.hero-photographs img')).map(i=>i.decode())).then(()=>document.fonts.ready)`);await delay(1000);
   console.log('Capture layout',JSON.stringify(await evaluate(`({width:innerWidth,gutter:getComputedStyle(document.documentElement).getPropertyValue('--studio-gutter'),headline:getComputedStyle(document.querySelector('h1')).fontSize,mobile:matchMedia('(max-width:599px)').matches})`)));
@@ -33,18 +35,77 @@ async function main(){
   for(const folder of ['projects','thumbs']){for(const file of fs.readdirSync(path.join(mediaDir,folder),{recursive:true}).filter(f=>f.endsWith('.jpg'))){const src='/media/'+folder+'/'+file.replaceAll('\\','/');const data=await evaluate(`(async()=>{const img=new Image();img.src=${JSON.stringify(src)};await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL('image/webp',.84).split(',')[1];})()`);const source=path.join(mediaDir,folder,file),destination=source.replace(/\.jpg$/,'.webp');fs.writeFileSync(destination,Buffer.from(data,'base64'));original+=fs.statSync(source).size;optimized+=fs.statSync(destination).size;count++;}}
   fs.writeFileSync(path.join(artifacts,'image-optimization.json'),JSON.stringify({count,originalBytes:original,webpBytes:optimized,savedPercent:Math.round((1-optimized/original)*100)},null,2));console.log('Optimized',count,'images',original,'to',optimized,'bytes');return;
  }
+ await send('Page.navigate',{url:'http://127.0.0.1:4174/'});
+ let introOpen=false;
+ for(let i=0;i<40&&!introOpen;i++){
+  await delay(100);
+  introOpen=await evaluate('document.querySelector("#studio-intro")?.open === true').catch(()=>false);
+ }
+ check('Intro opens on first visit',introOpen);
+ if(introOpen)await click('.studio-intro__skip');await delay(550);
+ check('Skip restores homepage',await evaluate('!document.querySelector("#studio-intro").open && !document.documentElement.hasAttribute("data-studio-intro")'));
+ const duringIntro=async expression=>{
+  for(let i=0;i<48;i++){
+   if(await evaluate(expression))return true;
+   await delay(100);
+  }
+  return false;
+ };
+ const visibleHeadline=`(() => {
+  const headline = document.querySelector('#home-title');
+  const letters = [...headline.querySelectorAll('[data-hero-letter]')];
+  return headline.getAttribute('aria-label') === 'Visual Stories, Crafted with Intent.' &&
+    document.querySelector('[data-hero-icons]').style.visibility === 'hidden' &&
+    letters.length > 0 && letters.every(letter => {
+      const style = getComputedStyle(letter);
+      return style.opacity === '1' && style.visibility === 'visible' && style.clipPath === 'none';
+    });
+ })()`;
+ check('Pixel plane starts the title transition',await duringIntro('document.querySelector("[data-hero-plane]").style.visibility==="visible"'));
+ check('Pixel icons give way to the headline',await duringIntro(`(() => {
+  const letters = document.querySelectorAll('[data-hero-letter]');
+  return document.querySelector('[data-hero-icons]').style.visibility === 'visible' &&
+    getComputedStyle(letters[0]).opacity === '1' && letters[0].style.clipPath.includes(' 0% ') &&
+    letters[letters.length-1].style.clipPath.includes('100%');
+ })()`));
+ check('Title transition settles on the visible headline',await duringIntro(visibleHeadline));
+ await navigate('/');
  check('Default light theme',await evaluate('!document.documentElement.classList.contains("dark")'));
- for(const [w,h] of [[320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080],[844,390]]){
+ check('Intro plays once per session',await evaluate('!document.querySelector("#studio-intro").open'));
+ for(const [w,h] of [[320,568],[360,640],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080],[844,390]]){
   await viewport(w,h);await navigate('/');
-  const layout=await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),h1:document.querySelector('h1').getBoundingClientRect().right,gradient:Array.from(document.querySelectorAll('*')).filter(e=>/gradient/.test(getComputedStyle(e).backgroundImage)).length})`);
-  check('Home '+w+'×'+h,layout.scroll<=w&&layout.broken.length===0&&layout.h1<=w&&layout.gradient===0,layout);
+  const layout=await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),h1:document.querySelector('h1').getBoundingClientRect().right,primary:document.querySelector('[data-story-opening] a[href="/work"]').getBoundingClientRect().bottom,secondary:document.querySelector('[data-story-opening] a[href="/book"]').getBoundingClientRect().bottom})`);
+  check('Home '+w+'×'+h,layout.width===w&&layout.scroll<=w&&layout.broken.length===0&&layout.h1<=w&&layout.primary<=h&&layout.secondary<=h,layout);
   if([390,1440,768].includes(w))await screenshot('home-'+w);
  }
- await viewport(1440,900);await navigate('/');console.log('Hero geometry',JSON.stringify(await evaluate(`Array.from(document.querySelectorAll('.hero-photographs>a')).map(e=>({class:e.className,bounds:e.getBoundingClientRect().toJSON(),display:getComputedStyle(e).display,opacity:getComputedStyle(e).opacity,image:{complete:e.querySelector('img').complete,width:e.querySelector('img').naturalWidth,src:e.querySelector('img').src}}))`)));
+ await viewport(1440,900);await navigate('/');
  const metrics=await evaluate(`({navigation:performance.getEntriesByType('navigation').map(x=>({domContentLoaded:x.domContentLoadedEventEnd,load:x.loadEventEnd})),resources:performance.getEntriesByType('resource').length})`);fs.writeFileSync(path.join(artifacts,'local-timing.json'),JSON.stringify(metrics,null,2));
- const story=await evaluate(`({top:document.querySelector('.scroll-story').offsetTop,height:document.querySelector('.scroll-story').offsetHeight})`);
- console.log('Responsive checks complete');for(const progress of [0,.25,.45,.68,.9,1,.45,0]){await evaluate(`window.scrollTo({top:${story.top} + (${story.height}-innerHeight)*${progress},behavior:'instant'})`);await delay(450);const bounds=await evaluate(`Array.from(document.querySelectorAll('[data-photo]')).map(e=>({transform:e.style.transform,opacity:e.style.opacity}))`);check('Motion '+progress,bounds.length===5&&bounds.every(b=>!b.transform.includes('NaN')),bounds);if(progress===.45)await screenshot('motion-stack');}console.log('Motion checks complete');
- await evaluate('window.scrollTo({top:document.body.scrollHeight,behavior:"instant"})');await delay(500);check('Header collapses on downward scroll',await evaluate('document.querySelector("header.studio-header").dataset.collapsed === "true"'));await evaluate('window.scrollBy({top:-200,behavior:"instant"})');await delay(500);check('Header expands on upward scroll',await evaluate('document.querySelector("header.studio-header").dataset.collapsed === "false"'));
+ const story=await evaluate(`({height:document.querySelector('[data-story-sequence]').offsetHeight, animated:document.querySelector('[data-site-hero]').dataset.storyAnimated === 'true'})`);
+ check('Cinematic hero animates',story.animated);
+ for(const progress of [0,.25,.45,.68,.9,1,.45,0]){
+  await evaluate(`window.scrollTo({top:(${story.height}-innerHeight)*${progress},behavior:'instant'})`);
+  await delay(450);
+  const bounds=await evaluate(`Array.from(document.querySelectorAll('[data-story-card]')).map(e=>e.style.transform)`);
+  check('Motion '+progress,bounds.length===12&&bounds.every(transform=>transform.includes('translate')&&!transform.includes('NaN')));
+  if(progress===.45)await screenshot('motion-stack');
+ }
+ await click('[data-story-opening] a[href="#home-services"]');await delay(800);
+ check('Skip goes straight to services',await evaluate('location.hash==="#home-services" && document.querySelectorAll(".work-category-card").length===4 && document.querySelector("#home-services").getBoundingClientRect().top<200'));
+ await screenshot('home-categories-1440');
+ await evaluate('window.scrollTo({top:document.body.scrollHeight,behavior:"instant"})');await delay(500);check('Header collapses on downward scroll',await evaluate('document.querySelector("header.studio-header").dataset.collapsed === "true"'));
+ check('Footer film loads when reached',await evaluate('document.querySelector(".footer-bg").src.endsWith(".mp4") && document.querySelector(".footer-bg").loop'));
+ await screenshot('footer-1440');
+ const filmStatus=()=>evaluate(`(() => {
+   const film = document.querySelector('.footer-bg');
+   return { time: film.currentTime, muted: film.muted, paused: film.paused, ready: film.readyState, error: film.error?.message };
+ })()`);
+ let film=await filmStatus();
+ for(let i=0;i<24&&!film.time&&!film.error;i++){
+  await delay(250);
+  film=await filmStatus();
+ }
+ check('Footer film plays',film.time>0,film);
+ await evaluate('window.scrollBy({top:-200,behavior:"instant"})');await delay(500);check('Header expands on upward scroll',await evaluate('document.querySelector("header.studio-header").dataset.collapsed === "false"'));
  await navigate('/gallery');await screenshot('gallery-1440',true);check('Progressive gallery',await evaluate('document.querySelectorAll(".case-photo").length === 18'));
  await click('.case-photo');await delay(250);check('Gallery opens',await evaluate('document.querySelector(".case-lightbox").open'));check('Lightbox locks background scrolling',await evaluate('getComputedStyle(document.body).overflow === "hidden"'));
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});check('Gallery keyboard next',await evaluate('document.querySelector(".case-lightbox__controls p span").textContent.startsWith("2 /")'));
@@ -55,17 +116,43 @@ async function main(){
  await navigate('/gallery/portraits');check('Direct category route',await evaluate('document.querySelectorAll(".case-photo").length === 6'));
  await navigate('/gallery/birthdays');check('Honest empty collection',await evaluate('!!document.querySelector(".empty-gallery")'));
  await navigate('/work');await click('.studio-filter button:nth-child(3)');await delay(300);check('Shareable project filters',await evaluate('location.search.includes("portraits") && document.querySelectorAll(".project-card").length === 1'));await send('Page.reload');await delay(700);check('Filter survives reload',await evaluate('document.querySelectorAll(".project-card").length === 1'));
- for(const route of ['/work','/services','/services/weddings','/services/food-beverage','/about','/pricing','/contact','/book?service=weddings','/work/outdoor-couple-portraits','/privacy','/terms']){
+ for(const route of ['/work','/work/stories','/work/food-beverage','/work/commercial','/work/live','/services','/services/weddings','/services/food-beverage','/about','/pricing','/contact','/book?service=weddings','/work/outdoor-couple-portraits','/privacy','/terms']){
   for(const w of [390,1440]){await viewport(w,w===390?844:900);await navigate(route);const r=await evaluate(`({overflow:document.documentElement.scrollWidth>innerWidth,broken:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),h1:document.querySelectorAll('h1').length})`);check(route+' '+w,!r.overflow&&r.broken.length===0&&r.h1===1,r);}if(['/work','/contact','/services'].includes(route))await screenshot(route.slice(1)+'-1440',true);
  }
- await navigate('/book?service=weddings');check('Service is preselected',await evaluate('document.querySelector("#enquiry-service").value === "weddings"'));await click('button[type=submit]');await delay(100);check('Invalid form focuses first error',await evaluate('document.activeElement.id === "enquiry-name" && !!document.querySelector(".form-error")'));
+ for(const [slug,service] of [['stories','stories'],['food-beverage','food-beverage'],['commercial','commercial'],['live','live-concerts']]){
+  await navigate('/work/'+slug);await click('.editorial-masthead a[href^="/book"]');await delay(700);
+  check('Category enquiry '+slug,await evaluate(`document.querySelector('#enquiry-service')?.value===${JSON.stringify(service)}`));
+ }
+ await navigate('/work/outdoor-couple-portraits');await click('.editorial-masthead a[href^="/book"]');await delay(700);
+ check('Project and service are preselected',await evaluate('document.querySelector("#enquiry-service")?.value === "weddings" && document.querySelector(".enquiry-form strong")?.textContent === "Outdoor Couple Portraits"'));await click('button[type=submit]');await delay(100);check('Invalid form focuses first error',await evaluate('document.activeElement.id === "enquiry-name" && !!document.querySelector(".form-error")'));
  await evaluate(`(()=>{const set=(id,value)=>{const el=document.getElementById(id);Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));};set('enquiry-name','Preview Test');set('enquiry-phone','9000000000');const ta=document.getElementById('enquiry-message');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta,'A portrait session in natural light.');ta.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('enquiry-consent').click();})()`);
- await click('button[type=submit]');await delay(150);check('Honest prepared enquiry',await evaluate('!!document.querySelector("#prepared-message") && document.body.textContent.includes("Nothing has been sent or booked yet")'));check('Instagram destination',await evaluate('Array.from(document.links).filter(a=>a.textContent.includes("Open Instagram")).every(a=>a.href==="https://www.instagram.com/thevisualkaarigar.in/")'));
+ await evaluate(`(() => { const input = document.querySelector('#enquiry-coverage'); input.value = 'Photography'; input.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+ await click('button[type=submit]');await delay(150);check('Honest prepared enquiry',await evaluate('document.querySelector("#prepared-message")?.value.includes("Project reference: Outdoor Couple Portraits") && document.querySelector("#prepared-message")?.value.includes("Coverage: Photography") && document.body.textContent.includes("Nothing has been sent or booked yet")'));check('Instagram destination',await evaluate('Array.from(document.links).some(a=>a.textContent.includes("Open Instagram") && a.href==="https://www.instagram.com/thevisualkaarigar.in/")'));
  await click('.enquiry-form .studio-button');await delay(150);check('Copy enquiry or manual copy fallback',await evaluate('document.body.textContent.includes("Message copied") || document.body.textContent.includes("Select and copy the message above")'));
  check('Contact actions use Kartik’s number',await evaluate('Array.from(document.querySelectorAll(\'a[href^="tel:"]\')).every(a=>a.getAttribute("href")==="tel:+916363852527")'));
  await viewport(390,844);await navigate('/');await click('[aria-label="Open menu"]');check('Mobile menu opens',await evaluate('document.querySelector(".studio-menu").open'));await click('.studio-menu a[href="/gallery"]');await delay(700);check('Mobile navigation',await evaluate('location.pathname==="/gallery" && !document.querySelector(".studio-menu").open'));
- await click('header button[aria-label="Switch to dark mode"]');await delay(100);await send('Page.reload');await delay(700);check('Theme persists',await evaluate('document.documentElement.classList.contains("dark")'));await screenshot('gallery-dark-390');await click('header button[aria-label="Switch to light mode"]');
- await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await viewport(1440,900);await navigate('/');check('Reduced motion has no pinned stage',await evaluate('!document.querySelector(".scroll-story").hasAttribute("data-animated")'));await screenshot('home-reduced-motion');await click('.studio-questions summary');check('FAQ opens with native control',await evaluate('document.querySelector(".studio-questions details").open'));
+ await click('header button[aria-label="Switch to dark mode"]');await delay(100);await send('Page.reload');await delay(700);check('Theme persists',await evaluate('document.documentElement.classList.contains("dark")'));await screenshot('gallery-dark-390');
+ await navigate('/');
+ check('Mobile dark mode shows the full headline after the graphics',await duringIntro(`document.documentElement.classList.contains('dark') && ${visibleHeadline}`));
+ await screenshot('home-dark-title-390');
+ await click('header button[aria-label="Switch to light mode"]');
+ const {identifier: blockIntro}=await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+   const play = HTMLMediaElement.prototype.play;
+   HTMLMediaElement.prototype.play = function () {
+     if (this.src.endsWith('/media/studio-intro.mp4')) {
+       window.introAutoplayBlocked = true;
+       return Promise.reject(new DOMException('Autoplay blocked for test', 'NotAllowedError'));
+     }
+     return play.apply(this, arguments);
+   };
+ `});
+ await evaluate('sessionStorage.removeItem("tvk-studio-visited")');
+ await navigate('/');
+ await delay(550);
+ check('Intro recovers if autoplay is unavailable',await evaluate('window.introAutoplayBlocked && !document.querySelector("#studio-intro").open && !document.documentElement.hasAttribute("data-studio-intro")'));
+ await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:blockIntro});
+ await evaluate('sessionStorage.removeItem("tvk-studio-visited")');
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await viewport(1440,900);await navigate('/');check('Reduced motion has no intro, pinned stage or footer video source',await evaluate('!document.querySelector("#studio-intro").open && !document.querySelector("[data-site-hero]").hasAttribute("data-story-animated") && !document.querySelector(".footer-bg").hasAttribute("src")'));await screenshot('home-reduced-motion');await click('.studio-questions summary');check('FAQ opens with native control',await evaluate('document.querySelector(".studio-questions details").open'));
  check('No runtime errors',consoleErrors.length===0,consoleErrors);
  fs.writeFileSync(path.join(artifacts,'browser-qa.json'),JSON.stringify({checks,consoleErrors},null,2));console.log(JSON.stringify({passed:checks.filter(c=>c.pass).length,total:checks.length,failures:checks.filter(c=>!c.pass)},null,2));
  if(checks.some(c=>!c.pass))process.exitCode=1;

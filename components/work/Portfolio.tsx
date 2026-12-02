@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { categories } from "@/content/categories";
 import { getProjectsByCategory, type Project } from "@/content/projects";
 import { studioMedia } from "@/content/visuals";
+import { siteConfig } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
 
 export function PortfolioProjects({ projects, featureLead = false }: { projects: Project[]; featureLead?: boolean }) {
@@ -29,6 +30,8 @@ export function Portfolio() {
   const searchParams = useSearchParams();
   const category = categories.find(({ slug }) => slug === searchParams.get("category"))?.slug ?? "all";
   const projects = getProjectsByCategory(category);
+  const filters = categories.map(item => ({ ...item, count: getProjectsByCategory(item.slug).length }))
+    .filter(item => item.count > 0 || item.slug === category);
 
   const filter = (slug: string) => {
     if (slug === category) return;
@@ -42,14 +45,14 @@ export function Portfolio() {
   return (
     <>
       <div className="studio-filter" role="group" aria-label="Filter projects by specialty">
-        {categories.map(({ label, slug }) => (
+        {filters.map(({ label, slug, count }) => (
           <button key={slug} type="button" aria-pressed={category === slug} onClick={() => filter(slug)}>
-            {label} <span aria-hidden="true">{getProjectsByCategory(slug).length}</span>
+            {label} <span aria-hidden="true">{count}</span>
           </button>
         ))}
       </div>
       <p className="sr-only" role="status">{projects.length} {projects.length === 1 ? "project" : "projects"}</p>
-      {projects.length ? <PortfolioProjects projects={projects} featureLead={category === "all"} /> : <div className="empty-gallery"><h2>A new story starts with you.</h2><p>There isn’t a published project in this category yet. Explore another collection or contact Kartik about your shoot.</p><a href="tel:+916363852527" className="studio-text-link">Talk to Kartik</a></div>}
+      {projects.length ? <PortfolioProjects projects={projects} featureLead={category === "all"} /> : <div className="empty-gallery"><h2>A new story starts with you.</h2><p>There isn’t a published project in this category yet. Explore another collection or contact Kartik about your shoot.</p><a href={siteConfig.contact.phoneHref} className="studio-text-link">Talk to Kartik</a></div>}
     </>
   );
 }

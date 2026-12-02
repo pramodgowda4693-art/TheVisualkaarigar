@@ -10,7 +10,6 @@ import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  alternates: { canonical: "/" },
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.shortName}`,
@@ -29,7 +28,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,

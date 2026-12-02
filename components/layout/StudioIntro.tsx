@@ -45,12 +45,14 @@ const startIntro = `(() => {
   let revealing = false;
   let watchdog;
   let fallbackTimer;
+  let hardStop;
 
   function reveal() {
     if (revealing) return;
     revealing = true;
     clearTimeout(watchdog);
     clearTimeout(fallbackTimer);
+    clearTimeout(hardStop);
     video.pause();
     root.setAttribute("data-studio-intro", "revealing");
 
@@ -111,6 +113,7 @@ const startIntro = `(() => {
     video.requestVideoFrameCallback(onFrame);
   }
   watchdog = setTimeout(fallback, 2000);
+  hardStop = setTimeout(reveal, 7400);
   video.defaultMuted = true;
   video.muted = true;
   video.playsInline = true;

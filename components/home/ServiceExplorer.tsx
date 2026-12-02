@@ -1,11 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
+import { workCategories } from "@/content/work-categories";
+
 export function ServiceExplorer() {
-  return <section className="studio-section site-shell services-editorial" id="home-services"><div><p className="studio-kicker">Space for every story</p><h2 className="studio-title">Different worlds.<br /><em>The same care.</em></h2><p>From the personal to the professional, we find the details that make your story feel like you.</p><Link className="studio-text-link" href="/services">Discover our services</Link></div>
-    <div className="service-index">{[
-      ["Brands & business", "Corporate · Products · Food & beverage", "/services/corporate-events"],
-      ["People & celebrations", "Weddings · Families · Milestones", "/services/weddings"],
-      ["Live & in the moment", "Concerts · Parties · Events", "/services/live-concerts"]
-    ].map(([title,copy,href])=><Link key={title} href={href}><h3>{title}</h3><p>{copy}</p><span aria-hidden="true">↗</span></Link>)}</div>
-  </section>;
+  return (
+    <section className="studio-section site-shell" id="home-services" tabIndex={-1} aria-labelledby="home-services-title">
+      <div className="section-heading">
+        <div>
+          <p className="studio-kicker">What we capture</p>
+          <h2 className="studio-title" id="home-services-title">Four creative worlds.<br /><em>One thoughtful approach.</em></h2>
+        </div>
+        <Link className="studio-text-link" href="/services">View all services</Link>
+      </div>
+      <div className="work-category-grid">
+        {workCategories.map(({ slug, label, summary, photo }) => (
+          <article key={slug}>
+            <Link className="work-category-card" href={`/work/${slug}`} data-category={slug}>
+              {photo && (
+                <div className="work-category-photo">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 100vw, 50vw" />
+                </div>
+              )}
+              <div className="work-category-copy">
+                <h3>{label}</h3>
+                <p>{summary}</p>
+                <span className="studio-text-link">Explore {label}</span>
+              </div>
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 

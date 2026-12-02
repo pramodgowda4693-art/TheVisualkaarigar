@@ -1,10 +1,8 @@
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Our Work", href: "/work" },
+  { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
-  { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -12,7 +10,7 @@ export const siteConfig = {
   name: "The Visual Kaarigar",
   shortName: "TVK",
   tagline: "The art of seeing.",
-  description: "Photography and cinematography for brands, people and moments that matter.",
+  description: "Photography and cinematography for people, brands and live experiences.",
   url: "https://thevisualkaarigar.com",
   showreel: null as { src: string; poster?: string } | null,
 
