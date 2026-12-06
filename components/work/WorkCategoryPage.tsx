@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { ProjectCard } from "@/components/work/ProjectCard";
+import { ClientBrands } from "@/components/home/ClientBrands";
 import { services } from "@/content/services";
 import { getWorkCategoryProjects, type WorkCategory } from "@/content/work-categories";
 
@@ -24,6 +25,7 @@ export function WorkCategoryPage({ category }: { category: WorkCategory }) {
           </ul>
         </div>
       </section>
+      {category.slug === "food-beverage" && <ClientBrands />}
       {projects.length > 0 && (
         <section className="studio-section site-shell" aria-labelledby="category-projects-title">
           <div className="section-heading">

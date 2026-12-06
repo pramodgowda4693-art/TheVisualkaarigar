@@ -52,8 +52,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <StudioIntroHead />
       </head>
       <body>
@@ -68,7 +66,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <HeroScopedNavbar />
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, url: siteConfig.url, telephone: siteConfig.contact.phone, founder: { "@type": "Person", name: siteConfig.contact.founder }, sameAs: [siteConfig.social.instagram] }).replace(/</g, "\\u003c") }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, url: siteConfig.url, telephone: siteConfig.contact.phone, founder: { "@type": "Person", name: siteConfig.contact.leadCreative }, sameAs: [siteConfig.social.instagram] }).replace(/</g, "\\u003c") }} />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </ThemeProvider>

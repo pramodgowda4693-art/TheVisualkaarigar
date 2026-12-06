@@ -69,7 +69,7 @@ export function StudioHeroStory() {
     <div ref={root} className={styles.story} data-site-hero>
       <section className={styles.sequence} data-story-sequence aria-labelledby="home-title">
         <header className={styles.opening} data-story-opening>
-          <div className={styles.heroCopy}>
+          <div className={styles.heroCopy} data-story-copy>
             <p className={styles.brand}>{siteConfig.name}</p>
             <h1 id="home-title" className={styles.headline} data-story-headline aria-label={headline.join(" ")}>
               <AnimatedWords text={headline[0]} wipe /><br />
@@ -105,21 +105,11 @@ export function StudioHeroStory() {
             <p>Portraits, celebrations and stories told through photography and film.</p>
             <Link className={styles.action} href="/gallery">View the gallery</Link>
           </section>
-          <section className={styles.lens} data-story-lens aria-labelledby="hero-lens-title">
-            <div className={styles.lensImage} data-story-lens-image>
-              <Image src="/media/studio/cinema-lens.jpg" alt="" fill sizes="100vw" />
-            </div>
-            <div className={styles.lensCopy} data-story-lens-copy>
-              <h2 id="hero-lens-title">Behind <em>the lens.</em></h2>
-              <p>Good light. Honest moments.<br />A considered eye.</p>
-            </div>
-            <div className={styles.blackout} data-story-blackout aria-hidden="true" />
-          </section>
         </div>
       </section>
 
       <section className={styles.manifesto} data-story-manifesto aria-labelledby="hero-manifesto-title">
-        <div className={styles.manifestoStage}>
+        <div className={styles.manifestoStage} data-story-manifesto-stage>
           <h2 id="hero-manifesto-title" className="sr-only">For the moments you feel and the stories you keep.</h2>
           <div className={styles.track} data-story-track aria-hidden="true">
             <div className={styles.manifestoIntro} data-story-item>

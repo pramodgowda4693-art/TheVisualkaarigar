@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { navLinks, siteConfig } from "@/content/site";
-import { workCategories } from "@/content/work-categories";
+import { featuredWorkCategories } from "@/content/work-categories";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -51,7 +51,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
         ))}
       </nav>
       <nav className="mobile-services" aria-label="Work categories">
-        {workCategories.map(category => (
+        {featuredWorkCategories.map(category => (
           <Link href={`/work/${category.slug}`} key={category.slug} onClick={close} aria-current={pathname === `/work/${category.slug}` ? "page" : undefined}>{category.label}</Link>
         ))}
       </nav>

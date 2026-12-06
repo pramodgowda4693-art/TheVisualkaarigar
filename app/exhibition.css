@@ -288,3 +288,100 @@ html{scroll-padding-top:110px}body{background:var(--background);color:var(--text
   .work-category-photo img, .studio-button { transition: none; }
   .work-category-card:hover img, .work-category-card:focus-visible img { transform: none; }
 }
+
+/* In-flow artist and brand collections */
+:root { --section-space: clamp(54px, 6vw, 96px); }
+.section-heading { margin-bottom: clamp(22px, 3vw, 44px); }
+.landscape-footer .footer-brand-name { font-family: var(--studio-serif); }
+.landscape-footer .footer-creative { line-height: 1.62; }
+
+.portfolio-rail-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.portfolio-rail-controls .studio-icon-button[aria-disabled="true"] { opacity: .38; cursor: default; }
+.portfolio-rail-controls .studio-icon-button[aria-disabled="false"]:hover { background: var(--surface-secondary); }
+.portfolio-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 42%;
+  gap: clamp(12px, 2vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
+  padding: 5px 5px 12px;
+}
+.portfolio-rail > * { min-width: 0; scroll-snap-align: start; }
+.studio-experience .portfolio-rail .project-image { aspect-ratio: 4 / 3; }
+.studio-experience .portfolio-rail .project-caption { padding-top: 12px; }
+.studio-experience .portfolio-rail .project-caption h3 { font-size: clamp(26px, 3.4vw, 50px); }
+.studio-experience .portfolio-rail .project-caption p { display: none; }
+
+.client-brands .section-heading { display: flex; align-items: center; gap: 12px; }
+.client-brand-viewport { container-type: inline-size; overflow: hidden; }
+.client-brand-track {
+  display: flex;
+  width: max-content;
+  animation: client-logos 34s linear infinite;
+}
+.client-brand-viewport[data-paused="true"] .client-brand-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .client-brand-viewport:hover .client-brand-track { animation-play-state: paused; }
+}
+@keyframes client-logos {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.client-brand-group {
+  --logo-gap: clamp(10px, 1.8vw, 24px);
+  display: flex;
+  flex: none;
+  gap: var(--logo-gap);
+  padding-inline-end: var(--logo-gap);
+}
+.client-brand-group > li { width: clamp(144px, 22cqw, 304px); }
+.client-brand-mark {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.client-brand-mark img { object-fit: contain; padding: 15%; }
+.client-brand-mark[data-brand="pump"] { background: #24190f; }
+.client-brand-mark[data-brand="tall"] { background: #042616; }
+.client-brand-mark[data-brand="singapore"] { background: #b75129; }
+.client-brand-mark[data-brand="evo"] { background: #f7f3ef; }
+.client-brand-mark[data-brand="kling"] { background: #162727; }
+.client-brands figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.45; }
+.client-brands figcaption span { display: block; color: var(--text-secondary); font-size: .8rem; }
+.work-category-photo-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: 11px;
+}
+.masthead-photo-credit { margin-top: 6px; font-size: 12px; color: var(--text-secondary); }
+.masthead-photo-credit a { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .client-brand-toggle, .client-brand-group[aria-hidden="true"] { display: none; }
+  .client-brand-viewport { overflow-x: auto; }
+  .client-brand-track { animation: none; }
+}
+
+@media (max-width: 699px) {
+  :root { --section-space: 46px; }
+  .section-heading { margin-bottom: 18px; }
+  .section-heading .studio-text-link { margin-top: 10px; }
+  .editorial-masthead { padding-top: 110px; padding-bottom: 32px; gap: 22px; }
+  .portfolio-rail { grid-auto-columns: 84%; }
+  .work-category-copy { padding: 20px; }
+  .service-collection { gap: 18px; padding-block: 30px; }
+  .landscape-footer .footer-creative { padding: .4rem 0; }
+}

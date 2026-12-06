@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { workCategories } from "@/content/work-categories";
+import { featuredWorkCategories } from "@/content/work-categories";
 
 export function ServiceExplorer() {
   return (
@@ -13,12 +13,13 @@ export function ServiceExplorer() {
         <Link className="studio-text-link" href="/services">View all services</Link>
       </div>
       <div className="work-category-grid">
-        {workCategories.map(({ slug, label, summary, photo }) => (
+        {featuredWorkCategories.map(({ slug, label, summary, photo }) => (
           <article key={slug}>
             <Link className="work-category-card" href={`/work/${slug}`} data-category={slug}>
               {photo && (
                 <div className="work-category-photo">
                   <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 100vw, 50vw" />
+                  {photo.stockCredit && <span className="work-category-photo-credit">Illustrative photo</span>}
                 </div>
               )}
               <div className="work-category-copy">

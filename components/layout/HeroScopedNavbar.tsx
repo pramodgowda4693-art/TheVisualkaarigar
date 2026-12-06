@@ -99,7 +99,7 @@ export function HeroScopedNavbar() {
                 Book a Shoot
               </Link>
               <ThemeToggle />
-              <a className={`studio-icon-button ${styles.call}`} href={siteConfig.contact.phoneHref} aria-label={`Call founder ${siteConfig.contact.founder}`}>
+              <a className={`studio-icon-button ${styles.call}`} href={siteConfig.contact.phoneHref} aria-label={`Call lead creative ${siteConfig.contact.leadCreative}`}>
                 <Phone size={17} aria-hidden="true" />
               </a>
               <button

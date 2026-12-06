@@ -15,6 +15,8 @@ const definitions = [
   ["baby-showers", "Baby showers", "Celebrations", "A new chapter, surrounded by your favourite people.", "Plan a thoughtful record of your celebration, with family portraits, small details and moments of anticipation. Discuss your preferences before the day.", "Family portraits|Celebration details|Timing and setting"],
   ["birthdays", "Birthdays", "Celebrations", "Another year. A whole new set of memories.", "From small family gatherings to milestone parties, plan photography around the people and moments that make the occasion personal.", "Celebration schedule|Group portraits|Key moments"],
   ["celebrations", "Family & celebrations", "Celebrations", "Small gestures. Big feelings. Your people.", "Family portraits and gatherings, photographed with attention to the relationships at their centre. Share your ideas for a session or celebration.", "Family and occasion|Preferred location|Portraits and candid moments"],
+  ["baby-shoots", "Baby shoots", "Celebrations", "Baby and family portraits at a pace that suits you.", "Plan a baby portrait session at home or outdoors, with room for family photographs and candid details.", "Timing and setting|Baby and family portraits|Preferred photographs"],
+  ["sports", "Sports events", "Events", "Coverage for marathons, races and other sporting events.", "We plan photography and film around your course or venue, with coverage for participants, spectators and the moments that bring the event together.", "Course or venue access|Event schedule|Athletes and key moments"],
 ];
 export const services: Service[] = definitions.map(([slug, title, group, shortDescription, fullDescription, scope]) => {
   const projects = getProjectsByCategory(slug);

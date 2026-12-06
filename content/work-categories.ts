@@ -1,22 +1,24 @@
 import { getProjectsByCategory, type Project } from "./projects";
 
-export const workCategories = [
+export const workCategories: WorkCategory[] = [
   {
     slug: "stories",
     label: "Stories",
-    summary: "Weddings, engagements, portraits and celebrations, captured with honesty and feeling.",
+    workLabel: "Weddings & Stories",
+    summary: "Weddings, baby shoots, receptions and traditional celebrations.",
     headline: "Stories, as they unfold.",
     introduction: "The quiet glances, the unguarded laughter, the hands that find each other, and the people who make a moment mean everything. Stories is a collection of weddings, portraits, engagements and celebrations, photographed with an eye for the fleeting, the honest and the deeply personal.",
-    detail: "People, connections and the moments that stay with us long after they pass. From weddings and engagements to portraits, celebrations and the beautiful in-between, Stories is about capturing life as it unfolds, honestly, naturally and with feeling.",
-    categories: ["weddings", "portraits", "celebrations", "parties", "receptions", "baby-showers", "birthdays"],
-    services: ["weddings", "celebrations", "parties", "receptions", "baby-showers", "birthdays"],
+    detail: "From weddings and receptions to baby portraits and traditional family ceremonies, Stories is about capturing life as it unfolds, honestly, naturally and with feeling.",
+    categories: ["weddings", "portraits", "celebrations", "parties", "receptions", "baby-shoots", "baby-showers", "birthdays"],
+    services: ["weddings", "baby-shoots", "receptions", "celebrations", "baby-showers", "birthdays", "parties"],
     enquiry: "Enquire About Your Story",
     photo: { src: "/media/projects/outdoor-couple-portraits/playful-run.webp", alt: "A couple run hand in hand along an outdoor path" },
     gallery: "/gallery/weddings",
   },
   {
     slug: "food-beverage",
-    label: "Food & Beverage",
+    label: "Hospitality",
+    workLabel: "Food & Beverages",
     summary: "Food, drinks and hospitality, expressed through light, texture and detail.",
     headline: "Crafted to be seen.",
     introduction: "Every dish has a character, every drink has a mood, and every experience begins long before the first taste. From thoughtfully crafted plates and signature beverages to the spaces and people behind them, we bring flavour to life through light, texture, colour and atmosphere.",
@@ -24,6 +26,11 @@ export const workCategories = [
     categories: ["food-beverage"],
     services: ["food-beverage"],
     enquiry: "Discuss Your Brand Shoot",
+    photo: {
+      src: "/media/preview/hospitality-cover.webp",
+      alt: "A vegetable dish with herbs and seeds served on a dark ceramic plate",
+      stockCredit: { name: "Alice Pasqual", href: "https://unsplash.com/photos/vegetable-dish-on-black-plate-gDrv3jaD9-c" },
+    },
   },
   {
     slug: "commercial",
@@ -49,11 +56,30 @@ export const workCategories = [
     photo: { src: "/media/projects/open-air-live-set/raised-microphone.webp", alt: "A vocalist in black and red raises a microphone at an outdoor show" },
     gallery: "/gallery/live-concerts",
   },
-] satisfies WorkCategory[];
+  {
+    slug: "sports",
+    label: "Sports",
+    summary: "Marathons, races and other sporting events.",
+    headline: "Every stride, every finish.",
+    introduction: "Photography and film for marathons and sports events, from the starting line to the finish.",
+    detail: "We cover participants, spectators and event highlights, with a plan shaped around your course or venue.",
+    categories: ["sports"],
+    services: ["sports"],
+    enquiry: "Enquire About Sports Coverage",
+    photo: {
+      src: "/media/preview/sports-cover.webp",
+      alt: "Marathon runners passing through a city street in black and white motion blur",
+      stockCredit: { name: "Kto.to. Radek", href: "https://unsplash.com/photos/people-running-on-city-street-vU0qYqe65jY" },
+    },
+  },
+];
+
+export const featuredWorkCategories = workCategories.filter(category => category.slug !== "commercial");
 
 export type WorkCategory = {
   slug: string;
   label: string;
+  workLabel?: string;
   summary: string;
   headline: string;
   introduction: string;
@@ -61,7 +87,7 @@ export type WorkCategory = {
   categories: string[];
   services: [string, ...string[]];
   enquiry: string;
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; stockCredit?: { name: string; href: string } };
   gallery?: string;
 };
 

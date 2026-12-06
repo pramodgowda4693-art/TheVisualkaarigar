@@ -5,7 +5,7 @@ import { StudioStory } from "@/components/home/StudioStory";
 import { StudioExperience } from "@/components/home/StudioExperience";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { siteConfig } from "@/content/site";
-export const metadata: Metadata = { title: "The Studio & Kartik Shigli", description: "Meet Team TVK, led by founder Kartik Shigli. Four perspectives, one creative vision.", alternates:{canonical:"/about"} };
+export const metadata: Metadata = { title: "The Studio & Kartik Shigli", description: "Meet Team TVK, led by lead creative Kartik Shigli. Four perspectives, one creative vision.", alternates:{canonical:"/about"} };
 export default function AboutPage() {
   return <><PageMasthead eyebrow="The Studio" title={<>Meet <em>Team TVK.</em></>} description="We’re a four-person photography and cinematography studio led by Kartik Shigli. We look for honest expressions, beautiful light and the small details that make a story yours." />
     <StudioStory showLink={false} />

@@ -1,5 +1,4 @@
 const videoUrl = "/media/studio-intro.mp4";
-const fontStylesheet = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap";
 // The authored shot reaches black on frame 140 at 24 fps.
 const blackFrameTime = 5.833;
 
@@ -16,15 +15,6 @@ const prepareIntro = `(() => {
 
   if (playIntro) document.documentElement.setAttribute("data-studio-intro-pending", "");
 
-  // On the first homepage visit, let the film start while the same fonts load behind it.
-  const fontObserver = new MutationObserver(() => {
-    const fonts = document.getElementById("studio-fonts");
-    if (!fonts) return;
-    fontObserver.disconnect();
-    if (!playIntro || fonts.sheet) fonts.media = "all";
-    else fonts.addEventListener("load", () => { fonts.media = "all"; }, { once: true });
-  });
-  fontObserver.observe(document.head, { childList: true });
 })();`;
 
 // Start from the initial HTML before the homepage is painted or hydrated.
@@ -122,13 +112,7 @@ const startIntro = `(() => {
 })();`;
 
 export function StudioIntroHead() {
-  return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: prepareIntro }} />
-      <link id="studio-fonts" href={fontStylesheet} rel="stylesheet" media="print" suppressHydrationWarning />
-      <noscript><link href={fontStylesheet} rel="stylesheet" /></noscript>
-    </>
-  );
+  return <script dangerouslySetInnerHTML={{ __html: prepareIntro }} />;
 }
 
 export function StudioIntro() {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
-import { workCategories } from "@/content/work-categories";
+import { featuredWorkCategories } from "@/content/work-categories";
 import { ThemeToggle } from "./ThemeToggle";
 import { FooterFilm } from "./FooterFilm";
 
@@ -30,7 +30,7 @@ export function Footer() {
           <nav className="footer-col" aria-label="Explore TVK">
             <h2 className="footer-col-title">Work</h2>
             <ul className="footer-link-list">
-              {workCategories.map(category => <li key={category.slug}><Link href={`/work/${category.slug}`}>{category.label}</Link></li>)}
+              {featuredWorkCategories.map(category => <li key={category.slug}><Link href={`/work/${category.slug}`}>{category.label}</Link></li>)}
             </ul>
           </nav>
           <nav className="footer-col" aria-label="Studio information">
@@ -47,7 +47,7 @@ export function Footer() {
           <div className="footer-col footer-contact">
             <h2 className="footer-col-title">Get in touch</h2>
             <ul className="footer-link-list footer-contact-list">
-              <li className="footer-founder">{siteConfig.contact.founder} · Founder</li>
+              <li className="footer-creative">{siteConfig.contact.leadCreative} · Lead Creative</li>
               <li><a href={siteConfig.contact.phoneHref}>
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m6.6 2 3.1 5.4-2.2 2.2a15 15 0 0 0 6.9 6.9l2.2-2.2 5.4 3.1-.6 3.1a2 2 0 0 1-2 1.5C9.9 21.2 2.8 14.1 2 4.6a2 2 0 0 1 1.5-2L6.6 2Z" /></svg>
                 <span>{siteConfig.contact.displayPhone}</span>

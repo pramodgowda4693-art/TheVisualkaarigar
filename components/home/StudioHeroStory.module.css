@@ -2,8 +2,8 @@
   --stage-height: 100vh;
   --stage-height: 100svh;
   --story-dark: #151812;
-  --sequence-height: 250svh;
-  --manifesto-height: 152svh;
+  --sequence-height: 172svh;
+  --manifesto-stage-height: clamp(365px, 55svh, 590px);
   --card-width: min(15.2vw, 26svh, 230px);
   --icon-width: clamp(27px, 3.6vw, 54px);
   color: var(--text-primary);
@@ -138,7 +138,7 @@
   text-align: center;
 }
 
-.process h2, .lens h2 { font-size: clamp(30px, min(4.8vw, 9svh), 68px); }
+.process h2 { font-size: clamp(30px, min(4.8vw, 9svh), 68px); }
 .process h2 em { color: var(--primary); }
 .process p {
   max-width: 31rem;
@@ -149,27 +149,6 @@
   text-wrap: balance;
 }
 .process .action { margin-top: 15px; }
-
-.lens {
-  position: relative;
-  display: grid;
-  min-height: clamp(300px, 46vw, 610px);
-  align-items: center;
-  overflow: hidden;
-  background: var(--story-dark);
-  color: #f7f5ee;
-}
-
-.lensImage, .blackout { position: absolute; inset: 0; }
-.lensImage img { object-fit: cover; object-position: 68% 50%; }
-.lensCopy {
-  z-index: 1;
-  padding-inline: var(--studio-gutter);
-  text-shadow: 0 2px 28px #0d100b, 0 2px 36px #0d100b;
-}
-.lensCopy em { color: #d4ddbf; }
-.lensCopy p { margin-top: 20px; font-size: clamp(13px, 1.3vw, 18px); }
-.blackout { z-index: 2; background: var(--story-dark); opacity: 0; pointer-events: none; }
 
 .storyControls {
   position: absolute;
@@ -208,7 +187,7 @@
 .manifestoStage {
   position: relative;
   overflow: hidden;
-  padding: clamp(64px, 10vw, 138px) var(--studio-gutter);
+  padding: clamp(36px, 6vw, 76px) var(--studio-gutter);
 }
 
 .track {
@@ -292,42 +271,31 @@
   visibility: hidden;
   padding-block: 0;
 }
-.story[data-story-animated="true"] .lens {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  visibility: hidden;
-  min-height: 0;
-}
 .story[data-story-animated="true"] .storyControls { display: flex; }
 
-.story[data-story-animated="true"] :is(.process > *, .lensCopy > *) {
+.story[data-story-animated="true"] .process > * {
   opacity: 0;
   transform: translateY(.35em);
   filter: blur(5px);
   transition: opacity .5s, transform .55s, filter .5s;
 }
-.story[data-story-animated="true"] :is(.process, .lensCopy)[data-revealed="true"] > * {
+.story[data-story-animated="true"] .process[data-revealed="true"] > * {
   opacity: 1;
   transform: none;
   filter: none;
 }
-.story[data-story-animated="true"] :is(.process, .lensCopy) > :nth-child(2) { transition-delay: .15s; }
+.story[data-story-animated="true"] .process > :nth-child(2) { transition-delay: .15s; }
 .story[data-story-animated="true"] .process > :nth-child(3) { transition-delay: .23s; }
 
 .story[data-story-animated="true"] .manifesto {
-  height: var(--manifesto-height);
-  margin-top: calc(-1 * var(--stage-height));
-  background: transparent;
+  height: calc(var(--manifesto-stage-height) + 25svh);
 }
 .story[data-story-animated="true"] .manifestoStage {
   position: sticky;
   top: 0;
-  height: var(--stage-height);
+  height: var(--manifesto-stage-height);
   padding: 0;
   background: var(--story-dark);
-  opacity: var(--manifesto-handoff, 0);
-  visibility: var(--manifesto-visibility, hidden);
 }
 .story[data-story-animated="true"] .track {
   position: absolute;
@@ -363,22 +331,52 @@
 
 @media (max-width: 819px) and (orientation: portrait) {
   .story {
-    --card-width: min(29vw, 20svh, 188px);
-    --sequence-height: 233svh;
-    --manifesto-height: 145svh;
+    --card-width: min(26vw, 17svh, 168px);
+    --sequence-height: 152svh;
   }
-  .heroCopy { padding-top: clamp(100px, 15svh, 150px); }
+  .heroCopy { padding-top: clamp(88px, 12svh, 134px); }
   .headline { font-size: clamp(39px, 10.6vw, 77px); }
   .description, .location { max-width: 320px; }
-  .lens { align-items: end; }
-  .lensCopy { padding-block: 30px; }
-  .manifesto { --manifesto-type: clamp(35px, 10vw, 67px); }
-  .story[data-story-animated="true"] .process { top: max(105px, 20%); }
-  .story[data-story-animated="true"] .lensCopy { padding-bottom: max(13svh, env(safe-area-inset-bottom)); }
+  .story[data-story-animated="true"] .process { top: max(92px, 17%); }
+}
+
+@media (max-width: 819px) {
+  .manifesto { --manifesto-type: clamp(25px, 7.8vw, 52px); }
+  .story[data-story-animated="true"] .manifesto { height: auto; }
+  .manifestoStage,
+  .story[data-story-animated="true"] .manifestoStage {
+    position: relative;
+    height: auto;
+    padding: 42px var(--studio-gutter) 24px;
+  }
+  .track,
+  .story[data-story-animated="true"] .track {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, 25%);
+    width: auto;
+    gap: 15px 14px;
+    white-space: normal;
+  }
+  .manifestoIntro, .manifestoLine { min-width: 0; }
+  .manifestoPhoto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    transform: rotate(-4deg);
+  }
+  .manifestoPhoto:nth-of-type(2) { transform: rotate(4deg); }
+  .manifestoEnd {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    font-size: .75em;
+  }
+  .story[data-story-animated="true"] .continue { position: static; margin-top: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce), (max-height: 600px) {
-  .process, .lens, .manifesto { display: none; }
+  .process { display: none; }
   .action { transition: none; }
 }
 

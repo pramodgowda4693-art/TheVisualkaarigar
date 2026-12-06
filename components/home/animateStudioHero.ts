@@ -8,7 +8,7 @@ const backOut = (t: number) => 1 + 2.15 * (t - 1) ** 3 + 1.15 * (t - 1) ** 2;
 const chase = (weight: number, dt: number) => 1 - (1 - weight) ** (dt / 16.67);
 
 const desktopScatter = [[.08, .51, -20], [.2, .88, -12], [.8, .85, 14], [.37, 1.04, -8], [.92, .48, 16], [.64, 1.04, 9]];
-const mobileScatter = [[.02, .63, -20], [.39, .77, -10], [.97, .63, 16], [.19, .99, -14], [.78, .98, 9], [.52, 1.35, 0]];
+const mobileScatter = [[.14, .56, -14], [.39, .68, -8], [.86, .56, 12], [.22, .8, -11], [.77, .79, 9], [.52, .88, 0]];
 const cardArrival = [.63, .7, .6, .8, .86, .53];
 const planeWaypoints = [[0, -.06, .68], [.24, .13, .63], [.48, .33, .43], [.64, .39, .36], [.79, .32, .33], [1, 0, 0]];
 const introEnd = 5.4;
@@ -45,13 +45,11 @@ export function animateStudioHero(root: HTMLDivElement) {
   const element = (name: string) => root.querySelector<HTMLElement>(`[data-story-${name}]`)!;
   const sequence = element("sequence");
   const opening = element("opening");
+  const heroCopy = element("copy");
   const stage = element("stage");
   const process = element("process");
-  const lens = element("lens");
-  const lensImage = element("lens-image");
-  const lensCopy = element("lens-copy");
-  const blackout = element("blackout");
   const manifesto = element("manifesto");
+  const manifestoStage = element("manifesto-stage");
   const track = element("track");
   const headline = element("headline");
   const letters = Array.from(headline.querySelectorAll<HTMLElement>("[data-hero-letter]"));
@@ -61,16 +59,17 @@ export function animateStudioHero(root: HTMLDivElement) {
   const icons = Array.from(iconRow.children) as HTMLElement[];
   const plane = root.querySelector<HTMLElement>("[data-hero-plane]")!;
   const staticLayout = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 600px)");
+  const compactManifesto = window.matchMedia("(max-width: 819px)");
 
   let frame = 0;
   let lastTime = 0;
   let introStart = 0;
   let introDone = false;
-  let sky = 0;
   let progress: number | undefined;
   let poses: Pose[] = [];
   let w = 0, h = 0, cardWidth = 0, navHeight = 0;
-  let sequenceTop = 0, sequenceDistance = 1, manifestoTop = 0, manifestoDistance = 1, trackWidth = 0;
+  let sequenceTop = 0, sequenceDistance = 1, manifestoTop = 0, manifestoDistance = 1, manifestoHeight = 0, trackWidth = 0;
+  let fanY = 0;
   let iconWidth = 0, iconStep = 0, iconX = 0, iconY = 0;
   let headlineLeft = 0, headlineWidth = 0;
   let mobile = false;
@@ -81,11 +80,13 @@ export function animateStudioHero(root: HTMLDivElement) {
     h = stage.clientHeight;
     mobile = w < 820 && w < h * 1.1;
     cardWidth = cards[0].offsetWidth;
+    fanY = mobile ? Math.max(h * .71, heroCopy.offsetHeight + cardWidth * .7 + 12) : h * .82;
     navHeight = document.querySelector<HTMLElement>(".studio-header")?.offsetHeight ?? 78;
     sequenceTop = sequence.getBoundingClientRect().top + window.scrollY;
     sequenceDistance = Math.max(1, sequence.offsetHeight - h);
     manifestoTop = manifesto.getBoundingClientRect().top + window.scrollY;
-    manifestoDistance = Math.max(1, manifesto.offsetHeight - h);
+    manifestoHeight = manifesto.offsetHeight;
+    manifestoDistance = Math.max(1, manifestoHeight - manifestoStage.offsetHeight);
     trackWidth = track.scrollWidth;
     iconWidth = icons[0].offsetWidth;
     iconStep = icons[1].offsetLeft - icons[0].offsetLeft;
@@ -141,16 +142,16 @@ export function animateStudioHero(root: HTMLDivElement) {
     if (p >= .41) {
       const turn = ease(range(p, .41, .57));
       const slot = (i + 12 - 3 * turn) % 12 - 5.5;
-      return arcPose(slot, cardWidth, w * (mobile ? 1.28 : .71), w / 2, h * .84, true);
+      return arcPose(slot, cardWidth, w * (mobile ? 1.28 : .71), w / 2, h * (mobile ? .76 : .84), true);
     }
     const pile: Pose = [w / 2 + (i % 3 - 1) * cardWidth * .08, h * .66 + ((i * 7) % 5 - 2) * cardWidth * .045,
       (i % 2 ? -1 : 1) * (4 + i * 1.3), 1];
     if (p >= .31) {
-      const arc = arcPose(i - 5.5, cardWidth, w * (mobile ? 1.28 : .71), w / 2, h * .84, true);
+      const arc = arcPose(i - 5.5, cardWidth, w * (mobile ? 1.28 : .71), w / 2, h * (mobile ? .76 : .84), true);
       return interpolatePose(pile, arc, ease(range(p, .31, .41)));
     }
     if (i >= 6) return [pile[0], pile[1], pile[2], ease(range(p, .21 + (i - 6) * .009, .31))];
-    const fan = arcPose(i - 2.5, cardWidth, w * (mobile ? 1.42 : 1), w / 2, h * (mobile ? .755 : .82));
+    const fan = arcPose(i - 2.5, cardWidth, w * (mobile ? 1.42 : 1), w / 2, fanY);
     if (!introDone && p < .004) {
       const arrival = range(t, cardArrival[i], cardArrival[i] + .72);
       return interpolatePose([fan[0], h + cardWidth, 8, 1], fan, backOut(arrival));
@@ -177,8 +178,10 @@ export function animateStudioHero(root: HTMLDivElement) {
       else paintIntro(introTime);
     }
 
+    const scrollWithinHero = y - sequenceTop;
+    const openingEnd = h * (mobile ? .24 : .29);
     const openingFade = opening.contains(document.activeElement) && document.activeElement?.matches(":focus-visible")
-      ? 1 : 1 - ease(range(y - sequenceTop, h * .09, h * .29));
+      ? 1 : 1 - ease(range(scrollWithinHero, h * .09, openingEnd));
     opening.style.opacity = String(openingFade);
     opening.inert = openingFade < .15;
 
@@ -197,42 +200,32 @@ export function animateStudioHero(root: HTMLDivElement) {
       card.style.opacity = String(pose[3]);
     });
 
-    const processOpacity = ease(range(p, .09, .135)) * (1 - ease(range(p, .59, .67)));
+    const processOpacity = openingFade === 0
+      ? ease(range(scrollWithinHero, openingEnd, openingEnd + h * .09))
+      : 0;
     process.style.opacity = String(processOpacity);
     process.style.visibility = processOpacity > .01 ? "visible" : "hidden";
     process.inert = processOpacity < .4;
     process.dataset.revealed = String(processOpacity > .15);
 
-    const skyTarget = settled || sky > .002 || raw > .76 ? range(p, .62, .75) : 0;
-    sky = mix(sky, skyTarget, chase(mobile ? .19 : .13, dt));
-    const panel = ease(sky);
-    lens.style.visibility = panel > .001 ? "visible" : "hidden";
-    const xInset = (mobile ? 30 : 41) * (1 - panel);
-    lens.style.clipPath = `inset(${(mobile ? 36 : 31) * (1 - panel)}% ${xInset}% ${(mobile ? 46 : 49) * (1 - panel)}% round ${18 * (1 - panel)}px)`;
-    const zoom = range(p, .9, .995) ** 1.65 * range(sky, .9, .999);
-    const yaw = mix(-9, 9, ease(range(p, .75, .88))) * (1 - zoom);
-    const drawnWidth = Math.max(w, h * (1913 / 822));
-    lensImage.style.transformOrigin = `${(.64 * drawnWidth - .68 * (drawnWidth - w)) / w * 100}% 52%`;
-    lensImage.style.transform = `perspective(1800px) rotateY(${yaw}deg) scale(${1.08 + (1 - panel) * .2 + zoom ** 2 * 17})`;
-    lensCopy.dataset.revealed = String(sky > .93 && zoom < .3);
-    const handoff = ease(range(y, manifestoTop - h * .09, manifestoTop + h * .04));
-    blackout.style.opacity = String(Math.max(ease(range(zoom, .64, .96)), handoff));
-    manifesto.style.setProperty("--manifesto-handoff", String(handoff));
-    manifesto.style.setProperty("--manifesto-visibility", handoff > 0 ? "visible" : "hidden");
-
-    const mp = range(y, manifestoTop, manifestoTop + manifestoDistance);
-    const lead = w * (mobile ? .08 : .065);
-    const x = mix(lead, Math.min(lead, w * (mobile ? .88 : .91) - trackWidth), mp);
-    track.style.transform = `translate(${x}px, -50%)`;
-    if (y + h * .83 >= manifestoTop) {
+    let x = 0;
+    if (compactManifesto.matches) {
+      track.style.removeProperty("transform");
+    } else {
+      const mp = range(y + h * .32, manifestoTop, manifestoTop + manifestoDistance + h * .32);
+      const lead = w * .065;
+      x = mix(lead, Math.min(lead, w * .91 - trackWidth), mp);
+      track.style.transform = `translate(${x}px, -50%)`;
+    }
+    if (y + h * .94 >= manifestoTop) {
       items.forEach(item => {
-        if (item.offsetLeft + x < w * .95) item.dataset.revealed = "true";
+        if (compactManifesto.matches || item.offsetLeft + x < w * .95) item.dataset.revealed = "true";
       });
     }
-    const navOverManifesto = y + navHeight >= manifestoTop && y < manifestoTop + manifestoDistance + h - navHeight;
-    root.dataset.storyDark = String(navOverManifesto || (y >= sequenceTop && sky > .95 && y + navHeight < manifestoTop));
+    const navOverManifesto = y + navHeight >= manifestoTop && y + navHeight < manifestoTop + manifestoHeight;
+    root.dataset.storyDark = String(navOverManifesto);
 
-    if ((!introDone && !introPlaying) || Math.abs(raw - p) > .00015 || !settled || Math.abs(sky - skyTarget) > .0004) {
+    if ((!introDone && !introPlaying) || Math.abs(raw - p) > .00015 || !settled) {
       schedule();
     } else {
       lastTime = 0;
@@ -249,14 +242,13 @@ export function animateStudioHero(root: HTMLDivElement) {
   };
   const observer = new ResizeObserver(resize);
   const introObserver = new MutationObserver(schedule);
-  const animated = [opening, process, lens, lensImage, lensCopy, blackout, manifesto, track, iconRow, plane, ...cards, ...letters, ...icons, ...items];
+  const animated = [opening, process, track, iconRow, plane, ...cards, ...letters, ...icons, ...items];
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
     lastTime = 0;
     introStart = 0;
     introDone = false;
-    sky = 0;
     progress = undefined;
     poses = [];
     animated.forEach(node => {
@@ -281,6 +273,7 @@ export function animateStudioHero(root: HTMLDivElement) {
     resize();
   };
   observer.observe(root);
+  observer.observe(heroCopy);
   observer.observe(headline);
   observer.observe(track);
   introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-studio-intro"] });

@@ -15,7 +15,7 @@ export const siteConfig = {
   showreel: null as { src: string; poster?: string } | null,
 
   contact: {
-    founder: "Kartik Shigli",
+    leadCreative: "Kartik Shigli",
     email: "",
     phone: "+916363852527",
     displayPhone: "+91 63638 52527",

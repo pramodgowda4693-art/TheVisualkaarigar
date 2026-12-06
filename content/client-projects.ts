@@ -11,6 +11,30 @@ type ClientGallery = Pick<Project, "slug" | "title" | "category" | "description"
 
 const galleries: ClientGallery[] = [
   {
+    slug: "the-raghu-dixit-project",
+    title: "The Raghu Dixit Project",
+    category: ["live-concerts"],
+    description: "The Raghu Dixit Project photographed live by The Visual Kaarigar.",
+    featured: true,
+    photos: [
+      { file: "stage-1.jpg", width: 1080, height: 1440, alt: "Raghu Dixit sings with an acoustic guitar under blue stage lights", focalPoint: { x: 50, y: 40 } },
+      { file: "stage-2.jpg", width: 1080, height: 1440, alt: "Raghu Dixit sings into a microphone in a warm spotlight" },
+      { file: "stage-3.jpg", width: 1080, height: 1440, alt: "Raghu Dixit performs with his guitar against a dark stage" },
+    ],
+  },
+  {
+    slug: "rajesh-krishnan",
+    title: "Rajesh Krishnan",
+    category: ["live-concerts"],
+    description: "Portraits of playback singer Rajesh Krishnan performing live, photographed by The Visual Kaarigar.",
+    featured: true,
+    photos: [
+      { file: "stage-1.jpg", width: 1080, height: 1440, alt: "Rajesh Krishnan sings into a handheld microphone under blue and purple lights", focalPoint: { x: 50, y: 38 } },
+      { file: "stage-2.jpg", width: 1080, height: 1440, alt: "Rajesh Krishnan stands onstage holding a microphone" },
+      { file: "stage-3.jpg", width: 1080, height: 1440, alt: "Rajesh Krishnan performs against a warm amber backdrop" },
+    ],
+  },
+  {
     slug: "outdoor-couple-portraits",
     title: "Outdoor Couple Portraits",
     category: ["weddings"],
@@ -87,7 +111,7 @@ const galleries: ClientGallery[] = [
   {
     slug: "family-portraits",
     title: "Family Portraits",
-    category: ["celebrations"],
+    category: ["celebrations", "baby-shoots"],
     description: "Quiet family portraits with soft light and close details of the baby being held.",
     featured: false,
     photos: [

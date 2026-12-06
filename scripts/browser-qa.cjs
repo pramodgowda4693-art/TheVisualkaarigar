@@ -92,6 +92,28 @@ async function main(){
  await click('[data-story-opening] a[href="#home-services"]');await delay(800);
  check('Skip goes straight to services',await evaluate('location.hash==="#home-services" && document.querySelectorAll(".work-category-card").length===4 && document.querySelector("#home-services").getBoundingClientRect().top<200'));
  await screenshot('home-categories-1440');
+ check('Lens panel removed and manifesto retained',await evaluate('!document.querySelector("[data-story-lens]") && !!document.querySelector("[data-story-manifesto]")'));
+ check('Photo stream follows the hero, then featured artists',await evaluate(`(() => {
+  const stream = document.querySelector("[aria-label='Photo stream']");
+  return stream?.previousElementSibling.hasAttribute("data-site-hero") && stream.nextElementSibling.classList.contains("studio-experience");
+ })()`));
+ check('All four work cards have covers',await evaluate('document.querySelectorAll(".work-category-photo img").length === 4'));
+ const artistRail = '[role="region"][aria-label="artist photographs"]';
+ await evaluate('document.querySelector(' + JSON.stringify(artistRail) + ').scrollIntoView({block:"center",behavior:"instant"})');
+ await click('[aria-label="Next artist photographs"]');
+ await delay(750);
+ check('Artist rail scrolls forward',await evaluate('document.querySelector(' + JSON.stringify(artistRail) + ').scrollLeft > 0'));
+ await click('[aria-label="Previous artist photographs"]');
+ await delay(750);
+ check('Artist rail scrolls back',await evaluate('document.querySelector(' + JSON.stringify(artistRail) + ').scrollLeft < 2'));
+ const logoPosition=()=>evaluate('new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".client-brand-track")).transform).m41');
+ const logoStart=await logoPosition();
+ await delay(250);
+ check('Client logos move left to right',await logoPosition()>logoStart);
+ await click('[aria-label="Pause logo animation"]');
+ check('Client logos can be paused',await evaluate('getComputedStyle(document.querySelector(".client-brand-track")).animationPlayState === "paused"'));
+ await click('[aria-label="Play logo animation"]');
+
  await evaluate('window.scrollTo({top:document.body.scrollHeight,behavior:"instant"})');await delay(500);check('Header collapses on downward scroll',await evaluate('document.querySelector("header.studio-header").dataset.collapsed === "true"'));
  check('Footer film loads when reached',await evaluate('document.querySelector(".footer-bg").src.endsWith(".mp4") && document.querySelector(".footer-bg").loop'));
  await screenshot('footer-1440');
@@ -116,10 +138,10 @@ async function main(){
  await navigate('/gallery/portraits');check('Direct category route',await evaluate('document.querySelectorAll(".case-photo").length === 6'));
  await navigate('/gallery/birthdays');check('Honest empty collection',await evaluate('!!document.querySelector(".empty-gallery")'));
  await navigate('/work');await click('.studio-filter button:nth-child(3)');await delay(300);check('Shareable project filters',await evaluate('location.search.includes("portraits") && document.querySelectorAll(".project-card").length === 1'));await send('Page.reload');await delay(700);check('Filter survives reload',await evaluate('document.querySelectorAll(".project-card").length === 1'));
- for(const route of ['/work','/work/stories','/work/food-beverage','/work/commercial','/work/live','/services','/services/weddings','/services/food-beverage','/about','/pricing','/contact','/book?service=weddings','/work/outdoor-couple-portraits','/privacy','/terms']){
+ for(const route of ['/work','/work/stories','/work/food-beverage','/work/commercial','/work/live','/work/sports','/work/the-raghu-dixit-project','/work/rajesh-krishnan','/services','/services/weddings','/services/food-beverage','/about','/pricing','/contact','/book?service=weddings','/work/outdoor-couple-portraits','/privacy','/terms']){
   for(const w of [390,1440]){await viewport(w,w===390?844:900);await navigate(route);const r=await evaluate(`({overflow:document.documentElement.scrollWidth>innerWidth,broken:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),h1:document.querySelectorAll('h1').length})`);check(route+' '+w,!r.overflow&&r.broken.length===0&&r.h1===1,r);}if(['/work','/contact','/services'].includes(route))await screenshot(route.slice(1)+'-1440',true);
  }
- for(const [slug,service] of [['stories','stories'],['food-beverage','food-beverage'],['commercial','commercial'],['live','live-concerts']]){
+ for(const [slug,service] of [['stories','stories'],['food-beverage','food-beverage'],['commercial','commercial'],['live','live-concerts'],['sports','sports']]){
   await navigate('/work/'+slug);await click('.editorial-masthead a[href^="/book"]');await delay(700);
   check('Category enquiry '+slug,await evaluate(`document.querySelector('#enquiry-service')?.value===${JSON.stringify(service)}`));
  }

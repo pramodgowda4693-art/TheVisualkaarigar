@@ -2,12 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StudioHeroStory } from "@/components/home/StudioHeroStory";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { StudioStory } from "@/components/home/StudioStory";
 import { ServiceExplorer } from "@/components/home/ServiceExplorer";
 import { FAQPreview } from "@/components/home/FAQPreview";
 import { ProcessSteps } from "@/components/home/ProcessSteps";
-import { ClientVoices } from "@/components/home/ClientVoices";
+import { ClientBrands } from "@/components/home/ClientBrands";
 import { StudioExperience } from "@/components/home/StudioExperience";
+import { ImageStreamHero } from "@/components/ui/image-stream-hero";
+
+// Optimized copies of originals in /images, matched in content/gallery-manifest.json.
+const streamImages = [
+  "live-vocal-performance--performance",
+  "outdoor-couple-portraits--couple-portrait",
+  "festival-after-dark--green-lasers",
+  "family-portraits--family-with-baby",
+  "the-yellow-diary-live--yellow-diary-stage",
+  "family-ceremony--decorated-cradle",
+  "live-music-in-colour--magenta-vocals",
+  "celebration-in-song--dancing-together",
+  "open-air-live-set--blue-stage-light",
+].map(photo => ({ src: `/media/thumbs/${photo}.webp` }));
 
 export const metadata: Metadata = {
   title: { absolute: "The Visual Kaarigar | Bengaluru Photography & Cinematography" },
@@ -18,12 +31,14 @@ export default function HomePage() {
   return (
     <>
       <StudioHeroStory />
+      <section className="site-shell py-5" aria-label="Photo stream">
+        <ImageStreamHero images={streamImages} axis={50} />
+      </section>
+      <StudioExperience />
       <ServiceExplorer />
       <SelectedWork />
-      <StudioStory />
-      <StudioExperience />
       <ProcessSteps />
-      <ClientVoices />
+      <ClientBrands />
       <FAQPreview expanded />
       <section className="home-enquiry studio-section" aria-labelledby="home-enquiry-title">
         <div className="site-shell">
