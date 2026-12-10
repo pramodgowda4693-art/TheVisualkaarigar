@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./exhibition.css";
 import "./studio-intro.css";
+import "./journal.css";
 import { StudioIntro, StudioIntroHead } from "@/components/layout/StudioIntro";
 import { ThemeProvider } from "@/components/theme-provider";
 import { HeroScopedNavbar } from "@/components/layout/HeroScopedNavbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/content/site";
+import { StructuredData } from "@/components/seo/StructuredData";
+import { absoluteUrl, organizationId, websiteId } from "@/lib/seo";
+import { Analytics } from "@/components/analytics/Analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -42,6 +46,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export default function RootLayout({
@@ -50,8 +58,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" id="top" suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <StudioIntroHead />
       </head>
       <body>
@@ -66,9 +75,23 @@ export default function RootLayout({
             Skip to main content
           </a>
           <HeroScopedNavbar />
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, url: siteConfig.url, telephone: siteConfig.contact.phone, founder: { "@type": "Person", name: siteConfig.contact.leadCreative }, sameAs: [siteConfig.social.instagram] }).replace(/</g, "\\u003c") }} />
+          <StructuredData nodes={[{
+            "@type": "Organization",
+            "@id": organizationId,
+            name: siteConfig.name,
+            url: siteConfig.url,
+            description: siteConfig.description,
+            logo: absoluteUrl("/icon.png"),
+            telephone: siteConfig.contact.phone,
+            areaServed: { "@type": "City", name: "Bengaluru" },
+            sameAs: [siteConfig.social.instagram],
+          }, {
+            "@type": "WebSite", "@id": websiteId, url: siteConfig.url, name: siteConfig.name,
+            inLanguage: "en-IN", publisher: { "@id": organizationId },
+          }]} />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

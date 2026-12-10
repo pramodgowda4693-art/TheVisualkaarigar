@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { Menu, Phone } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
@@ -22,8 +21,6 @@ export function HeroScopedNavbar() {
   const focusOnExpand = useRef(false);
   const scroll = useRef({ expanded: true, edge: 0 });
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const reduceMotion = useReducedMotion();
 
   function changeExpanded(value: boolean, y: number) {
     scroll.current = { expanded: value, edge: y };
@@ -43,44 +40,48 @@ export function HeroScopedNavbar() {
     }
   }, [expanded]);
 
-  useMotionValueEvent(scrollY, "change", latest => {
-    const position = Math.max(0, latest);
-    const state = scroll.current;
-    if (menuOpen || content.current?.querySelector(":focus-visible")) {
-      state.edge = position;
-      return;
-    }
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const position = Math.max(0, window.scrollY);
+      const state = scroll.current;
+      if (menuOpen || content.current?.querySelector(":focus-visible")) {
+        state.edge = position;
+        return;
+      }
 
-    if (state.expanded) {
-      state.edge = Math.min(state.edge, position);
-      if (position > scrollThreshold && position - state.edge >= collapseDistance) {
-        changeExpanded(false, position);
-      }
-    } else {
-      state.edge = Math.max(state.edge, position);
-      if (position <= scrollThreshold || state.edge - position >= expandDistance) {
-        changeExpanded(true, position);
+      if (state.expanded) {
+        state.edge = Math.min(state.edge, position);
+        if (position > scrollThreshold && position - state.edge >= collapseDistance) {
+          changeExpanded(false, position);
+        }
+      } else {
+        state.edge = Math.max(state.edge, position);
+        if (position <= scrollThreshold || state.edge - position >= expandDistance) {
+          changeExpanded(true, position);
+        }
       }
     }
-  });
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [menuOpen]);
 
   return (
     <>
       <header className={`studio-header ${styles.header}`} data-collapsed={!expanded}>
-        <motion.div
-          className={styles.capsule}
-          initial={false}
-          animate={{ width: expanded ? "auto" : 52 }}
-          transition={reduceMotion ? { duration: 0 } : { type: "spring", damping: 25, stiffness: 310 }}
-        >
-          <motion.div
+        <div className={styles.capsule}>
+          <div
             id="studio-header-content"
             ref={content}
             className={styles.content}
             aria-hidden={!expanded}
-            initial={false}
-            animate={{ opacity: expanded ? 1 : 0, x: expanded || reduceMotion ? 0 : -12 }}
-            transition={{ duration: reduceMotion ? 0 : .18, delay: expanded && !reduceMotion ? .08 : 0 }}
           >
             <StudioBrand />
             <nav className={styles.nav} aria-label="Main navigation">
@@ -88,6 +89,7 @@ export function HeroScopedNavbar() {
                 <Link
                   key={href}
                   href={href}
+                  prefetch={false}
                   aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
                 >
                   {label}
@@ -113,25 +115,22 @@ export function HeroScopedNavbar() {
                 <Menu size={21} aria-hidden="true" />
               </button>
             </div>
-          </motion.div>
-          <motion.button
+          </div>
+          <button
             className={styles.expand}
             type="button"
             aria-label="Expand navigation"
             aria-controls="studio-header-content"
             aria-expanded={expanded}
             disabled={expanded}
-            initial={false}
-            animate={{ opacity: expanded ? 0 : 1, scale: expanded && !reduceMotion ? .78 : 1 }}
-            transition={{ duration: reduceMotion ? 0 : .18, delay: expanded || reduceMotion ? 0 : .09 }}
             onClick={() => {
               focusOnExpand.current = true;
               changeExpanded(true, window.scrollY);
             }}
           >
             <Menu size={22} aria-hidden="true" />
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
       </header>
       <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
     </>

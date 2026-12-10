@@ -35,6 +35,16 @@ async function main(){
   for(const folder of ['projects','thumbs']){for(const file of fs.readdirSync(path.join(mediaDir,folder),{recursive:true}).filter(f=>f.endsWith('.jpg'))){const src='/media/'+folder+'/'+file.replaceAll('\\','/');const data=await evaluate(`(async()=>{const img=new Image();img.src=${JSON.stringify(src)};await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL('image/webp',.84).split(',')[1];})()`);const source=path.join(mediaDir,folder,file),destination=source.replace(/\.jpg$/,'.webp');fs.writeFileSync(destination,Buffer.from(data,'base64'));original+=fs.statSync(source).size;optimized+=fs.statSync(destination).size;count++;}}
   fs.writeFileSync(path.join(artifacts,'image-optimization.json'),JSON.stringify({count,originalBytes:original,webpBytes:optimized,savedPercent:Math.round((1-optimized/original)*100)},null,2));console.log('Optimized',count,'images',original,'to',optimized,'bytes');return;
  }
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+   window.qaObservedTitlePlane = false;
+   const observer = new MutationObserver(records => {
+     if (records.some(record => record.target.hasAttribute?.("data-hero-plane") && record.target.style.visibility === "visible")) {
+       window.qaObservedTitlePlane = true;
+       observer.disconnect();
+     }
+   });
+   observer.observe(document, { subtree: true, attributes: true, attributeFilter: ["style"] });
+ `});
  await send('Page.navigate',{url:'http://127.0.0.1:4174/'});
  let introOpen=false;
  for(let i=0;i<40&&!introOpen;i++){
@@ -42,8 +52,6 @@ async function main(){
   introOpen=await evaluate('document.querySelector("#studio-intro")?.open === true').catch(()=>false);
  }
  check('Intro opens on first visit',introOpen);
- if(introOpen)await click('.studio-intro__skip');await delay(550);
- check('Skip restores homepage',await evaluate('!document.querySelector("#studio-intro").open && !document.documentElement.hasAttribute("data-studio-intro")'));
  const duringIntro=async expression=>{
   for(let i=0;i<48;i++){
    if(await evaluate(expression))return true;
@@ -51,31 +59,56 @@ async function main(){
   }
   return false;
  };
+ if(introOpen){
+  await duringIntro('getComputedStyle(document.querySelector("#studio-intro")).position === "fixed"');
+  const {x,y}=await evaluate(`(() => {
+    const rect=document.querySelector(".studio-intro__skip").getBoundingClientRect();
+    return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+  })()`);
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+ }
+ check('Skip restores homepage',await duringIntro('!document.querySelector("#studio-intro").open && !document.documentElement.hasAttribute("data-studio-intro")'));
  const visibleHeadline=`(() => {
   const headline = document.querySelector('#home-title');
   const letters = [...headline.querySelectorAll('[data-hero-letter]')];
+  const accent = headline.querySelector('[data-hero-accent]');
   return headline.getAttribute('aria-label') === 'Visual Stories, Crafted with Intent.' &&
+    accent.textContent === 'Crafted with Intent.' &&
+    accent.childElementCount === 0 &&
+    getComputedStyle(accent).clipPath === 'none' &&
     document.querySelector('[data-hero-icons]').style.visibility === 'hidden' &&
     letters.length > 0 && letters.every(letter => {
       const style = getComputedStyle(letter);
       return style.opacity === '1' && style.visibility === 'visible' && style.clipPath === 'none';
     });
  })()`;
- check('Pixel plane starts the title transition',await duringIntro('document.querySelector("[data-hero-plane]").style.visibility==="visible"'));
+ check('Pixel plane starts the title transition',await duringIntro('window.qaObservedTitlePlane'));
  check('Pixel icons give way to the headline',await duringIntro(`(() => {
   const letters = document.querySelectorAll('[data-hero-letter]');
+  const accent = document.querySelector('[data-hero-accent]');
   return document.querySelector('[data-hero-icons]').style.visibility === 'visible' &&
     getComputedStyle(letters[0]).opacity === '1' && letters[0].style.clipPath.includes(' 0% ') &&
-    letters[letters.length-1].style.clipPath.includes('100%');
+    accent.style.clipPath.includes('100%');
+ })()`));
+ check('Italic headline uses one continuous wipe',await duringIntro(`(() => {
+  const accent = document.querySelector('[data-hero-accent]');
+  return accent.childElementCount === 0 &&
+    accent.style.clipPath.startsWith('inset(') && !accent.style.clipPath.includes('100%') &&
+    CSS.supports('clip-path', accent.style.clipPath);
  })()`));
  check('Title transition settles on the visible headline',await duringIntro(visibleHeadline));
  await navigate('/');
  check('Default light theme',await evaluate('!document.documentElement.classList.contains("dark")'));
  check('Intro plays once per session',await evaluate('!document.querySelector("#studio-intro").open'));
- for(const [w,h] of [[320,568],[360,640],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080],[844,390]]){
+ for(const [w,h] of [[320,568],[360,640],[390,844],[430,932],[768,1024],[820,900],[1024,768],[1280,800],[1440,900],[1920,1080],[844,390]]){
   await viewport(w,h);await navigate('/');
   const layout=await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,broken:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),h1:document.querySelector('h1').getBoundingClientRect().right,primary:document.querySelector('[data-story-opening] a[href="/work"]').getBoundingClientRect().bottom,secondary:document.querySelector('[data-story-opening] a[href="/book"]').getBoundingClientRect().bottom})`);
   check('Home '+w+'×'+h,layout.width===w&&layout.scroll<=w&&layout.broken.length===0&&layout.h1<=w&&layout.primary<=h&&layout.secondary<=h,layout);
+  if(w===820)check('Desktop controls fit at the header breakpoint',await evaluate(`(() => {
+    const content=document.getElementById("studio-header-content");
+    return content.lastElementChild.getBoundingClientRect().right<=content.parentElement.getBoundingClientRect().right;
+  })()`));
   if([390,1440,768].includes(w))await screenshot('home-'+w);
  }
  await viewport(1440,900);await navigate('/');
@@ -89,13 +122,24 @@ async function main(){
   check('Motion '+progress,bounds.length===12&&bounds.every(transform=>transform.includes('translate')&&!transform.includes('NaN')));
   if(progress===.45)await screenshot('motion-stack');
  }
- await click('[data-story-opening] a[href="#home-services"]');await delay(800);
- check('Skip goes straight to services',await evaluate('location.hash==="#home-services" && document.querySelectorAll(".work-category-card").length===4 && document.querySelector("#home-services").getBoundingClientRect().top<200'));
+ await click('[data-story-opening] a[href="#home-services"]');
+ check('Skip goes straight to services',await duringIntro('location.hash==="#home-services" && document.querySelectorAll(".work-category-card").length===4 && document.querySelector("#home-services").getBoundingClientRect().top<200'));
  await screenshot('home-categories-1440');
  check('Lens panel removed and manifesto retained',await evaluate('!document.querySelector("[data-story-lens]") && !!document.querySelector("[data-story-manifesto]")'));
- check('Photo stream follows the hero, then featured artists',await evaluate(`(() => {
+ check('Client brands follow the protected hero',await evaluate(`(() => {
+  const hero = document.querySelector("[data-story-sequence]").parentElement;
+  return hero.nextElementSibling.classList.contains("client-brands") &&
+    hero.nextElementSibling.nextElementSibling.getAttribute("aria-labelledby") === "studio-intro-title";
+ })()`));
+ check('The manifesto replaces the former philosophy heading',await evaluate(`(() => {
+  const manifesto = document.querySelector("[data-story-manifesto]");
+  return document.querySelector("#home-services").nextElementSibling === manifesto &&
+    !document.getElementById("art-of-seeing") &&
+    manifesto.nextElementSibling.getAttribute("aria-label") === "Photo stream";
+ })()`));
+ check('The photo stream leads into featured artists',await evaluate(`(() => {
   const stream = document.querySelector("[aria-label='Photo stream']");
-  return stream?.previousElementSibling.hasAttribute("data-site-hero") && stream.nextElementSibling.classList.contains("studio-experience");
+  return stream?.closest("section").nextElementSibling.classList.contains("studio-experience");
  })()`));
  check('All four work cards have covers',await evaluate('document.querySelectorAll(".work-category-photo img").length === 4'));
  const artistRail = '[role="region"][aria-label="artist photographs"]';
@@ -106,6 +150,8 @@ async function main(){
  await click('[aria-label="Previous artist photographs"]');
  await delay(750);
  check('Artist rail scrolls back',await evaluate('document.querySelector(' + JSON.stringify(artistRail) + ').scrollLeft < 2'));
+ await evaluate('document.querySelector(".client-brands").scrollIntoView({block:"center",behavior:"instant"})');
+ await delay(300);
  const logoPosition=()=>evaluate('new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".client-brand-track")).transform).m41');
  const logoStart=await logoPosition();
  await delay(250);
@@ -161,7 +207,7 @@ async function main(){
  const {identifier: blockIntro}=await send('Page.addScriptToEvaluateOnNewDocument',{source:`
    const play = HTMLMediaElement.prototype.play;
    HTMLMediaElement.prototype.play = function () {
-     if (this.src.endsWith('/media/studio-intro.mp4')) {
+     if (this.src.endsWith('/media/studio-intro-web.mp4')) {
        window.introAutoplayBlocked = true;
        return Promise.reject(new DOMException('Autoplay blocked for test', 'NotAllowedError'));
      }
@@ -169,14 +215,21 @@ async function main(){
    };
  `});
  await evaluate('sessionStorage.removeItem("tvk-studio-visited")');
+ await viewport(1440,900);
  await navigate('/');
  await delay(550);
  check('Intro recovers if autoplay is unavailable',await evaluate('window.introAutoplayBlocked && !document.querySelector("#studio-intro").open && !document.documentElement.hasAttribute("data-studio-intro")'));
  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:blockIntro});
+ await viewport(390,844);await navigate('/');
+ check('Mobile defers the intro until requested',await evaluate('!document.querySelector("#studio-intro").open && !document.querySelector("#studio-intro video").hasAttribute("src")'));
+ await click('[data-play-studio-intro]');
+ check('Mobile can play the authored intro',await evaluate('document.querySelector("#studio-intro").open && document.querySelector("#studio-intro video").src.endsWith("/media/studio-intro-web.mp4")'));
+ await click('.studio-intro__skip');await delay(450);
  await evaluate('sessionStorage.removeItem("tvk-studio-visited")');
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await viewport(1440,900);await navigate('/');check('Reduced motion has no intro, pinned stage or footer video source',await evaluate('!document.querySelector("#studio-intro").open && !document.querySelector("[data-site-hero]").hasAttribute("data-story-animated") && !document.querySelector(".footer-bg").hasAttribute("src")'));await screenshot('home-reduced-motion');await click('.studio-questions summary');check('FAQ opens with native control',await evaluate('document.querySelector(".studio-questions details").open'));
  check('No runtime errors',consoleErrors.length===0,consoleErrors);
  fs.writeFileSync(path.join(artifacts,'browser-qa.json'),JSON.stringify({checks,consoleErrors},null,2));console.log(JSON.stringify({passed:checks.filter(c=>c.pass).length,total:checks.length,failures:checks.filter(c=>!c.pass)},null,2));
+ if(checks.some(check=>!check.pass))process.exitCode=1;
  if(checks.some(c=>!c.pass))process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(ws){try{await send('Browser.close');}catch{}ws.close();}if(chrome)chrome.kill();server.close();});

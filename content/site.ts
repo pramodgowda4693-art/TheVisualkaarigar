@@ -2,7 +2,9 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
+  { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
+  { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -11,7 +13,7 @@ export const siteConfig = {
   shortName: "TVK",
   tagline: "The art of seeing.",
   description: "Photography and cinematography for people, brands and live experiences.",
-  url: "https://thevisualkaarigar.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://thevisualkaarigar.netlify.app").replace(/\/$/, ""),
   showreel: null as { src: string; poster?: string } | null,
 
   contact: {

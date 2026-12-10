@@ -99,10 +99,14 @@ export function getWorkCategoryProjects(category: WorkCategory) {
   return getProjectsByCategory("all").filter(project => project.category.some(slug => category.categories.includes(slug)));
 }
 
-export function projectEnquiryHref(project: Project) {
+export function getProjectService(project: Project) {
   const category = workCategories.find(item => project.category.some(slug => item.categories.includes(slug)));
-  const service = category?.services.find(slug => project.category.includes(slug)) ??
+  return category?.services.find(slug => project.category.includes(slug)) ??
     (category?.slug === "stories" ? "stories" : category?.services[0]);
+}
+
+export function projectEnquiryHref(project: Project) {
+  const service = getProjectService(project);
   const params = new URLSearchParams({ project: project.slug });
   if (service) params.set("service", service);
   return `/book?${params}`;

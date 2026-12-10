@@ -8,26 +8,36 @@
     "start": "node scripts/preview.cjs",
     "preview": "node scripts/preview.cjs",
     "check:export": "node scripts/check-export.cjs",
-    "lint": "next lint"
+    "lint": "eslint app components content lib next.config.mjs",
+    "images": "node scripts/build-photo-variants.cjs",
+    "prebuild": "npm run images",
+    "predev": "npm run images",
+    "prelint": "npm run images",
+    "postbuild": "node scripts/build-route-redirects.cjs"
   },
   "dependencies": {
-    "next": "^14.2.35",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "next": "^15.5.29",
+    "next-themes": "^0.3.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "framer-motion": "^11.0.0",
-    "next-themes": "^0.3.0",
-    "lucide-react": "^0.400.0",
-    "zod": "^3.23.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "typescript": "^5",
-    "tailwindcss": "^3.4.0",
-    "postcss": "^8",
     "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "^14.2.35"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "postcss": "8.5.34",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }

@@ -1,11 +1,11 @@
 "use client";
 
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
-import Image from "next/image";
+import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { animateStudioHero } from "./animateStudioHero";
+import { animateStudioHero, animateStudioManifesto } from "./animateStudioHero";
 import styles from "./StudioHeroStory.module.css";
 
 const photographs = [
@@ -73,7 +73,7 @@ export function StudioHeroStory() {
             <p className={styles.brand}>{siteConfig.name}</p>
             <h1 id="home-title" className={styles.headline} data-story-headline aria-label={headline.join(" ")}>
               <AnimatedWords text={headline[0]} wipe /><br />
-              <em className={styles.accent}><AnimatedWords text={headline[1]} wipe /></em>
+              <em className={styles.accent} data-hero-accent aria-hidden="true">{headline[1]}</em>
             </h1>
             <p className={styles.description}>{siteConfig.description}</p>
             <p className={styles.location}>Based in Bengaluru. Available for assignments across locations.</p>
@@ -88,6 +88,7 @@ export function StudioHeroStory() {
           <div className={styles.plane} data-hero-plane aria-hidden="true"><PixelIcon /></div>
           <div className={styles.storyControls}>
             <span aria-hidden="true"><ArrowDown size={15} /> Scroll to explore</span>
+            <button type="button" className={styles.introTrigger} data-play-studio-intro aria-haspopup="dialog">Play studio intro</button>
             <a href="#home-services">Skip to services</a>
           </div>
         </header>
@@ -96,7 +97,7 @@ export function StudioHeroStory() {
           <div className={styles.cards} aria-hidden="true">
             {photographs.map(([file, alt], i) => (
               <figure className={styles.card} data-story-card key={file} style={{ "--fan-slot": i - 2.5 } as CSSProperties}>
-                <Image src={`/media/thumbs/${file}.webp`} alt={alt} fill sizes="(max-width: 819px) 30vw, 220px" priority={i === 2 || i === 3} loading={i === 2 || i === 3 ? undefined : "lazy"} />
+                <ResponsivePhoto src={`/media/thumbs/${file}.webp`} alt={alt} fill sizes="(max-width: 819px) 30vw, 220px" priority={i === 2} loading={i === 2 || i === 3 ? "eager" : "lazy"} />
               </figure>
             ))}
           </div>
@@ -107,34 +108,45 @@ export function StudioHeroStory() {
           </section>
         </div>
       </section>
-
-      <section className={styles.manifesto} data-story-manifesto aria-labelledby="hero-manifesto-title">
-        <div className={styles.manifestoStage} data-story-manifesto-stage>
-          <h2 id="hero-manifesto-title" className="sr-only">For the moments you feel and the stories you keep.</h2>
-          <div className={styles.track} data-story-track aria-hidden="true">
-            <div className={styles.manifestoIntro} data-story-item>
-              <span className={styles.sticker}>Bengaluru, India</span>
-              <AnimatedWords text="For the moments" /><br />
-              <em><AnimatedWords text="you feel." /></em>
-            </div>
-            <figure className={styles.manifestoPhoto} data-story-item>
-              <Image src="/media/thumbs/portraits-in-ivory--flower-close-up.webp" alt="" fill sizes="260px" />
-            </figure>
-            <div className={styles.manifestoLine} data-story-item>
-              <AnimatedWords text="And the stories" /> <em><AnimatedWords text="you keep." /></em>
-            </div>
-            <figure className={styles.manifestoPhoto} data-story-item>
-              <Image src="/media/studio/in-motion.jpg" alt="" fill sizes="260px" />
-            </figure>
-            <div className={styles.manifestoEnd} data-story-item>
-              <span className={styles.sticker}>Photography</span>
-              <span className={styles.sticker}>Cinematography</span>
-              <AnimatedWords text="The Visual Kaarigar." />
-            </div>
-          </div>
-          <a className={styles.continue} href="#home-services">What we capture</a>
-        </div>
-      </section>
     </div>
+  );
+}
+
+export function StudioManifesto() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!root.current) return;
+    return animateStudioManifesto(root.current);
+  }, []);
+
+  return (
+    <section ref={root} className={styles.manifesto} data-story-manifesto aria-labelledby="hero-manifesto-title">
+      <div className={styles.manifestoStage} data-story-manifesto-stage>
+        <h2 id="hero-manifesto-title" className="sr-only">For the moments you feel and the stories you keep.</h2>
+        <div className={styles.track} data-story-track aria-hidden="true">
+          <div className={styles.manifestoIntro} data-story-item>
+            <span className={styles.sticker}>Bengaluru, India</span>
+            <AnimatedWords text="For the moments" /><br />
+            <em><AnimatedWords text="you feel." /></em>
+          </div>
+          <figure className={styles.manifestoPhoto} data-story-item>
+            <ResponsivePhoto src="/media/thumbs/portraits-in-ivory--flower-close-up.webp" alt="" fill sizes="260px" />
+          </figure>
+          <div className={styles.manifestoLine} data-story-item>
+            <AnimatedWords text="And the stories" /> <em><AnimatedWords text="you keep." /></em>
+          </div>
+          <figure className={styles.manifestoPhoto} data-story-item>
+            <ResponsivePhoto src="/media/studio/in-motion.jpg" alt="" fill sizes="260px" />
+          </figure>
+          <div className={styles.manifestoEnd} data-story-item>
+            <span className={styles.sticker}>Photography</span>
+            <span className={styles.sticker}>Cinematography</span>
+            <AnimatedWords text="The Visual Kaarigar." />
+          </div>
+        </div>
+        <a className={styles.continue} href="#home-services">What we capture</a>
+      </div>
+    </section>
   );
 }

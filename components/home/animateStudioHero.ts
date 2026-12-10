@@ -48,18 +48,15 @@ export function animateStudioHero(root: HTMLDivElement) {
   const heroCopy = element("copy");
   const stage = element("stage");
   const process = element("process");
-  const manifesto = element("manifesto");
-  const manifestoStage = element("manifesto-stage");
-  const track = element("track");
   const headline = element("headline");
   const letters = Array.from(headline.querySelectorAll<HTMLElement>("[data-hero-letter]"));
+  const accent = headline.querySelector<HTMLElement>("[data-hero-accent]")!;
+  const titleCharacters = letters.length + (accent.textContent?.replace(/\s/g, "").length ?? 0);
   const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-story-card]"));
-  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-story-item]"));
   const iconRow = root.querySelector<HTMLElement>("[data-hero-icons]")!;
   const icons = Array.from(iconRow.children) as HTMLElement[];
   const plane = root.querySelector<HTMLElement>("[data-hero-plane]")!;
   const staticLayout = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 600px)");
-  const compactManifesto = window.matchMedia("(max-width: 819px)");
 
   let frame = 0;
   let lastTime = 0;
@@ -67,13 +64,15 @@ export function animateStudioHero(root: HTMLDivElement) {
   let introDone = false;
   let progress: number | undefined;
   let poses: Pose[] = [];
-  let w = 0, h = 0, cardWidth = 0, navHeight = 0;
-  let sequenceTop = 0, sequenceDistance = 1, manifestoTop = 0, manifestoDistance = 1, manifestoHeight = 0, trackWidth = 0;
+  let w = 0, h = 0, cardWidth = 0;
+  let sequenceTop = 0, sequenceDistance = 1, sequenceEnd = 0;
   let fanY = 0;
   let iconWidth = 0, iconStep = 0, iconX = 0, iconY = 0;
   let headlineLeft = 0, headlineWidth = 0;
   let mobile = false;
   let needsMeasure = true;
+  let lastY = -1;
+  let finalCardsPainted = false;
 
   const measure = () => {
     w = stage.clientWidth;
@@ -81,13 +80,9 @@ export function animateStudioHero(root: HTMLDivElement) {
     mobile = w < 820 && w < h * 1.1;
     cardWidth = cards[0].offsetWidth;
     fanY = mobile ? Math.max(h * .71, heroCopy.offsetHeight + cardWidth * .7 + 12) : h * .82;
-    navHeight = document.querySelector<HTMLElement>(".studio-header")?.offsetHeight ?? 78;
     sequenceTop = sequence.getBoundingClientRect().top + window.scrollY;
     sequenceDistance = Math.max(1, sequence.offsetHeight - h);
-    manifestoTop = manifesto.getBoundingClientRect().top + window.scrollY;
-    manifestoHeight = manifesto.offsetHeight;
-    manifestoDistance = Math.max(1, manifestoHeight - manifestoStage.offsetHeight);
-    trackWidth = track.scrollWidth;
+    sequenceEnd = sequenceTop + sequence.offsetHeight;
     iconWidth = icons[0].offsetWidth;
     iconStep = icons[1].offsetLeft - icons[0].offsetLeft;
     iconX = (w - (icons.length - 1) * iconStep) / 2;
@@ -103,6 +98,7 @@ export function animateStudioHero(root: HTMLDivElement) {
 
   const finishIntro = () => {
     letters.forEach(letter => letter.style.removeProperty("clip-path"));
+    accent.style.removeProperty("clip-path");
     iconRow.style.visibility = "hidden";
     plane.style.visibility = "hidden";
     introDone = true;
@@ -120,10 +116,16 @@ export function animateStudioHero(root: HTMLDivElement) {
       plane.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${angle}deg) scale(${1 - .4 * fade})`;
     }
     const reveal = range(t, 1.87, 5.26);
+    const revealedCharacters = reveal * titleCharacters;
     letters.forEach((letter, i) => {
-      const wipe = range(reveal * letters.length - i, .15, .92);
+      const wipe = range(revealedCharacters - i, .15, .92);
       letter.style.clipPath = `inset(-15% ${(1 - wipe) * 100}% -20% 0)`;
     });
+    const remaining = 1 - range(revealedCharacters, letters.length, titleCharacters);
+    // Wipe the intact italic line and reserve room for glyphs that extend past their advance width.
+    accent.style.clipPath = remaining > 0
+      ? `inset(-.35em calc(${remaining * 100}% + ${remaining * .6}em - .3em) -.35em -.3em)`
+      : "none";
     const morph = reveal * 17;
     iconRow.style.visibility = t >= 1.27 ? "visible" : "hidden";
     icons.forEach((icon, i) => {
@@ -186,7 +188,7 @@ export function animateStudioHero(root: HTMLDivElement) {
     opening.inert = openingFade < .15;
 
     let settled = true;
-    cards.forEach((card, i) => {
+    if (raw < 1 || !finalCardsPainted || needsMeasure) cards.forEach((card, i) => {
       const target = targetPose(i, p, introTime);
       const current = poses[i];
       const angleJump = current && p > .41 && Math.abs(target[2] - current[2]) > 80;
@@ -196,9 +198,12 @@ export function animateStudioHero(root: HTMLDivElement) {
       poses[i] = pose;
       settled &&= Math.hypot(pose[0] - target[0], pose[1] - target[1]) < 2.5
         && Math.abs(pose[2] - target[2]) < .8 && Math.abs(pose[3] - target[3]) < .015;
-      card.style.transform = `translate(${pose[0]}px,${pose[1]}px) translate(-50%,-50%) rotate(${pose[2]}deg)`;
-      card.style.opacity = String(pose[3]);
+      if (!current || current[0] !== pose[0] || current[1] !== pose[1] || current[2] !== pose[2]) {
+        card.style.transform = `translate(${pose[0]}px,${pose[1]}px) translate(-50%,-50%) rotate(${pose[2]}deg)`;
+      }
+      if (!current || current[3] !== pose[3]) card.style.opacity = String(pose[3]);
     });
+    finalCardsPainted = raw === 1 && Math.abs(raw - p) <= .00015 && settled;
 
     const processOpacity = openingFade === 0
       ? ease(range(scrollWithinHero, openingEnd, openingEnd + h * .09))
@@ -208,22 +213,7 @@ export function animateStudioHero(root: HTMLDivElement) {
     process.inert = processOpacity < .4;
     process.dataset.revealed = String(processOpacity > .15);
 
-    let x = 0;
-    if (compactManifesto.matches) {
-      track.style.removeProperty("transform");
-    } else {
-      const mp = range(y + h * .32, manifestoTop, manifestoTop + manifestoDistance + h * .32);
-      const lead = w * .065;
-      x = mix(lead, Math.min(lead, w * .91 - trackWidth), mp);
-      track.style.transform = `translate(${x}px, -50%)`;
-    }
-    if (y + h * .94 >= manifestoTop) {
-      items.forEach(item => {
-        if (compactManifesto.matches || item.offsetLeft + x < w * .95) item.dataset.revealed = "true";
-      });
-    }
-    const navOverManifesto = y + navHeight >= manifestoTop && y + navHeight < manifestoTop + manifestoHeight;
-    root.dataset.storyDark = String(navOverManifesto);
+    lastY = y;
 
     if ((!introDone && !introPlaying) || Math.abs(raw - p) > .00015 || !settled) {
       schedule();
@@ -233,16 +223,19 @@ export function animateStudioHero(root: HTMLDivElement) {
   };
 
   function schedule() {
-    if (!frame && !staticLayout.matches) frame = requestAnimationFrame(tick);
+    if (frame || staticLayout.matches || document.hidden) return;
+    if (!needsMeasure && finalCardsPainted && lastY > sequenceEnd && window.scrollY > sequenceEnd) return;
+    frame = requestAnimationFrame(tick);
   }
 
   const resize = () => {
     needsMeasure = true;
+    finalCardsPainted = false;
     schedule();
   };
   const observer = new ResizeObserver(resize);
   const introObserver = new MutationObserver(schedule);
-  const animated = [opening, process, track, iconRow, plane, ...cards, ...letters, ...icons, ...items];
+  const animated = [opening, process, iconRow, plane, accent, ...cards, ...letters, ...icons];
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -251,6 +244,8 @@ export function animateStudioHero(root: HTMLDivElement) {
     introDone = false;
     progress = undefined;
     poses = [];
+    finalCardsPainted = false;
+    lastY = -1;
     animated.forEach(node => {
       if (cards.includes(node)) {
         node.style.removeProperty("transform");
@@ -263,7 +258,6 @@ export function animateStudioHero(root: HTMLDivElement) {
     opening.inert = false;
     process.inert = false;
     delete root.dataset.storyAnimated;
-    delete root.dataset.storyDark;
   }
 
   const setup = () => {
@@ -275,10 +269,12 @@ export function animateStudioHero(root: HTMLDivElement) {
   observer.observe(root);
   observer.observe(heroCopy);
   observer.observe(headline);
-  observer.observe(track);
   introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-studio-intro"] });
   window.addEventListener("resize", resize);
   window.addEventListener("scroll", schedule, { passive: true });
+  document.addEventListener("visibilitychange", schedule);
+  root.addEventListener("focusin", schedule);
+  root.addEventListener("focusout", schedule);
   staticLayout.addEventListener("change", setup);
   setup();
 
@@ -288,6 +284,93 @@ export function animateStudioHero(root: HTMLDivElement) {
     introObserver.disconnect();
     window.removeEventListener("resize", resize);
     window.removeEventListener("scroll", schedule);
+    document.removeEventListener("visibilitychange", schedule);
+    root.removeEventListener("focusin", schedule);
+    root.removeEventListener("focusout", schedule);
     staticLayout.removeEventListener("change", setup);
+  };
+}
+
+export function animateStudioManifesto(root: HTMLElement) {
+  const stage = root.querySelector<HTMLElement>("[data-story-manifesto-stage]")!;
+  const track = root.querySelector<HTMLElement>("[data-story-track]")!;
+  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-story-item]"));
+  const staticLayout = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 600px)");
+  const compactLayout = window.matchMedia("(max-width: 819px)");
+  let near = false;
+  let frame = 0;
+  let stageHeight = 0;
+  let trackWidth = 0;
+  let offsets: number[] = [];
+
+  const paint = () => {
+    frame = 0;
+    const section = root.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const navHeight = document.querySelector<HTMLElement>(".studio-header")?.offsetHeight ?? 78;
+    let x = 0;
+    if (!compactLayout.matches) {
+      const lead = section.width * .065;
+      const advance = viewportHeight * .32;
+      const distance = Math.max(1, section.height - stageHeight);
+      const progress = range(-section.top + advance, 0, distance + advance);
+      x = mix(lead, Math.min(lead, section.width * .91 - trackWidth), progress);
+      track.style.transform = `translate(${x}px, -50%)`;
+    }
+    if (section.top <= viewportHeight * .94) {
+      items.forEach((item, index) => {
+        if (!item.dataset.revealed && (compactLayout.matches || offsets[index] + x < section.width * .95)) {
+          item.dataset.revealed = "true";
+        }
+      });
+    }
+    root.dataset.storyDark = String(section.top <= navHeight && section.bottom > navHeight);
+  };
+
+  const schedule = () => {
+    if (near && !frame && !staticLayout.matches && !document.hidden) frame = requestAnimationFrame(paint);
+  };
+
+  const measure = () => {
+    stageHeight = stage.offsetHeight;
+    trackWidth = track.scrollWidth;
+    offsets = items.map(item => item.offsetLeft);
+    schedule();
+  };
+
+  const configure = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    track.style.removeProperty("transform");
+    delete root.dataset.storyDark;
+    items.forEach(item => { delete item.dataset.revealed; });
+    if (staticLayout.matches) delete root.dataset.storyAnimated;
+    else root.dataset.storyAnimated = "true";
+    measure();
+  };
+
+  const intersection = new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    if (!near) delete root.dataset.storyDark;
+    schedule();
+  }, { rootMargin: "100% 0px" });
+  const observer = new ResizeObserver(measure);
+  observer.observe(stage);
+  observer.observe(track);
+  intersection.observe(root);
+  window.addEventListener("scroll", schedule, { passive: true });
+  staticLayout.addEventListener("change", configure);
+  compactLayout.addEventListener("change", configure);
+  document.addEventListener("visibilitychange", schedule);
+  configure();
+
+  return () => {
+    cancelAnimationFrame(frame);
+    intersection.disconnect();
+    observer.disconnect();
+    window.removeEventListener("scroll", schedule);
+    staticLayout.removeEventListener("change", configure);
+    compactLayout.removeEventListener("change", configure);
+    document.removeEventListener("visibilitychange", schedule);
   };
 }

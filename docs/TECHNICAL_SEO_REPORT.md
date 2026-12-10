@@ -1,0 +1,8 @@
+# Technical SEO
+
+- Next.js exports real route HTML containing page headings, navigation links, metadata and Journal copy. The archive uses links for pagination and client filtering for direct interaction.
+- Page-specific canonicals, Open Graph and Twitter cards use `NEXT_PUBLIC_SITE_URL`. The Netlify URL is the default. A canonical override for an article is optional and an externally canonicalized article is omitted from the local sitemap.
+- Sitemap entries include HTML canonical pages and rights-approved portfolio images where available. Projects with outstanding rights and empty gallery categories retain their URLs with `noindex,follow`. The enquiry continuation is also noindexed and remains crawlable so indexing instructions can be read.
+- JSON-LD identifies the organization and website, relevant pages, services, breadcrumbs, the Journal and BlogPosting entries. Article bylines reference the studio. Existing source data provides the Bengaluru base, primary phone and Instagram. There are no ratings, review claims, postal address or opening hours in schema.
+- Local title targets distinguish portfolio browsing, service enquiries and informational guides. The keyword map uses intent and related pages. Search query volumes are unknown.
+- Local checks parse JSON-LD and the sitemap, check known references and compare titles, descriptions, canonicals, social tags and headings. Record results in the QA report. Production URL testing belongs in the release checklist. [Schema Markup Validator](https://validator.schema.org/) · [Google Rich Results Test](https://search.google.com/test/rich-results)

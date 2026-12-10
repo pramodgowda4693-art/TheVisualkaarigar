@@ -22,18 +22,27 @@ export function FooterFilm({ video, poster }: { video: string; poster: string })
       visible = entry.isIntersecting;
       update();
     });
-    observer.observe(element.parentElement!);
+    const posterObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      element.poster = poster;
+      posterObserver.disconnect();
+    }, { rootMargin: "250px" });
+    const media = element.parentElement;
+    if (!media) return;
+    observer.observe(media);
+    posterObserver.observe(media);
     motion.addEventListener("change", update);
     return () => {
       observer.disconnect();
+      posterObserver.disconnect();
       motion.removeEventListener("change", update);
       element.pause();
     };
-  }, [video]);
+  }, [poster, video]);
 
   return (
     <div className="footer-media" aria-hidden="true">
-      <video ref={film} className="footer-bg" muted loop playsInline preload="none" poster={poster} tabIndex={-1} />
+      <video ref={film} className="footer-bg" muted loop playsInline preload="none" width={1920} height={1080} tabIndex={-1} />
     </div>
   );
 }

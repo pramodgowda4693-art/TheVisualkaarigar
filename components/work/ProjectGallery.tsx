@@ -1,20 +1,33 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import { ArrowLeft, ArrowRight, X, ZoomIn } from "lucide-react";
 import type { MediaAsset } from "@/content/projects";
 
-export function ProjectGallery({ photos }: { photos: MediaAsset[] }) {
+export function ProjectGallery({ photos, initialCount = 18, embedded = false }: { photos: MediaAsset[]; initialCount?: number; embedded?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const [selected, setSelected] = useState(0);
-  const [visible, setVisible] = useState(18);
+  const [visible, setVisible] = useState(initialCount);
   const [open, setOpen] = useState(false);
+  const [photoState, setPhotoState] = useState<"loading" | "ready" | "error">("loading");
   const photo = photos[selected];
 
+  useEffect(() => {
+    if (!open || photoState !== "ready" || photos.length < 2) return;
+    const adjacent = new Set([(selected + 1) % photos.length, (selected + photos.length - 1) % photos.length]);
+    adjacent.forEach(index => {
+      const image = new window.Image();
+      image.fetchPriority = "low";
+      image.src = photos[index].src;
+    });
+  }, [open, photoState, photos, selected]);
+
   const move = (direction: number) => {
+    if (photos.length < 2) return;
+    setPhotoState("loading");
     setSelected((index) => (index + direction + photos.length) % photos.length);
   };
 
@@ -34,21 +47,22 @@ export function ProjectGallery({ photos }: { photos: MediaAsset[] }) {
   };
 
   return (
-    <section className="studio-section studio-photo-essay" aria-label="Project photography">
+    <section className={`${embedded ? "embedded-photo-essay" : "studio-section"} studio-photo-essay`} aria-label="Photography viewer">
       <div className="site-shell studio-photo-essay__grid">
         {photos.slice(0, visible).map((item, index) => (
           <button key={item.id} type="button" className="case-photo" aria-label={`View photo — ${item.alt}`} onClick={(event) => {
             opener.current = event.currentTarget;
             setSelected(index);
+            setPhotoState("loading");
             setOpen(true);
             dialog.current?.showModal();
           }}>
-            <Image src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960} sizes="(max-width: 720px) 100vw, 33vw" />
+            <ResponsivePhoto src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960} sizes="(max-width: 359px) 90vw, (max-width: 899px) 45vw, 30vw" />
             <span aria-hidden="true"><ZoomIn size={18} /></span>
           </button>
         ))}
       </div>
-      {visible < photos.length && <div className="gallery-more"><p>Showing {Math.min(visible, photos.length)} of {photos.length} photographs</p><button className="studio-button studio-button--outline" type="button" onClick={() => setVisible(count => count + 18)}>Load more photographs</button></div>}
+      {visible < photos.length && <div className="gallery-more"><p role="status">Showing {Math.min(visible, photos.length)} of {photos.length} photographs</p><button className="studio-button studio-button--outline" type="button" onClick={() => setVisible(count => count + initialCount)}>Load more photographs</button></div>}
       <dialog
         className="studio-media-dialog case-lightbox"
         ref={dialog}
@@ -56,7 +70,8 @@ export function ProjectGallery({ photos }: { photos: MediaAsset[] }) {
         onKeyDown={onKey}
         onClose={() => {
           setOpen(false);
-          opener.current?.focus();
+          touch.current = null;
+          opener.current?.focus({ preventScroll: true });
         }}
       >
         <button type="button" className="studio-icon-button studio-media-dialog__close" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
@@ -67,8 +82,12 @@ export function ProjectGallery({ photos }: { photos: MediaAsset[] }) {
             <div className="case-lightbox__image" onTouchStart={(event) => {
               const point = event.touches[0];
               if (point) touch.current = { x: point.clientX, y: point.clientY };
-            }} onTouchEnd={onSwipe}>
-              <Image src={photo.src} alt="" fill sizes="95vw" />
+            }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={onSwipe}>
+              {photoState !== "error" && <ResponsivePhoto key={photo.id} src={photo.src} alt="" fill sizes={`min(90vw, ${Math.round((photo.width ?? 1440) / (photo.height ?? 960) * 75)}vh)`} loading="eager"
+                onLoad={() => setPhotoState("ready")} onError={() => setPhotoState("error")} />}
+              {photoState !== "ready" && <p className="case-lightbox__status" role="status">
+                {photoState === "error" ? "This photograph couldn’t load. You can move to another frame or close the gallery." : "Loading photograph…"}
+              </p>}
             </div>
             <div className="case-lightbox__controls">
               <button type="button" className="studio-icon-button" aria-label="Previous photo" onClick={() => move(-1)}><ArrowLeft size={19} aria-hidden="true" /></button>

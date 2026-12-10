@@ -7,7 +7,6 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
-  background: radial-gradient(ellipse at center, var(--background), var(--surface-secondary));
 }
 
 .card {

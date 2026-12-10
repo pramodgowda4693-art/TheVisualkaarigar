@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 
@@ -14,6 +14,16 @@ const clients = [
 
 export function ClientBrands() {
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const target = viewport.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="studio-section site-shell client-brands" aria-labelledby="client-brands-title">
@@ -28,7 +38,7 @@ export function ClientBrands() {
           {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
         </button>
       </div>
-      <div className="client-brand-viewport" data-paused={paused} tabIndex={0} role="region" aria-label="Client logos">
+      <div ref={viewport} className="client-brand-viewport" data-paused={paused || !visible} tabIndex={0} role="region" aria-label="Client logos">
         <div className="client-brand-track">
           {[false, true].map(duplicate => (
             <ul className="client-brand-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
@@ -36,7 +46,7 @@ export function ClientBrands() {
                 <li key={name}>
                   <figure>
                     <div className="client-brand-mark" data-brand={surface}>
-                      <Image src={`/media/clients/${logo}`} alt="" fill loading="eager" sizes="(max-width: 599px) 150px, 24vw" />
+                      <Image src={`/media/clients/${logo}`} alt="" fill sizes="(max-width: 599px) 150px, 24vw" />
                     </div>
                     <figcaption>{name}{location && <span>{location}</span>}</figcaption>
                   </figure>

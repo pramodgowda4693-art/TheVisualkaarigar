@@ -57,7 +57,6 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
       </nav>
       <Link className="studio-button studio-button--gold" href="/book" onClick={close}>Book a Shoot</Link>
       <div className="mobile-services mobile-useful-links">
-        <Link href="/gallery" onClick={close}>Gallery</Link>
         <Link href="/pricing" onClick={close}>Pricing</Link>
         <Link href="/about#faq" onClick={close}>FAQs</Link>
         <a href={siteConfig.contact.phoneHref}>Call Kartik</a>

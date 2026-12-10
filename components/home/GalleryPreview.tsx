@@ -1,6 +1,32 @@
-import Image from "next/image";
 import Link from "next/link";
-const frames = ["family-portraits/outdoor-baby-portrait.jpg", "open-air-live-set/backlit-vocalist.jpg", "portraits-in-ivory/flowers-and-fabric.jpg", "outdoor-couple-portraits/shared-laughter.jpg"];
+import { getProjectBySlug } from "@/content/projects";
+import { ProjectGallery } from "@/components/work/ProjectGallery";
+
+const scenes = [
+  ["outdoor-couple-portraits", 0, 4],
+  ["family-portraits", 0, 1],
+  ["rajesh-krishnan", 0, 2],
+  ["the-raghu-dixit-project", 0, 2],
+  ["the-yellow-diary-live", 0],
+  ["portraits-in-ivory", 0, 2],
+  ["festival-after-dark", 3],
+] as const;
+
 export function GalleryPreview() {
-  return <section className="studio-section gallery-preview site-shell"><div className="section-heading"><div><p className="studio-kicker">Through our lens</p><h2 className="studio-title">A little closer.<br /><em>A little more human.</em></h2></div><Link className="studio-text-link" href="/gallery">View the full gallery</Link></div><div className="gallery-preview__grid">{frames.map((src,i) => <Link key={src} href="/gallery" aria-label="Explore the photography gallery"><Image src={`/media/thumbs/${src.replace('/', '--')}`} alt={["A baby held beside garden greenery", "A live vocalist in bright stage light", "Pink flowers, a brass bowl and ivory fabric", "A couple sharing a laugh"][i]} fill sizes="(max-width: 600px) 50vw, 25vw" /></Link>)}</div></section>;
+  const photos = scenes.flatMap(([slug, ...positions]) => {
+    const project = getProjectBySlug(slug);
+    if (!project?.published) return [];
+    const gallery = [project.coverImage, ...project.gallery];
+    return positions.flatMap(position => gallery[position] ? [gallery[position]] : []);
+  });
+
+  return (
+    <section className="studio-section gallery-preview" aria-labelledby="home-gallery-title">
+      <div className="section-heading site-shell">
+        <h2 className="studio-title" id="home-gallery-title">The <em>contact sheet.</em></h2>
+        <Link className="studio-text-link" href="/gallery">Explore the full gallery</Link>
+      </div>
+      <ProjectGallery photos={photos} initialCount={9} embedded />
+    </section>
+  );
 }

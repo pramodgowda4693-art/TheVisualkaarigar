@@ -1,9 +1,16 @@
-const videoUrl = "/media/studio-intro.mp4";
+const videoUrl = "/media/studio-intro-web.mp4";
+const posterUrl = "/media/studio-intro-poster.webp";
 // The authored shot reaches black on frame 140 at 24 fps.
 const blackFrameTime = 5.833;
 
 const prepareIntro = `(() => {
-  let playIntro = !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  const root = document.documentElement;
+  const connection = navigator.connection;
+  if (matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 601px)").matches) {
+    root.setAttribute("data-tvk-motion", "");
+  }
+  let playIntro = matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 600px)").matches &&
+    !connection?.saveData && !/^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "") &&
     (location.pathname === "/" || location.pathname === "/index.html");
   if (playIntro) {
     try {
@@ -13,102 +20,118 @@ const prepareIntro = `(() => {
     } catch {}
   }
 
-  if (playIntro) document.documentElement.setAttribute("data-studio-intro-pending", "");
+  if (playIntro) root.setAttribute("data-studio-intro-pending", "");
 
 })();`;
 
 // Start from the initial HTML before the homepage is painted or hydrated.
 const startIntro = `(() => {
   const root = document.documentElement;
-  if (!root.hasAttribute("data-studio-intro-pending")) return;
-  root.removeAttribute("data-studio-intro-pending");
-
   const dialog = document.getElementById("studio-intro");
   const video = dialog.querySelector("video");
-  try {
-    dialog.showModal();
-  } catch {
-    dialog.setAttribute("open", "");
-  }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  root.setAttribute("data-studio-intro", "playing");
-  let revealing = false;
-  let watchdog;
-  let fallbackTimer;
-  let hardStop;
-
-  function reveal() {
-    if (revealing) return;
-    revealing = true;
-    clearTimeout(watchdog);
-    clearTimeout(fallbackTimer);
-    clearTimeout(hardStop);
-    video.pause();
-    root.setAttribute("data-studio-intro", "revealing");
-
-    function finish() {
-      if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
-      root.removeAttribute("data-studio-intro");
-      video.removeAttribute("src");
-      video.load();
+  function playIntro() {
+    if (dialog.open || motion.matches) return;
+    try {
+      dialog.showModal();
+    } catch {
+      dialog.setAttribute("open", "");
     }
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finish();
-      return;
-    }
-    const transitionFallback = setTimeout(finish, 450);
-    dialog.addEventListener("transitionend", () => {
-      clearTimeout(transitionFallback);
-      finish();
-    }, { once: true });
-  }
+    root.setAttribute("data-studio-intro", "playing");
+    let revealing = false;
+    let watchdog;
+    let hardStop;
+    let frameRequest;
+    const playback = new AbortController();
 
-  function resetWatchdog() {
-    if (revealing) return;
-    clearTimeout(watchdog);
-    watchdog = setTimeout(fallback, 2400);
-  }
-
-  function fallback() {
-    if (revealing || fallbackTimer) return;
-    clearTimeout(watchdog);
-    video.pause();
-    dialog.removeAttribute("data-video-playing");
-    fallbackTimer = setTimeout(reveal, 1150);
-  }
-
-  dialog.querySelector("button").addEventListener("click", reveal);
-  dialog.addEventListener("cancel", event => {
-    event.preventDefault();
-    reveal();
-  });
-  video.addEventListener("playing", () => {
-    dialog.setAttribute("data-video-playing", "");
-    resetWatchdog();
-  });
-  video.addEventListener("timeupdate", () => {
-    if (video.currentTime >= ${blackFrameTime}) reveal();
-    else resetWatchdog();
-  });
-  video.addEventListener("error", fallback, { once: true });
-  video.addEventListener("ended", reveal, { once: true });
-  if (video.requestVideoFrameCallback) {
-    function onFrame(_now, frame) {
+    function reveal() {
       if (revealing) return;
-      if (frame.mediaTime >= ${blackFrameTime}) reveal();
-      else video.requestVideoFrameCallback(onFrame);
+      revealing = true;
+      clearTimeout(watchdog);
+      clearTimeout(hardStop);
+      if (frameRequest !== undefined) video.cancelVideoFrameCallback?.(frameRequest);
+      playback.abort();
+      video.pause();
+      root.setAttribute("data-studio-intro", "revealing");
+
+      function finish() {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+        root.removeAttribute("data-studio-intro");
+        dialog.removeAttribute("data-video-playing");
+        video.removeAttribute("src");
+        video.removeAttribute("poster");
+        video.load();
+      }
+
+      if (motion.matches) {
+        finish();
+        return;
+      }
+      const transitionFallback = setTimeout(finish, 450);
+      dialog.addEventListener("transitionend", () => {
+        clearTimeout(transitionFallback);
+        finish();
+      }, { once: true });
     }
-    video.requestVideoFrameCallback(onFrame);
+
+    function resetWatchdog() {
+      if (revealing) return;
+      clearTimeout(watchdog);
+      watchdog = setTimeout(fallback, 1600);
+    }
+
+    function fallback() {
+      if (revealing) return;
+      dialog.removeAttribute("data-video-playing");
+      reveal();
+    }
+
+    const listeners = { signal: playback.signal };
+    dialog.querySelector("button").addEventListener("click", reveal, listeners);
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      reveal();
+    }, listeners);
+    video.addEventListener("playing", () => {
+      dialog.setAttribute("data-video-playing", "");
+      resetWatchdog();
+    }, listeners);
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= ${blackFrameTime}) reveal();
+      else resetWatchdog();
+    }, listeners);
+    video.addEventListener("error", fallback, { ...listeners, once: true });
+    video.addEventListener("ended", reveal, { ...listeners, once: true });
+    motion.addEventListener("change", event => { if (event.matches) reveal(); }, listeners);
+    if (video.requestVideoFrameCallback) {
+      function onFrame(_now, frame) {
+        if (revealing) return;
+        if (frame.mediaTime >= ${blackFrameTime}) reveal();
+        else frameRequest = video.requestVideoFrameCallback(onFrame);
+      }
+      frameRequest = video.requestVideoFrameCallback(onFrame);
+    }
+    watchdog = setTimeout(fallback, 1050);
+    hardStop = setTimeout(reveal, 7400);
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.poster = ${JSON.stringify(posterUrl)};
+    video.src = ${JSON.stringify(videoUrl)};
+    video.play()?.catch(fallback);
   }
-  watchdog = setTimeout(fallback, 2000);
-  hardStop = setTimeout(reveal, 7400);
-  video.defaultMuted = true;
-  video.muted = true;
-  video.playsInline = true;
-  video.src = ${JSON.stringify(videoUrl)};
-  video.play()?.catch(fallback);
+
+  if (root.hasAttribute("data-studio-intro-pending")) {
+    root.removeAttribute("data-studio-intro-pending");
+    playIntro();
+  }
+
+  document.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest("[data-play-studio-intro]")) playIntro();
+  });
 })();`;
 
 export function StudioIntroHead() {

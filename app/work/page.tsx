@@ -1,11 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { Portfolio, PortfolioProjects } from "@/components/work/Portfolio";
 import { getProjectsByCategory } from "@/content/projects";
 import { featuredWorkCategories } from "@/content/work-categories";
-export const metadata: Metadata = { title: "Our Work", description: "Real moments, thoughtful photographs. Explore TVK's project stories.", alternates: { canonical: "/work" } };
+export const metadata = pageMetadata({"title":"Our Work","description":"Explore TVK’s photography projects, including portraits, celebrations, concerts and full visual stories.","path":"/work"});
 export default function WorkPage() {
   return <><PageMasthead eyebrow="The portfolio" title={<>Every frame.<br /><em>A different story.</em></>} description="Explore curated projects from The Visual Kaarigar, from quiet portraits to live performances." photo={{src:"/media/projects/outdoor-couple-portraits/walking-together.webp",alt:"A couple walking together outdoors"}}>
     <nav className="work-category-links" aria-label="Work categories">

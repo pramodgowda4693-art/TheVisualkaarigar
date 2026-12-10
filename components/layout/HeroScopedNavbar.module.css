@@ -13,6 +13,9 @@
   display: flex;
   align-items: center;
   max-width: 100%;
+  width: max-content;
+  interpolate-size: allow-keywords;
+  transition: width var(--motion-hover) var(--motion-ease);
   height: 52px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -30,11 +33,15 @@
   flex: none;
   gap: 18px;
   padding-inline: 15px 6px;
+  transition: opacity var(--motion-fast) var(--motion-ease);
 }
 
 .content[aria-hidden="true"] {
   pointer-events: none;
+  opacity: 0;
 }
+
+.header[data-collapsed="true"] .capsule { width: 52px; }
 
 .content :global(.studio-brand__mark) {
   width: 40px;
@@ -56,6 +63,7 @@
   color: var(--text-secondary);
   font-size: 13px;
   white-space: nowrap;
+  transition: color var(--motion-fast), background var(--motion-fast);
 }
 
 .nav a:hover, .nav a[aria-current="page"] {
@@ -86,10 +94,13 @@
   place-items: center;
   width: 100%;
   border-radius: inherit;
+  opacity: 1;
+  transition: opacity var(--motion-fast) var(--motion-ease);
 }
 
 .expand:disabled {
   pointer-events: none;
+  opacity: 0;
 }
 
 .capsule :focus-visible {
@@ -126,6 +137,12 @@
 @media (max-width: 819px) {
   .nav { display: none; }
   .actions .menu { display: inline-flex; }
+}
+
+@media (min-width: 820px) and (max-width: 919px) {
+  .content { gap: 8px; padding-inline-start: 12px; }
+  .nav { gap: 3px; }
+  .nav a { padding-inline: 6px; }
 }
 
 @media (max-width: 599px) {

@@ -17,6 +17,7 @@ const definitions = [
   ["celebrations", "Family & celebrations", "Celebrations", "Small gestures. Big feelings. Your people.", "Family portraits and gatherings, photographed with attention to the relationships at their centre. Share your ideas for a session or celebration.", "Family and occasion|Preferred location|Portraits and candid moments"],
   ["baby-shoots", "Baby shoots", "Celebrations", "Baby and family portraits at a pace that suits you.", "Plan a baby portrait session at home or outdoors, with room for family photographs and candid details.", "Timing and setting|Baby and family portraits|Preferred photographs"],
   ["sports", "Sports events", "Events", "Coverage for marathons, races and other sporting events.", "We plan photography and film around your course or venue, with coverage for participants, spectators and the moments that bring the event together.", "Course or venue access|Event schedule|Athletes and key moments"],
+  ["cinematography", "Cinematography", "Film", "Films for celebrations, live events and brands.", "Discuss where your film will be seen, what needs to be captured and whether sound, interviews or multiple cuts are important to your brief. Photography and film can be planned together.", "Story or event schedule|Sound and interview needs|Length, aspect ratio and delivery formats"],
 ];
 export const services: Service[] = definitions.map(([slug, title, group, shortDescription, fullDescription, scope]) => {
   const projects = getProjectsByCategory(slug);

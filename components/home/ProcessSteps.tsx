@@ -1,8 +1,9 @@
 const steps = [
-  { title: "Enquire", description: "Tell us about your requirements, preferred date and location." },
+  { title: "Discover", description: "Share the occasion, preferred date and location, and what the coverage needs to achieve." },
   { title: "Plan", description: "Together, we agree on the creative direction, coverage and deliverables." },
-  { title: "Capture", description: "Our team brings your vision to life through photography and film." },
-  { title: "Deliver", description: "Receive your thoughtfully edited photographs and films as agreed in your project brief." },
+  { title: "Capture", description: "We work to the agreed coverage and adapt to what happens on the day." },
+  { title: "Refine", description: "We select and edit photographs or cut film around the agreed brief." },
+  { title: "Deliver", description: "Receive the files and formats agreed for the project." },
 ];
 export function ProcessSteps() {
   return <section className="studio-section process-section site-shell" aria-labelledby="process-title">

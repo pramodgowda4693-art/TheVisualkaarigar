@@ -39,6 +39,7 @@ export function Footer() {
               <li><Link href="/about">About</Link></li>
               <li><Link href="/services">Services</Link></li>
               <li><Link href="/gallery">Gallery</Link></li>
+              <li><Link href="/blog">Journal</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/about#faq">FAQs</Link></li>
               <li><Link href="/contact">Contact</Link></li>
@@ -72,7 +73,7 @@ export function Footer() {
           <nav className="footer-legal" aria-label="Legal and page controls">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
-            <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
             <ThemeToggle />
           </nav>
         </div>

@@ -12,7 +12,7 @@ export function SelectedWork() {
       if (!project?.published) return null;
       const category = workCategories.find(item => project.category.some(entry => item.categories.includes(entry)));
       const cover = slug === "outdoor-couple-portraits" ? project.gallery.find(photo => photo.src.endsWith("/shared-laughter.webp")) : undefined;
-      return <ProjectCard key={slug} project={project} cover={cover} categoryLabel={category?.label} sizes="(max-width: 700px) 100vw, 50vw" />;
+      return <ProjectCard key={slug} project={project} cover={cover} categoryLabel={category?.label} sizes="(max-width: 700px) 100vw, 50vw" showDescription />;
     })}</div>
   </section>;
 }
