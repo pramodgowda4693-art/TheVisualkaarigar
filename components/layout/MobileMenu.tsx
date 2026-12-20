@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
@@ -39,10 +39,11 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
         </button>
       </div>
       <nav className="studio-menu__links" aria-label="Mobile navigation">
-        {navLinks.map(({ label, href }) => (
+        {navLinks.map(({ label, href }, index) => (
           <Link
             key={href}
             href={href}
+            style={{ "--menu-item": index } as CSSProperties}
             onClick={close}
             aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
           >

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "static reports failure honestly",
+    "pass": true
+  },
+  {
+    "name": "static preserves entry",
+    "pass": true
+  },
+  {
+    "name": "error reports failure honestly",
+    "pass": true
+  },
+  {
+    "name": "error preserves entry",
+    "pass": true
+  },
+  {
+    "name": "network reports failure honestly",
+    "pass": true
+  },
+  {
+    "name": "network preserves entry",
+    "pass": true
+  },
+  {
+    "name": "Manual path preserves selected project",
+    "pass": true
+  },
+  {
+    "name": "Pending state blocks duplicate submissions",
+    "pass": true
+  },
+  {
+    "name": "Successful response is acknowledged",
+    "pass": true
+  },
+  {
+    "name": "Expected form fields were sent",
+    "pass": true
+  }
+]

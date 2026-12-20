@@ -5,23 +5,10 @@ const blackFrameTime = 5.833;
 
 const prepareIntro = `(() => {
   const root = document.documentElement;
-  const connection = navigator.connection;
-  if (matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 601px)").matches) {
-    root.setAttribute("data-tvk-motion", "");
+  const isHome = location.pathname === "/" || location.pathname === "/index.html";
+  if (isHome && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    root.setAttribute("data-studio-intro-pending", "");
   }
-  let playIntro = matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 600px)").matches &&
-    !connection?.saveData && !/^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "") &&
-    (location.pathname === "/" || location.pathname === "/index.html");
-  if (playIntro) {
-    try {
-      const sessionKey = "tvk-studio-visited";
-      playIntro = !sessionStorage.getItem(sessionKey);
-      if (playIntro) sessionStorage.setItem(sessionKey, "1");
-    } catch {}
-  }
-
-  if (playIntro) root.setAttribute("data-studio-intro-pending", "");
-
 })();`;
 
 // Start from the initial HTML before the homepage is painted or hydrated.
@@ -31,8 +18,12 @@ const startIntro = `(() => {
   const video = dialog.querySelector("video");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  function playIntro() {
+  function playIntro(automatic = false) {
     if (dialog.open || motion.matches) return;
+    const connection = navigator.connection;
+    const useBrandOnly = automatic && (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || ""));
+    const openedAt = performance.now();
+    const brandDuration = 700;
     try {
       dialog.showModal();
     } catch {
@@ -57,6 +48,7 @@ const startIntro = `(() => {
       root.setAttribute("data-studio-intro", "revealing");
 
       function finish() {
+        dialog.removeEventListener("transitionend", onRevealEnd);
         if (typeof dialog.close === "function") dialog.close();
         else dialog.removeAttribute("open");
         root.removeAttribute("data-studio-intro");
@@ -66,15 +58,18 @@ const startIntro = `(() => {
         video.load();
       }
 
+      function onRevealEnd(event) {
+        if (event.target !== dialog || event.propertyName !== "clip-path") return;
+        clearTimeout(transitionFallback);
+        finish();
+      }
+
       if (motion.matches) {
         finish();
         return;
       }
       const transitionFallback = setTimeout(finish, 450);
-      dialog.addEventListener("transitionend", () => {
-        clearTimeout(transitionFallback);
-        finish();
-      }, { once: true });
+      dialog.addEventListener("transitionend", onRevealEnd);
     }
 
     function resetWatchdog() {
@@ -86,7 +81,10 @@ const startIntro = `(() => {
     function fallback() {
       if (revealing) return;
       dialog.removeAttribute("data-video-playing");
-      reveal();
+      clearTimeout(watchdog);
+      const remaining = brandDuration - (performance.now() - openedAt);
+      if (remaining > 0) watchdog = setTimeout(reveal, remaining);
+      else reveal();
     }
 
     const listeners = { signal: playback.signal };
@@ -95,6 +93,12 @@ const startIntro = `(() => {
       event.preventDefault();
       reveal();
     }, listeners);
+    motion.addEventListener("change", event => { if (event.matches) reveal(); }, listeners);
+    if (useBrandOnly) {
+      hardStop = setTimeout(reveal, brandDuration);
+      return;
+    }
+
     video.addEventListener("playing", () => {
       dialog.setAttribute("data-video-playing", "");
       resetWatchdog();
@@ -105,7 +109,6 @@ const startIntro = `(() => {
     }, listeners);
     video.addEventListener("error", fallback, { ...listeners, once: true });
     video.addEventListener("ended", reveal, { ...listeners, once: true });
-    motion.addEventListener("change", event => { if (event.matches) reveal(); }, listeners);
     if (video.requestVideoFrameCallback) {
       function onFrame(_now, frame) {
         if (revealing) return;
@@ -115,7 +118,7 @@ const startIntro = `(() => {
       frameRequest = video.requestVideoFrameCallback(onFrame);
     }
     watchdog = setTimeout(fallback, 1050);
-    hardStop = setTimeout(reveal, 7400);
+    hardStop = setTimeout(reveal, automatic ? 2600 : 7400);
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
@@ -126,7 +129,7 @@ const startIntro = `(() => {
 
   if (root.hasAttribute("data-studio-intro-pending")) {
     root.removeAttribute("data-studio-intro-pending");
-    playIntro();
+    playIntro(true);
   }
 
   document.addEventListener("click", event => {

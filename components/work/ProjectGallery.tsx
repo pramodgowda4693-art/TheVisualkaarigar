@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from
 import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import { ArrowLeft, ArrowRight, X, ZoomIn } from "lucide-react";
 import type { MediaAsset } from "@/content/projects";
+import { imagePosition } from "@/lib/media";
 
 export function ProjectGallery({ photos, initialCount = 18, embedded = false }: { photos: MediaAsset[]; initialCount?: number; embedded?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -57,7 +58,9 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
             setOpen(true);
             dialog.current?.showModal();
           }}>
-            <ResponsivePhoto src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960} sizes="(max-width: 359px) 90vw, (max-width: 899px) 45vw, 30vw" />
+            <ResponsivePhoto src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960}
+              sizes="(max-width: 700px) 46vw, (max-width: 1336px) 31vw, 420px"
+              style={{ objectPosition: imagePosition(item) }} />
             <span aria-hidden="true"><ZoomIn size={18} /></span>
           </button>
         ))}
@@ -84,6 +87,7 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
               if (point) touch.current = { x: point.clientX, y: point.clientY };
             }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={onSwipe}>
               {photoState !== "error" && <ResponsivePhoto key={photo.id} src={photo.src} alt="" fill sizes={`min(90vw, ${Math.round((photo.width ?? 1440) / (photo.height ?? 960) * 75)}vh)`} loading="eager"
+                className={photoState === "ready" ? "studio-lightbox-photo-ready" : undefined}
                 onLoad={() => setPhotoState("ready")} onError={() => setPhotoState("error")} />}
               {photoState !== "ready" && <p className="case-lightbox__status" role="status">
                 {photoState === "error" ? "This photograph couldn’t load. You can move to another frame or close the gallery." : "Loading photograph…"}

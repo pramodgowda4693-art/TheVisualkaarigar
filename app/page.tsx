@@ -39,13 +39,13 @@ export default function HomePage() {
     <>
       <StructuredData nodes={[webPageSchema("/", title, description)]} />
       <StudioHeroStory />
+      <SelectedWork />
       <ClientBrands />
       <StudioIntroduction />
-      <SelectedWork />
       <ServiceExplorer />
       <StudioManifesto />
       <section className="site-shell py-5" aria-label="Photo stream">
-        <ImageStreamHero images={streamImages} axis={50} />
+        <ImageStreamHero images={streamImages} />
       </section>
       <StudioExperience />
       <GalleryPreview />

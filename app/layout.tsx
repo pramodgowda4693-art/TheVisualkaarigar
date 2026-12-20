@@ -3,6 +3,8 @@ import "./globals.css";
 import "./exhibition.css";
 import "./studio-intro.css";
 import "./journal.css";
+import "./motion.css";
+import "./editorial.css";
 import { StudioIntro, StudioIntroHead } from "@/components/layout/StudioIntro";
 import { ThemeProvider } from "@/components/theme-provider";
 import { HeroScopedNavbar } from "@/components/layout/HeroScopedNavbar";
@@ -11,6 +13,9 @@ import { siteConfig } from "@/content/site";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { absoluteUrl, organizationId, websiteId } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/Analytics";
+import { StudioMotion } from "@/components/motion/StudioMotion";
+import { MotionPreference } from "@/components/motion/MotionPause";
+import { FloatingBooking } from "@/components/layout/FloatingBooking";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -61,7 +66,20 @@ export default function RootLayout({
     <html lang="en-IN" id="top" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/barlow-condensed-500-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <MotionPreference />
         <StudioIntroHead />
+        <noscript dangerouslySetInnerHTML={{ __html: `<style>
+          [data-play-studio-intro], .studio-motion-pause { display: none !important; }
+          @media (max-width: 819px) {
+            .studio-header { position: relative; }
+            .studio-header :has(> #studio-header-content) { width: 100%; height: auto; border-radius: 12px; }
+            #studio-header-content { flex-wrap: wrap; padding: 8px 12px; width: 100%; }
+            #studio-header-content nav { display: flex; flex-wrap: wrap; }
+            #studio-header-content button { display: none; }
+          }
+        </style>` }} />
       </head>
       <body>
         <StudioIntro />
@@ -75,6 +93,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <HeroScopedNavbar />
+          <StudioMotion />
           <StructuredData nodes={[{
             "@type": "Organization",
             "@id": organizationId,
@@ -90,6 +109,7 @@ export default function RootLayout({
             inLanguage: "en-IN", publisher: { "@id": organizationId },
           }]} />
           <main id="main-content" tabIndex={-1}>{children}</main>
+          <FloatingBooking />
           <Footer />
           <Analytics />
         </ThemeProvider>

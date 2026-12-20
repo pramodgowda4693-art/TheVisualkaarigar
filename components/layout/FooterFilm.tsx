@@ -9,9 +9,10 @@ export function FooterFilm({ video, poster }: { video: string; poster: string })
     const element = film.current;
     if (!element) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const root = document.documentElement;
     let visible = false;
     const update = () => {
-      if (!visible || motion.matches) {
+      if (!visible || document.hidden || motion.matches || root.hasAttribute("data-motion-paused")) {
         element.pause();
         return;
       }
@@ -29,13 +30,18 @@ export function FooterFilm({ video, poster }: { video: string; poster: string })
     }, { rootMargin: "250px" });
     const media = element.parentElement;
     if (!media) return;
+    const preference = new MutationObserver(update);
+    preference.observe(root, { attributes: true, attributeFilter: ["data-motion-paused"] });
     observer.observe(media);
     posterObserver.observe(media);
     motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
       posterObserver.disconnect();
+      preference.disconnect();
       motion.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
       element.pause();
     };
   }, [poster, video]);

@@ -1,7 +1,6 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import { categories } from "@/content/categories";
 import { getProjectsByCategory, type Project } from "@/content/projects";
 import { studioMedia } from "@/content/visuals";
@@ -9,18 +8,21 @@ import { siteConfig } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
 
 export function PortfolioProjects({ projects, featureLead = false }: { projects: Project[]; featureLead?: boolean }) {
-  const reduceMotion = useReducedMotion();
   const lead = featureLead ? projects.find((project) => project.slug === studioMedia.homeProject) : undefined;
   const ordered = lead ? [lead, ...projects.filter((project) => project !== lead)] : projects;
   return (
     <div className="portfolio-mosaic" data-feature-lead={featureLead} data-few={ordered.length < 3}>
       {ordered.map((project, index) => (
-        <motion.div key={project.id} className="portfolio-mosaic__tile" layout={reduceMotion ? false : "position"} transition={{ duration: .28 }}>
+        <div key={project.id} className="portfolio-mosaic__tile">
           <ProjectCard
             project={project}
-            sizes={index === 0 && featureLead ? "(max-width: 700px) 100vw, 48vw" : "(max-width: 700px) 100vw, 25vw"}
+            sizes={featureLead && index === 0
+              ? "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 52vw, 730px"
+              : featureLead && index === 1
+                ? "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 41vw, 520px"
+                : "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 31vw, 420px"}
           />
-        </motion.div>
+        </div>
       ))}
     </div>
   );

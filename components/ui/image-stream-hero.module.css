@@ -3,9 +3,9 @@
   isolation: isolate;
   container-type: inline-size;
   overflow: hidden;
-  height: clamp(218px, 35vw, 440px);
+  height: clamp(160px, 24vw, 280px);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--surface);
 }
 

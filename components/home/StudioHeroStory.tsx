@@ -1,21 +1,21 @@
-"use client";
-
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { animateStudioHero, animateStudioManifesto } from "./animateStudioHero";
+import { HeroPhotoSequence } from "./HeroPhotoSequence";
+import { KineticText } from "@/components/motion/KineticText";
+import { MotionPause } from "@/components/motion/MotionPause";
+import { ImageStreamHero } from "@/components/ui/image-stream-hero";
 import styles from "./StudioHeroStory.module.css";
 
 const photographs = [
-  ["family-ceremony--garland-portrait", "A portrait wearing a garland at a family ceremony"],
-  ["the-yellow-diary-live--spotlit-guitarist", "A guitarist playing under a bright spotlight"],
-  ["portraits-in-ivory--portrait-on-stone-steps", "A portrait in an ivory sari on stone steps"],
-  ["outdoor-couple-portraits--portrait-through-greenery", "A couple touch foreheads among soft foreground greenery"],
+  ["family-portraits--family-with-baby", "Two adults cradle a baby in soft natural light"],
+  ["portraits-in-ivory--seated-portrait", "A woman rests her arm on a stone ledge beside pink flowers"],
+  ["the-yellow-diary-live--spotlit-guitarist", "A guitarist performs under a spotlight"],
+  ["celebration-in-song--dancing-together", "Two guests smile together in a warmly lit room"],
   ["live-music-in-colour--magenta-vocals", "A vocalist under magenta stage lighting"],
-  ["celebration-in-song--dancing-together", "Guests dancing together at a celebration"],
-  ["family-portraits--family-with-baby", "A family holding their baby"],
+  ["family-ceremony--garland-portrait", "A baby wearing a flower garland looks toward the camera"],
   ["portraits-in-ivory--flower-close-up", "A close-up portrait with pink flowers"],
   ["festival-after-dark--orange-smoke", "A crowd beneath orange smoke at a festival"],
   ["outdoor-couple-portraits--walking-together", "A couple walking hand in hand"],
@@ -58,71 +58,54 @@ function AnimatedWords({ text, wipe = false }: { text: string; wipe?: boolean })
 }
 
 export function StudioHeroStory() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!root.current) return;
-    return animateStudioHero(root.current);
-  }, []);
-
   return (
-    <div ref={root} className={styles.story} data-site-hero>
-      <section className={styles.sequence} data-story-sequence aria-labelledby="home-title">
-        <header className={styles.opening} data-story-opening>
-          <div className={styles.heroCopy} data-story-copy>
-            <p className={styles.brand}>{siteConfig.name}</p>
-            <h1 id="home-title" className={styles.headline} data-story-headline aria-label={headline.join(" ")}>
-              <AnimatedWords text={headline[0]} wipe /><br />
-              <em className={styles.accent} data-hero-accent aria-hidden="true">{headline[1]}</em>
-            </h1>
-            <p className={styles.description}>{siteConfig.description}</p>
-            <p className={styles.location}>Based in Bengaluru. Available for assignments across locations.</p>
-            <div className={styles.heroActions}>
-              <Link className="studio-button studio-button--gold" href="/work">Explore Our Work</Link>
-              <Link className="studio-button studio-button--outline" href="/book">Book a Shoot</Link>
+    <div className={styles.story} data-site-hero>
+      <section className={`site-shell ${styles.sequence}`} data-story-sequence aria-labelledby="home-title">
+        <div className={styles.presentation} data-story-stage>
+          <header className={styles.opening} data-story-opening>
+            <div className={styles.heroCopy} data-story-copy>
+              <p className={styles.brand}>{siteConfig.name}</p>
+              <h1 id="home-title" className={styles.headline} data-story-headline data-opening-type aria-label={headline.join(" ")}>
+                <KineticText text={headline[0]} letters /><br />
+                <em className={styles.accent} data-hero-accent><KineticText text={headline[1]} offset={4} /></em>
+              </h1>
+              <p className={styles.description}>{siteConfig.description}</p>
+              <p className={styles.location}>Based in Bengaluru. Available for assignments across locations.</p>
+              <div className={styles.heroActions}>
+                <Link className={`studio-button studio-button--gold ${styles.primaryAction}`} href="/work">Explore Our Work</Link>
+                <Link className={`studio-button studio-button--outline ${styles.secondaryAction}`} href="/book">Book a Shoot</Link>
+              </div>
             </div>
-          </div>
-          <div className={styles.icons} data-hero-icons aria-hidden="true">
-            {pixelArt.map((_, i) => <span key={i}><PixelIcon pixels={i} /></span>)}
-          </div>
-          <div className={styles.plane} data-hero-plane aria-hidden="true"><PixelIcon /></div>
-          <div className={styles.storyControls}>
-            <span aria-hidden="true"><ArrowDown size={15} /> Scroll to explore</span>
-            <button type="button" className={styles.introTrigger} data-play-studio-intro aria-haspopup="dialog">Play studio intro</button>
-            <a href="#home-services">Skip to services</a>
-          </div>
-        </header>
-
-        <div className={styles.stage} data-story-stage>
-          <div className={styles.cards} aria-hidden="true">
-            {photographs.map(([file, alt], i) => (
-              <figure className={styles.card} data-story-card key={file} style={{ "--fan-slot": i - 2.5 } as CSSProperties}>
-                <ResponsivePhoto src={`/media/thumbs/${file}.webp`} alt={alt} fill sizes="(max-width: 819px) 30vw, 220px" priority={i === 2} loading={i === 2 || i === 3 ? "eager" : "lazy"} />
-              </figure>
-            ))}
-          </div>
-          <section className={styles.process} data-story-process aria-labelledby="hero-process-title">
-            <h2 id="hero-process-title">From the first <em>conversation</em><br /> to the final <em>frame.</em></h2>
-            <p>Portraits, celebrations and stories told through photography and film.</p>
-            <Link className={styles.action} href="/gallery">View the gallery</Link>
-          </section>
+            <div className={styles.icons} data-hero-icons aria-hidden="true">
+              {pixelArt.map((_, i) => <span key={i}><PixelIcon pixels={i} /></span>)}
+            </div>
+            <div className={styles.plane} data-hero-plane aria-hidden="true"><PixelIcon /></div>
+            <div className={styles.storyControls}>
+              <span aria-hidden="true"><ArrowDown size={15} /> Scroll to explore</span>
+              <button type="button" className={styles.introTrigger} data-play-studio-intro aria-haspopup="dialog">Play studio intro</button>
+              <a href="#home-services">Skip to services</a>
+              <MotionPause />
+            </div>
+          </header>
+          <HeroPhotoSequence />
         </div>
+        <div data-story-fan>
+          <ImageStreamHero images={photographs.map(([file, alt]) => ({ src: `/media/thumbs/${file}.webp`, alt }))} label="Studio photographs" />
+        </div>
+        <section className={styles.process} data-story-process aria-labelledby="hero-process-title">
+          <h2 id="hero-process-title">From the first <em>conversation</em><br /> to the final <em>frame.</em></h2>
+          <p>Portraits, celebrations and stories told through photography and film.</p>
+          <Link className={styles.action} href="/gallery">View the gallery</Link>
+        </section>
       </section>
     </div>
   );
 }
 
 export function StudioManifesto() {
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!root.current) return;
-    return animateStudioManifesto(root.current);
-  }, []);
-
   return (
-    <section ref={root} className={styles.manifesto} data-story-manifesto aria-labelledby="hero-manifesto-title">
-      <div className={styles.manifestoStage} data-story-manifesto-stage>
+    <section className={styles.manifesto} data-story-manifesto aria-labelledby="hero-manifesto-title">
+      <div className={`site-shell studio-section ${styles.manifestoStage}`} data-story-manifesto-stage>
         <h2 id="hero-manifesto-title" className="sr-only">For the moments you feel and the stories you keep.</h2>
         <div className={styles.track} data-story-track aria-hidden="true">
           <div className={styles.manifestoIntro} data-story-item>

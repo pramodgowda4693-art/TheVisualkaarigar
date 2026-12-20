@@ -10,58 +10,35 @@ import { StudioBrand } from "./StudioBrand";
 import { navLinks, siteConfig } from "@/content/site";
 import styles from "./HeroScopedNavbar.module.css";
 
-const scrollThreshold = 150;
-const expandDistance = 80;
-const collapseDistance = 12;
-
 export function HeroScopedNavbar() {
   const [expanded, setExpanded] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const content = useRef<HTMLDivElement>(null);
-  const focusOnExpand = useRef(false);
-  const scroll = useRef({ expanded: true, edge: 0 });
   const pathname = usePathname();
 
-  function changeExpanded(value: boolean, y: number) {
-    scroll.current = { expanded: value, edge: y };
-    setExpanded(value);
-  }
-
-  useEffect(() => {
-    changeExpanded(true, window.scrollY);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!content.current) return;
-    content.current.inert = !expanded;
-    if (expanded && focusOnExpand.current) {
-      focusOnExpand.current = false;
-      content.current.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
-    }
-  }, [expanded]);
+  useEffect(() => { setExpanded(true); }, [pathname]);
 
   useEffect(() => {
     let frame = 0;
+    let previous = window.scrollY;
+    let run = 0;
+    const hover = matchMedia("(hover: hover) and (pointer: fine)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     function update() {
       frame = 0;
       const position = Math.max(0, window.scrollY);
-      const state = scroll.current;
-      if (menuOpen || content.current?.querySelector(":focus-visible")) {
-        state.edge = position;
+      const delta = position - previous;
+      previous = position;
+      if (position < 80 || reduced.matches || menuOpen || content.current?.querySelector(":focus-visible")
+        || (hover.matches && content.current?.matches(":hover"))) {
+        run = 0;
+        setExpanded(true);
         return;
       }
-
-      if (state.expanded) {
-        state.edge = Math.min(state.edge, position);
-        if (position > scrollThreshold && position - state.edge >= collapseDistance) {
-          changeExpanded(false, position);
-        }
-      } else {
-        state.edge = Math.max(state.edge, position);
-        if (position <= scrollThreshold || state.edge - position >= expandDistance) {
-          changeExpanded(true, position);
-        }
-      }
+      if (!delta) return;
+      run = Math.sign(delta) === Math.sign(run) ? run + delta : delta;
+      if (run > 12) setExpanded(false);
+      else if (run < -12) setExpanded(true);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -75,13 +52,13 @@ export function HeroScopedNavbar() {
 
   return (
     <>
-      <header className={`studio-header ${styles.header}`} data-collapsed={!expanded}>
+      <header className={`studio-header ${styles.header}`} data-hidden={!expanded && !menuOpen}
+        onFocusCapture={() => setExpanded(true)}>
         <div className={styles.capsule}>
           <div
             id="studio-header-content"
             ref={content}
             className={styles.content}
-            aria-hidden={!expanded}
           >
             <StudioBrand />
             <nav className={styles.nav} aria-label="Main navigation">
@@ -116,20 +93,6 @@ export function HeroScopedNavbar() {
               </button>
             </div>
           </div>
-          <button
-            className={styles.expand}
-            type="button"
-            aria-label="Expand navigation"
-            aria-controls="studio-header-content"
-            aria-expanded={expanded}
-            disabled={expanded}
-            onClick={() => {
-              focusOnExpand.current = true;
-              changeExpanded(true, window.scrollY);
-            }}
-          >
-            <Menu size={22} aria-hidden="true" />
-          </button>
         </div>
       </header>
       <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />

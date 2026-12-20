@@ -15,7 +15,8 @@
   overflow: hidden;
   background: #000;
   opacity: 1;
-  transition: opacity 360ms ease;
+  clip-path: inset(0 0 0 0);
+  transition: opacity 380ms ease, clip-path 400ms cubic-bezier(.2,.7,.2,1);
 }
 
 #studio-intro::backdrop {
@@ -76,4 +77,5 @@ html[data-studio-intro] body {
 
 html[data-studio-intro="revealing"] #studio-intro {
   opacity: 0;
+  clip-path: inset(0 0 100% 0);
 }

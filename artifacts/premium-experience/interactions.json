@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Automatic studio intro and skip",
+    "pass": true
+  },
+  {
+    "name": "The headline fits beside the image at every hero breakpoint",
+    "pass": true
+  },
+  {
+    "name": "TVK photography and 5-second photographic crossfade",
+    "pass": true
+  },
+  {
+    "name": "Photos moves continuously to the right and pauses on hover",
+    "pass": true
+  },
+  {
+    "name": "Logos moves continuously to the right and pauses on hover",
+    "pass": true
+  },
+  {
+    "name": "Services moves continuously to the right and pauses on hover",
+    "pass": true
+  },
+  {
+    "name": "Service preview switches and links keep their routes",
+    "pass": true
+  },
+  {
+    "name": "Shared pause freezes the hero and makes marquee content browseable",
+    "pass": true
+  },
+  {
+    "name": "Floating booking CTA uses the booking form and avoids the enquiry section",
+    "pass": true
+  },
+  {
+    "name": "Portfolio URL filter and project link",
+    "pass": true
+  },
+  {
+    "name": "320px reduced motion and native horizontal browsing",
+    "pass": true
+  },
+  {
+    "name": "No-script home renders the opening and original destinations",
+    "pass": true
+  },
+  {
+    "name": "No browser console errors during motion and navigation",
+    "pass": true
+  }
+]

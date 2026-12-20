@@ -12,7 +12,7 @@ export function FAQPreview({ expanded = false }: { expanded?: boolean }) {
         </header>
         <div className="studio-questions">
           {(expanded ? faqs : faqs.slice(0, 4)).map(({ question, answer }) => (
-            <details key={question}>
+            <details key={question} name="studio-faq">
               <summary>{question}<Plus size={19} aria-hidden="true" /></summary>
               <p>{answer}</p>
             </details>

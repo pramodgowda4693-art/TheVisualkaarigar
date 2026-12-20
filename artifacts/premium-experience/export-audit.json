@@ -1,0 +1,18 @@
+{
+  "pages": 65,
+  "links": 4949,
+  "mediaReferences": 2303,
+  "sitemapUrls": 42,
+  "schemaTypes": {
+    "Organization": 64,
+    "WebSite": 64,
+    "AboutPage": 1,
+    "Person": 1,
+    "WebPage": 53,
+    "Blog": 1,
+    "BreadcrumbList": 50,
+    "BlogPosting": 6,
+    "Service": 13
+  },
+  "issues": []
+}

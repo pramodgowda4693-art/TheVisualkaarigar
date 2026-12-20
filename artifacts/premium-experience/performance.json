@@ -1,0 +1,36 @@
+{
+  "desktop": {
+    "lighthouse": "12.6.0",
+    "url": "http://127.0.0.1:4319/",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcpMs": 758,
+    "cls": 0.001,
+    "tbtMs": 11,
+    "fcpMs": 332,
+    "transferBytes": 2195357,
+    "accessibilityFindings": []
+  },
+  "mobile": {
+    "lighthouse": "12.6.0",
+    "url": "http://127.0.0.1:4319/",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 89,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcpMs": 3245,
+    "cls": 0,
+    "tbtMs": 105,
+    "fcpMs": 1670,
+    "transferBytes": 2015848,
+    "accessibilityFindings": []
+  }
+}

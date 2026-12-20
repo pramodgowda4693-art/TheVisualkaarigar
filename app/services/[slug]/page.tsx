@@ -77,7 +77,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <JournalLinks articles={articlesFor(service.slug)} />
       <section className="studio-section site-shell studio-services__grid">
         <h2 className="studio-title">Before <em>you book.</em></h2>
-        <div className="studio-questions">{service.faqs.map(faq => <details key={faq.question}><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
+        <div className="studio-questions">{service.faqs.map(faq => <details key={faq.question} name="service-faq"><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
         <div className="studio-actions">
           <Link className="studio-button studio-button--gold" href={enquiry}>Start an Enquiry</Link>
           {related.map(item => <Link className="studio-text-link" key={item.slug} href={`/services/${item.slug}`}>{item.title}</Link>)}
