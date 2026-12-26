@@ -51,7 +51,7 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
     <section className={`${embedded ? "embedded-photo-essay" : "studio-section"} studio-photo-essay`} aria-label="Photography viewer">
       <div className="site-shell studio-photo-essay__grid">
         {photos.slice(0, visible).map((item, index) => (
-          <button key={item.id} type="button" className="case-photo" aria-label={`View photo — ${item.alt}`} onClick={(event) => {
+          <button key={item.id} type="button" className="case-photo" data-wide={(item.width ?? 0) > (item.height ?? 0) || undefined} aria-label={`View photo — ${item.alt}`} onClick={(event) => {
             opener.current = event.currentTarget;
             setSelected(index);
             setPhotoState("loading");
@@ -59,7 +59,7 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
             dialog.current?.showModal();
           }}>
             <ResponsivePhoto src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960}
-              sizes="(max-width: 700px) 46vw, (max-width: 1336px) 31vw, 420px"
+              sizes={(item.width ?? 0) > (item.height ?? 0) ? "(max-width: 700px) 92vw, (max-width: 1300px) 46vw, 592px" : "(max-width: 700px) 46vw, (max-width: 1300px) 23vw, 288px"}
               style={{ objectPosition: imagePosition(item) }} />
             <span aria-hidden="true"><ZoomIn size={18} /></span>
           </button>

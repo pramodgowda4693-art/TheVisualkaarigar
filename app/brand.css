@@ -1,0 +1,122 @@
+/* The two text families are self-hosted. The logo remains the supplied artwork. */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --tvk-ivory: #F8F6F1;
+  --tvk-linen: #EAE6DD;
+  --tvk-ink: #20211E;
+  --tvk-olive: #575950;
+  --tvk-madder: #963F27;
+  --background: var(--tvk-ivory);
+  --surface: var(--tvk-linen);
+  --text-primary: var(--tvk-ink);
+  --text-secondary: var(--tvk-olive);
+  --primary: var(--tvk-madder);
+  --type-display: "Playfair Display", Georgia, serif;
+  --type-ui: Manrope, Arial, sans-serif;
+  --studio-serif: var(--type-display);
+  --type-hero: clamp(2.25rem, 1.625rem + 2.2vw, 3.25rem);
+  --lead-hero: calc(var(--type-hero) + .375rem);
+  --type-page: var(--type-hero);
+  --type-section: clamp(1.625rem, 1.325rem + 1.1vw, 2.125rem);
+  --lead-section: calc(var(--type-section) + .4375rem);
+  --type-subhead: clamp(1.25rem, 1.05rem + .75vw, 1.625rem);
+  --type-card: clamp(1.125rem, 1.05rem + .28vw, 1.25rem);
+  --lead-card: clamp(1.5rem, 1.375rem + .43vw, 1.6875rem);
+  --type-body: 1rem;
+  --lead-body: 1.5625rem;
+  --type-label: .75rem;
+  --lead-label: 1.125rem;
+  --type-button: .875rem;
+  --type-navigation: var(--type-button);
+  --lead-action: 1.25rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --shell-width: 1200px;
+  --studio-gutter: clamp(20px, 4vw, 56px);
+  --site-header-offset: calc(64px + env(safe-area-inset-top));
+  --editorial-columns: 12;
+  --editorial-gap: 20px;
+  --gallery-gap: 16px;
+  --section-space: 56px;
+  --ratio-landscape: 3 / 2;
+  --ratio-portrait: 4 / 5;
+  --motion-ease: cubic-bezier(.22, .61, .36, 1);
+  --motion-fast: 200ms;
+  --motion-hover: 200ms;
+  --motion-reveal: 420ms;
+  --motion-letter-stagger: 20ms;
+  --motion-image: 400ms;
+  --motion-crossfade: 400ms;
+  --motion-preview: 350ms;
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+  --background: var(--tvk-ink);
+  --surface: color-mix(in srgb, var(--tvk-olive) 35%, var(--tvk-ink));
+  --text-primary: var(--tvk-ivory);
+  --text-secondary: var(--tvk-linen);
+  --primary: color-mix(in srgb, var(--tvk-madder) 40%, var(--tvk-ivory));
+}
+:root, .dark {
+  --text-muted: var(--text-secondary);
+  --surface-secondary: var(--surface);
+  --surface-white: var(--background);
+  --primary-deep: var(--text-primary);
+  --accent: var(--primary);
+  --border: color-mix(in srgb, var(--text-secondary) 26%, transparent);
+  --studio-page: var(--background);
+  --studio-ink: var(--text-primary);
+  --studio-muted: var(--text-secondary);
+  --studio-line: var(--border);
+  --studio-panel: var(--surface);
+  --color-champagne: var(--primary);
+}
+@media (max-width: 1000px) {
+  :root { --editorial-columns: 8; --editorial-gap: 16px; --section-space: 44px; }
+}
+@media (max-width: 700px) {
+  :root {
+    --studio-gutter: 20px;
+    --editorial-columns: 4;
+    --editorial-gap: 12px;
+    --gallery-gap: 12px;
+    --section-space: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-hover: 0ms; --motion-reveal: 0ms; --motion-image: 0ms; --motion-crossfade: 0ms; --motion-preview: 0ms; }
+}

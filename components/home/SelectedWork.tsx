@@ -7,7 +7,7 @@ import { KineticText } from "@/components/motion/KineticText";
 export function SelectedWork() {
   const selection = ["outdoor-couple-portraits", "the-yellow-diary-live", "portraits-in-ivory", "festival-after-dark"];
   const coverFiles: Partial<Record<string, string>> = {
-    "outdoor-couple-portraits": "portrait-through-greenery.webp",
+    "outdoor-couple-portraits": "walking-together.webp",
     "festival-after-dark": "pyrotechnics-and-crowd.webp",
   };
   return <section className="studio-section site-shell" id="selected-work" aria-labelledby="selected-title">
@@ -18,8 +18,7 @@ export function SelectedWork() {
       const category = workCategories.find(item => project.category.some(entry => item.categories.includes(entry)));
       const coverFile = coverFiles[slug];
       const cover = coverFile ? project.gallery.find(photo => photo.src.endsWith(`/${coverFile}`)) : undefined;
-      return <ProjectCard key={slug} project={project} cover={cover} categoryLabel={category?.label} sizes="(max-width: 700px) 100vw, 50vw" showDescription />;
+      return <ProjectCard key={slug} project={project} cover={cover} categoryLabel={category?.label} sizes="(max-width: 760px) 92vw, (max-width: 1000px) 46vw, 450px" showDescription />;
     })}</div></div></div></div>
   </section>;
 }
-

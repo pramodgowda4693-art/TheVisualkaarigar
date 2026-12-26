@@ -2,23 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Light mode colors */
-  --color-olive: #2a3b1b;
-  --color-olive-dark: #172414;
-  --color-black: #11130f;
-  --color-ivory: #f5f4f0;
-  --color-sage: #a9b397;
-  --color-champagne: #d2ad72;
-  --color-graphite: #22251f;
-
-  /* Typography */
-  --font-poppins: 'Poppins', 'Segoe UI', system-ui, sans-serif;
-  --font-sifonn: 'Sifonn', 'Poppins', sans-serif;
-  --font-garet: 'Garet', 'Poppins', sans-serif;
-  --font-montserrat: 'Montserrat', monospace;
-}
-
 * {
   box-sizing: border-box;
   padding: 0;
@@ -44,46 +27,8 @@ html {
 }
 
 body {
-  @apply bg-ivory text-olive dark:bg-black dark:text-ivory;
-  @apply font-sans antialiased;
+  font-family: var(--type-ui);
   min-height: 100vh;
-}
-
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  @apply font-heading;
-  line-height: 1.2;
-}
-
-h1 {
-  @apply text-5xl md:text-6xl lg:text-7xl;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  @apply text-4xl md:text-5xl lg:text-6xl;
-  letter-spacing: -0.01em;
-}
-
-h3 {
-  @apply text-3xl md:text-4xl;
-}
-
-p {
-  @apply leading-relaxed;
-}
-
-/* Glass effect utility */
-.glass {
-  background: rgba(42, 59, 27, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(169, 179, 151, 0.2);
-}
-
-.dark .glass {
-  background: rgba(17, 19, 15, 0.6);
-  border: 1px solid rgba(169, 179, 151, 0.15);
 }
 
 /* Smooth transitions */
@@ -93,12 +38,15 @@ p {
 
 /* Focus visible styles */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-champagne;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 /* Skip to main content */
 .skip-link {
-  @apply absolute left-0 top-0 bg-olive text-ivory px-4 py-2 -translate-y-full focus:translate-y-0;
+  @apply absolute left-0 top-0 px-4 py-2 -translate-y-full focus:translate-y-0;
+  color: var(--background);
+  background: var(--text-primary);
   z-index: 9999;
 }
 
@@ -119,27 +67,30 @@ p {
   aspect-ratio: 1 / 1;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* Touch browsers need their native overlay scrollbars to keep the full viewport width. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  @apply bg-ivory dark:bg-graphite;
-}
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-sage rounded-full;
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-olive dark:bg-champagne;
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
 }
 
 /* Selection */
 ::selection {
-  @apply bg-champagne text-olive-dark;
+  background: var(--text-primary);
+  color: var(--background);
 }
 
 /* Custom utilities */

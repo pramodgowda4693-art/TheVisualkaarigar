@@ -74,7 +74,7 @@ export function HeroScopedNavbar() {
               ))}
             </nav>
             <div className={styles.actions}>
-              <Link className={`studio-button studio-button--gold ${styles.book}`} href="/book" aria-current={pathname === "/book" ? "page" : undefined}>
+              <Link className={styles.book} href="/book" aria-current={pathname === "/book" ? "page" : undefined}>
                 Book a Shoot
               </Link>
               <ThemeToggle />

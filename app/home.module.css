@@ -1,0 +1,10 @@
+.sky {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(42vw, 620px);
+  z-index: -1;
+  pointer-events: none;
+  background: url("/media/studio/ivory-clouds.webp") right center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  opacity: .04;
+}

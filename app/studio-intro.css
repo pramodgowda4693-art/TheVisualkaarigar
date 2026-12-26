@@ -40,9 +40,9 @@
 .studio-intro__brand {
   grid-area: 1 / 1;
   padding-inline: 20px;
-  color: #f7f5ee;
+  color: var(--tvk-ivory);
   font-family: var(--studio-serif);
-  font-size: clamp(30px, min(7.5vw, 17svh), 76px);
+  font-size: var(--type-hero);
   line-height: 1;
   text-align: center;
 }
@@ -59,13 +59,13 @@
   padding-inline: 15px;
   border: 1px solid #ffffff70;
   border-radius: 4px;
-  background: #111;
-  color: #f7f5ee;
-  font-size: 13px;
+  background: var(--tvk-ink);
+  color: var(--tvk-ivory);
+  font-size: var(--type-button);
 }
 
 .studio-intro__skip:focus-visible {
-  outline-color: #f7f5ee;
+  outline-color: var(--tvk-ivory);
 }
 
 html[data-studio-intro],

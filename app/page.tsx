@@ -16,6 +16,7 @@ import { siteConfig } from "@/content/site";
 import { JournalPreview } from "@/components/journal/JournalPreview";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { pageMetadata, webPageSchema } from "@/lib/seo";
+import styles from "./home.module.css";
 
 // Optimized copies of originals in /images, matched in content/gallery-manifest.json.
 const streamImages = [
@@ -38,6 +39,7 @@ export default function HomePage() {
   return (
     <>
       <StructuredData nodes={[webPageSchema("/", title, description)]} />
+      <div className={styles.sky} data-home-sky aria-hidden="true" />
       <StudioHeroStory />
       <SelectedWork />
       <ClientBrands />

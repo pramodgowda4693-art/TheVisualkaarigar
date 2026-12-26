@@ -19,7 +19,7 @@ export function Marquee({ label, variant, primary, repeat }: {
       element.toggleAttribute("data-on-screen", entry.isIntersecting);
     });
     const sizes = new ResizeObserver(() => {
-      const rate = variant === "photos" ? 34 : 26;
+      const rate = variant === "photos" ? 22 : variant === "logos" ? 16 : 26;
       element.style.setProperty("--marquee-duration", `${track.offsetWidth / rate}s`);
     });
     observer.observe(element);

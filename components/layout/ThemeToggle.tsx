@@ -18,7 +18,7 @@ export function ThemeToggle() {
     if (!mounted) return;
     let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
-    meta.content = isDark ? "#131510" : "#f7f5ee";
+    meta.content = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
   }, [mounted, isDark]);
 
   return (

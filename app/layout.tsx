@@ -4,6 +4,7 @@ import "./exhibition.css";
 import "./studio-intro.css";
 import "./journal.css";
 import "./motion.css";
+import "./brand.css";
 import "./editorial.css";
 import { StudioIntro, StudioIntroHead } from "@/components/layout/StudioIntro";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -65,9 +66,10 @@ export default function RootLayout({
   return (
     <html lang="en-IN" id="top" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/barlow-condensed-500-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <MotionPreference />
         <StudioIntroHead />
         <noscript dangerouslySetInnerHTML={{ __html: `<style>
