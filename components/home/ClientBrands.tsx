@@ -1,3 +1,4 @@
+import { MotionPause } from "@/components/motion/MotionPause";
 import Image from "next/image";
 import { Marquee } from "@/components/motion/Marquee";
 
@@ -25,6 +26,7 @@ export function ClientBrands() {
     <section className="studio-section site-shell client-brands" aria-labelledby="client-brands-title">
       <div className="section-heading">
         <h2 className="studio-title" id="client-brands-title">Brands we’ve <em>worked with.</em></h2>
+        <MotionPause />
       </div>
       <Marquee label="Client logos" variant="logos" primary={marks} repeat={marks} />
     </section>

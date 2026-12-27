@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { navLinks, siteConfig } from "@/content/site";
 import { featuredWorkCategories } from "@/content/work-categories";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -16,7 +15,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
     const menu = dialog.current;
     if (!menu || !isOpen) return;
 
-    const desktop = window.matchMedia("(min-width: 820px)");
+    const desktop = window.matchMedia("(min-width: 941px)");
     const closeOnDesktop = () => {
       if (desktop.matches) menu.close();
     };
@@ -62,7 +61,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
         <Link href="/about#faq" onClick={close}>FAQs</Link>
         <a href={siteConfig.contact.phoneHref}>Call Kartik</a>
       </div>
-      <div className="studio-actions"><a href={siteConfig.social.instagram} target="_blank" rel="noreferrer">Instagram</a><ThemeToggle /></div>
+      <div className="studio-actions"><a href={siteConfig.social.instagram} target="_blank" rel="noreferrer">Instagram</a></div>
     </dialog>
   );
 }

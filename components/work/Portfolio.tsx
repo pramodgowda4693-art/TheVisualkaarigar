@@ -12,15 +12,11 @@ export function PortfolioProjects({ projects, featureLead = false }: { projects:
   const ordered = lead ? [lead, ...projects.filter((project) => project !== lead)] : projects;
   return (
     <div className="portfolio-mosaic" data-feature-lead={featureLead} data-few={ordered.length < 3}>
-      {ordered.map((project, index) => (
+      {ordered.map(project => (
         <div key={project.id} className="portfolio-mosaic__tile">
           <ProjectCard
             project={project}
-            sizes={featureLead && index === 0
-              ? "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 52vw, 730px"
-              : featureLead && index === 1
-                ? "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 41vw, 520px"
-                : "(max-width: 700px) 90vw, (max-width: 1000px) 46vw, (max-width: 1336px) 31vw, 420px"}
+            sizes="(max-width: 760px) 46vw, (max-width: 1280px) 31vw, 390px"
           />
         </div>
       ))}

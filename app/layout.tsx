@@ -1,20 +1,14 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
-import "./exhibition.css";
-import "./studio-intro.css";
 import "./journal.css";
-import "./motion.css";
-import "./brand.css";
-import "./editorial.css";
-import { StudioIntro, StudioIntroHead } from "@/components/layout/StudioIntro";
-import { ThemeProvider } from "@/components/theme-provider";
+import "./opening.css";
 import { HeroScopedNavbar } from "@/components/layout/HeroScopedNavbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/content/site";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { absoluteUrl, organizationId, websiteId } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/Analytics";
-import { StudioMotion } from "@/components/motion/StudioMotion";
 import { MotionPreference } from "@/components/motion/MotionPause";
 import { FloatingBooking } from "@/components/layout/FloatingBooking";
 
@@ -66,55 +60,35 @@ export default function RootLayout({
   return (
     <html lang="en-IN" id="top" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <MotionPreference />
-        <StudioIntroHead />
-        <noscript dangerouslySetInnerHTML={{ __html: `<style>
-          [data-play-studio-intro], .studio-motion-pause { display: none !important; }
-          @media (max-width: 819px) {
-            .studio-header { position: relative; }
-            .studio-header :has(> #studio-header-content) { width: 100%; height: auto; border-radius: 12px; }
-            #studio-header-content { flex-wrap: wrap; padding: 8px 12px; width: 100%; }
-            #studio-header-content nav { display: flex; flex-wrap: wrap; }
-            #studio-header-content button { display: none; }
-          }
-        </style>` }} />
+        <StructuredData nodes={[{
+          "@type": "Organization",
+          "@id": organizationId,
+          name: siteConfig.name,
+          url: siteConfig.url,
+          description: siteConfig.description,
+          logo: absoluteUrl("/icon.png"),
+          telephone: siteConfig.contact.phone,
+          areaServed: { "@type": "City", name: "Bengaluru" },
+          sameAs: [siteConfig.social.instagram],
+        }, {
+          "@type": "WebSite", "@id": websiteId, url: siteConfig.url, name: siteConfig.name,
+          inLanguage: "en-IN", publisher: { "@id": organizationId },
+        }]} />
       </head>
       <body>
-        <StudioIntro />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <HeroScopedNavbar />
-          <StudioMotion />
-          <StructuredData nodes={[{
-            "@type": "Organization",
-            "@id": organizationId,
-            name: siteConfig.name,
-            url: siteConfig.url,
-            description: siteConfig.description,
-            logo: absoluteUrl("/icon.png"),
-            telephone: siteConfig.contact.phone,
-            areaServed: { "@type": "City", name: "Bengaluru" },
-            sameAs: [siteConfig.social.instagram],
-          }, {
-            "@type": "WebSite", "@id": websiteId, url: siteConfig.url, name: siteConfig.name,
-            inLanguage: "en-IN", publisher: { "@id": organizationId },
-          }]} />
-          <main id="main-content" tabIndex={-1}>{children}</main>
-          <FloatingBooking />
-          <Footer />
-          <Analytics />
-        </ThemeProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Suspense fallback={null}><HeroScopedNavbar /></Suspense>
+        <main id="main-content" tabIndex={-1}>
+          <Suspense fallback={null}>{children}</Suspense>
+        </main>
+        <Suspense fallback={null}><FloatingBooking /></Suspense>
+        <Footer />
+        <Analytics />
       </body>
     </html>
   );

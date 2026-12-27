@@ -1,101 +1,75 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
+import { Menu, Phone, ArrowUpRight, ChevronDown } from "lucide-react";
+import { navLinks, siteConfig } from "@/content/site";
+import { featuredWorkCategories } from "@/content/work-categories";
 import { MobileMenu } from "./MobileMenu";
 import { StudioBrand } from "./StudioBrand";
-import { navLinks, siteConfig } from "@/content/site";
-import styles from "./HeroScopedNavbar.module.css";
+
+function WorkMenu({ active, label }: { active: boolean; label: string }) {
+  const [state, setState] = useState<"closed" | "preview" | "open">("closed");
+  const open = state !== "closed";
+  const toggle = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="work-menu"
+      onPointerEnter={event => { if (event.pointerType === "mouse" && !open) setState("preview"); }}
+      onPointerLeave={event => {
+        if (event.pointerType === "mouse" && !event.currentTarget.matches(":focus-within")) setState("closed");
+      }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setState("closed"); }}
+      onKeyDown={event => {
+        if (event.key === "Escape") {
+          setState("closed");
+          toggle.current?.focus();
+        }
+      }}>
+      <Link href="/work" aria-current={active ? "page" : undefined} onClick={() => setState("closed")}>{label}</Link>
+      <button type="button" aria-label="Work categories" aria-expanded={open} aria-controls="work-collections"
+        ref={toggle} onClick={() => setState(state === "open" ? "closed" : "open")}>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      <ul hidden={!open} id="work-collections">
+        {featuredWorkCategories.map(item => (
+          <li key={item.slug}>
+            <Link href={`/work/${item.slug}`} onClick={() => setState("closed")}>
+              {item.workLabel ?? item.label} <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function HeroScopedNavbar() {
-  const [expanded, setExpanded] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const content = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-
-  useEffect(() => { setExpanded(true); }, [pathname]);
-
-  useEffect(() => {
-    let frame = 0;
-    let previous = window.scrollY;
-    let run = 0;
-    const hover = matchMedia("(hover: hover) and (pointer: fine)");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    function update() {
-      frame = 0;
-      const position = Math.max(0, window.scrollY);
-      const delta = position - previous;
-      previous = position;
-      if (position < 80 || reduced.matches || menuOpen || content.current?.querySelector(":focus-visible")
-        || (hover.matches && content.current?.matches(":hover"))) {
-        run = 0;
-        setExpanded(true);
-        return;
-      }
-      if (!delta) return;
-      run = Math.sign(delta) === Math.sign(run) ? run + delta : delta;
-      if (run > 12) setExpanded(false);
-      else if (run < -12) setExpanded(true);
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    window.addEventListener("scroll", schedule, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [menuOpen]);
-
   return (
-    <>
-      <header className={`studio-header ${styles.header}`} data-hidden={!expanded && !menuOpen}
-        onFocusCapture={() => setExpanded(true)}>
-        <div className={styles.capsule}>
-          <div
-            id="studio-header-content"
-            ref={content}
-            className={styles.content}
-          >
-            <StudioBrand />
-            <nav className={styles.nav} aria-label="Main navigation">
-              {navLinks.map(({ label, href }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  prefetch={false}
-                  aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-            <div className={styles.actions}>
-              <Link className={styles.book} href="/book" aria-current={pathname === "/book" ? "page" : undefined}>
-                Book a Shoot
-              </Link>
-              <ThemeToggle />
-              <a className={`studio-icon-button ${styles.call}`} href={siteConfig.contact.phoneHref} aria-label={`Call lead creative ${siteConfig.contact.leadCreative}`}>
-                <Phone size={17} aria-hidden="true" />
-              </a>
-              <button
-                className={`studio-icon-button ${styles.menu}`}
-                type="button"
-                aria-label="Open menu"
-                aria-haspopup="dialog"
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen(true)}
-              >
-                <Menu size={21} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+    <header className="studio-header">
+      <div className="site-shell header-bar">
+        <StudioBrand />
+        <nav aria-label="Main navigation">
+          {navLinks.map(({ label, href }) => {
+            const active = pathname === href || pathname.startsWith(href + "/");
+            return href === "/work"
+              ? <WorkMenu key={href} label={label} active={active} />
+              : <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>;
+          })}
+        </nav>
+        <div className="header-tools">
+          <a className="call" href={siteConfig.contact.phoneHref} aria-label={`Call ${siteConfig.contact.leadCreative} ${siteConfig.contact.displayPhone}`}>
+            <Phone size={15} aria-hidden="true"/><span>{siteConfig.contact.displayPhone}</span>
+          </a>
+          {pathname !== "/" && pathname !== "/book" && <Link className="studio-button header-book" href="/book">Book a Shoot <ArrowUpRight size={16} aria-hidden="true"/></Link>}
+          <button className="studio-icon-button menu-trigger" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            <Menu size={23} aria-hidden="true"/>
+          </button>
         </div>
-      </header>
+      </div>
       <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-    </>
+    </header>
   );
 }

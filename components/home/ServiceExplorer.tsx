@@ -2,7 +2,7 @@ import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import Link from "next/link";
 import { featuredWorkCategories } from "@/content/work-categories";
 import { services } from "@/content/services";
-import { Marquee } from "@/components/motion/Marquee";
+import { ArrowUpRight } from "lucide-react";
 import { KineticText } from "@/components/motion/KineticText";
 
 const moreServices = [
@@ -12,16 +12,6 @@ const moreServices = [
 ];
 
 export function ServiceExplorer() {
-  const categories = [
-    ...featuredWorkCategories.map(({ slug, label }) => ({ href: `/work/${slug}`, label })),
-    ...moreServices,
-  ];
-  function serviceLinks(duplicate: boolean) {
-    return categories.map(({ href, label }) => (
-      <li key={href}><Link href={href} tabIndex={duplicate ? -1 : undefined}>{label}</Link></li>
-    ));
-  }
-
   return (
     <section className="studio-section site-shell" id="home-services" tabIndex={-1} aria-labelledby="home-services-title">
       <div className="section-heading">
@@ -33,19 +23,18 @@ export function ServiceExplorer() {
         </div>
         <Link className="studio-text-link" href="/services">View all services</Link>
       </div>
-      <Marquee label="Explore service categories" variant="services" primary={serviceLinks(false)} repeat={serviceLinks(true)} />
       <div className="home-service-index">
         {featuredWorkCategories.map(({ slug, label, summary, photo, services: related }) => (
           <article key={slug}>
             <Link className="work-category-card" href={`/work/${slug}`} data-category={slug}>
               {photo && (
                 <div className="work-category-photo">
-                  <ResponsivePhoto src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 90vw, 48vw" />
+                  <ResponsivePhoto src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 30vw, (max-width: 1280px) 40vw, 504px" />
                   {photo.stockCredit && <span className="work-category-photo-credit">Illustrative photo</span>}
                 </div>
               )}
               <div className="work-category-copy">
-                <h3>{label}</h3>
+                <h3>{label} <ArrowUpRight size={18} aria-hidden="true" /></h3>
                 <p>{summary}</p>
                 <span className="studio-text-link">Explore {label}</span>
               </div>
@@ -53,7 +42,7 @@ export function ServiceExplorer() {
             <details className="service-coverage-details">
               <summary>Plan a {label.toLowerCase()} shoot</summary>
               <ul>
-                {related.slice(0, 3).map(id => {
+                {related.map(id => {
                   const service = services.find(item => item.slug === id);
                   return service && <li key={id}><Link href={`/services/${id}`}>{service.title}</Link></li>;
                 })}

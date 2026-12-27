@@ -12,7 +12,7 @@ export function FloatingBooking() {
 
   useEffect(() => {
     if (!allowed) return;
-    const opening = document.querySelector("[data-story-stage], .editorial-masthead, .journal-article-heading");
+    const opening = document.querySelector("[data-story-stage] a[href='/book'], .editorial-masthead, .journal-article-heading");
     if (!opening) return;
     const blocked = new Set<Element>();
     const covered = new Set<Element>();
@@ -24,14 +24,14 @@ export function FloatingBooking() {
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.target === opening) pastOpening = entry.boundingClientRect.bottom <= 0;
+        if (entry.target === opening) pastOpening = !entry.isIntersecting && entry.boundingClientRect.top < 0;
         else if (entry.isIntersecting) blocked.add(entry.target);
         else blocked.delete(entry.target);
       }
       update();
-    }, { rootMargin: "-64px 0px 0px 0px" });
+    });
     observer.observe(opening);
-    document.querySelectorAll("#site-footer, #portfolio, .home-enquiry, .enquiry-form, .gallery-preview, .studio-photo-essay, .selected-grid, .studio-actions:has(a[href^='/book']), .portfolio-rail, .studio-marquee[data-marquee=photos]")
+    document.querySelectorAll("#site-footer, .enquiry-form, main a[href^='/book']")
       .forEach(element => observer.observe(element));
     // Don't cover a photograph or actionable element in the lower right.
     let corner: IntersectionObserver;

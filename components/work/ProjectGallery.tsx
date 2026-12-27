@@ -58,7 +58,7 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
             setOpen(true);
             dialog.current?.showModal();
           }}>
-            <ResponsivePhoto src={item.src.startsWith('/media/projects/') ? `/media/thumbs/${item.src.split('/').slice(-2).join('--')}` : item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960}
+            <ResponsivePhoto src={item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960}
               sizes={(item.width ?? 0) > (item.height ?? 0) ? "(max-width: 700px) 92vw, (max-width: 1300px) 46vw, 592px" : "(max-width: 700px) 46vw, (max-width: 1300px) 23vw, 288px"}
               style={{ objectPosition: imagePosition(item) }} />
             <span aria-hidden="true"><ZoomIn size={18} /></span>

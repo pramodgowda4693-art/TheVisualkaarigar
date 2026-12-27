@@ -6,6 +6,7 @@ const sharp = require("sharp");
 const mediaRoot = path.resolve("public/media");
 const config = [
   { directory: "projects", ext: ".webp", widths: [480, 800, 1280] },
+  { directory: "projects", ext: ".jpg", widths: [480, 800, 1280] },
   { directory: "thumbs", ext: ".webp", widths: [240, 480] },
   { directory: "studio", ext: ".jpg", widths: [480, 800, 1280, 1600] },
   { directory: "preview", ext: ".webp", widths: [480, 800, 1280] },
@@ -50,7 +51,10 @@ async function main() {
   const manifest = {};
   for (const { directory, ext, widths } of config) {
     const folder = path.join(mediaRoot, directory);
-    const files = (await fs.readdir(folder, { recursive: true })).filter(file => file.endsWith(ext)).sort();
+    const entries = new Set(await fs.readdir(folder, { recursive: true }));
+    // Most projects already have WebP masters. Only encode JPEG-only frames here.
+    const files = [...entries].filter(file => file.endsWith(ext) &&
+      !(directory === "projects" && ext === ".jpg" && entries.has(file.slice(0, -4) + ".webp"))).sort();
     for (let start = 0; start < files.length; start += 4) {
       await Promise.all(files.slice(start, start + 4).map(async file => {
         const source = path.join(folder, file);

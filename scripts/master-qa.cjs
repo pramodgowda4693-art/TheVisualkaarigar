@@ -28,8 +28,8 @@ async function inspect(browser, name, matrix) {
       const layout = await page.evaluate(() => ({
         h1: document.querySelectorAll("main h1").length,
         overflow: document.documentElement.scrollWidth - innerWidth,
-        headerOverflow: Math.max(0, document.querySelector("#studio-header-content").lastElementChild.getBoundingClientRect().right -
-          document.querySelector("#studio-header-content").parentElement.getBoundingClientRect().right),
+        headerOverflow: Math.max(0, document.querySelector(".header-bar").lastElementChild.getBoundingClientRect().right -
+          document.querySelector(".header-bar").parentElement.getBoundingClientRect().right),
       }));
       report.layouts.push({ browser: name, route, width, status: response.status(), ...layout });
       if (matrix && [390, 768, 1440].includes(width)) {
@@ -45,9 +45,11 @@ async function inspect(browser, name, matrix) {
     check(name + " mobile Journal navigation", await page.getByRole("dialog").getByRole("link", { name: "Journal" }).isVisible());
     await page.keyboard.press("Escape");
     const search = page.getByRole("searchbox");
-    await search.fill("kitchen");
+    await search.pressSequentially("kitchen");
+    await page.locator(".journal-results-count").filter({ hasText: /^1 article$/ }).waitFor();
     check(name + " search", await page.locator("#journal-results article:visible").count() === 1);
     await page.getByLabel("Category", { exact: true }).selectOption("Sports Photography");
+    await page.getByText("No articles match your filters.").waitFor();
     check(name + " empty search", await page.getByText("No articles match your filters.").isVisible());
     await page.getByRole("button", { name: "Clear filters" }).click();
     check(name + " clear filters", await page.locator("#journal-results article:visible").count() === 5);
@@ -63,7 +65,7 @@ async function inspect(browser, name, matrix) {
     await page.getByRole("link", { name: "Plan a shoot" }).click();
     await page.waitForURL("**/book?service=food-beverage");
     check(name + " contextual booking prefill", await page.waitForFunction(() => document.querySelector("#enquiry-service")?.value === "food-beverage").then(() => true).catch(() => false));
-    const submit = page.locator('.enquiry-form button[type="submit"]').first();
+    const submit = page.locator('.enquiry-form button[value="prepare"]');
     await submit.click();
     check(name + " required form fields", await page.locator("#enquiry-name").getAttribute("aria-invalid") === "true");
     await page.locator("#enquiry-name").fill("TVK local test");
@@ -91,12 +93,11 @@ async function inspect(browser, name, matrix) {
     const missing = await page.goto(origin + "/missing-route-check");
     check(name + " missing route", missing.status() === 404);
     await page.goto(origin + "/");
-    await page.locator(".studio-header").getByRole("button", { name: /switch to dark/i }).click();
-    check(name + " dark theme", await page.locator("html").evaluate(element => element.classList.contains("dark")));
-    if (matrix) await page.screenshot({ path: path.join(output, "screenshots", "home-dark-390.png"), animations: "disabled" });
-    await page.goto(origin + "/blog");
-    check(name + " theme persists across routes", await page.locator("html").evaluate(element => element.classList.contains("dark")));
-    if (matrix) await page.screenshot({ path: path.join(output, "screenshots", "blog-dark-390.png"), animations: "disabled" });
+    check(name + " light palette", await page.locator("body").evaluate(element => getComputedStyle(element).backgroundColor === "rgb(244, 243, 240)"));
+    check(name + " reduced motion", await page.locator(".studio-marquee-track").evaluateAll(elements =>
+      elements.length === 2 && elements.every(element => getComputedStyle(element).animationName === "none")));
+    await page.locator(".mobile-filter select").selectOption("portraits");
+    check(name + " mobile work filter", await page.locator(".selected-grid article").count() === 1);
   }
   await context.close();
 }
