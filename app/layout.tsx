@@ -62,6 +62,10 @@ export default function RootLayout({
       <head>
         <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        {/* Inline scripts belong in the body so hosting-added whitespace in the head
+            cannot change which nodes React associates with them. */}
         <MotionPreference />
         <StructuredData nodes={[{
           "@type": "Organization",
@@ -77,8 +81,6 @@ export default function RootLayout({
           "@type": "WebSite", "@id": websiteId, url: siteConfig.url, name: siteConfig.name,
           inLanguage: "en-IN", publisher: { "@id": organizationId },
         }]} />
-      </head>
-      <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
