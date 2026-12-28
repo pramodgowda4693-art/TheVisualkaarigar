@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { StudioFrames } from "./StudioFrames";
+import { Marquee } from "@/components/motion/Marquee";
 import { KineticText } from "@/components/motion/KineticText";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
@@ -9,6 +10,16 @@ const headline = ["Visual Stories,", "Crafted with Intent."];
 
 const topics = ["live-concerts", "weddings", "commercial", "cinematography", "food-beverage", "sports"]
   .flatMap(slug => services.filter(service => service.slug === slug));
+
+function serviceLinks(duplicate = false) {
+  return topics.map(service => (
+    <li key={service.slug}>
+      <Link href={`/services/${service.slug}`} prefetch={false} tabIndex={duplicate ? -1 : undefined}>
+        {service.title}
+      </Link>
+    </li>
+  ));
+}
 
 export function StudioHeroStory() {
   const actions = (
@@ -29,11 +40,9 @@ export function StudioHeroStory() {
         <p className="hero-summary">{siteConfig.description}</p>
         <p className="hero-location">Based in Bengaluru. Available for assignments across locations.</p>
       </StudioFrames>
-      <nav className="specialties" aria-label="Featured services">
-        <div className="site-shell">
-          {topics.map(service => <Link key={service.slug} href={`/services/${service.slug}`}>{service.title}</Link>)}
-        </div>
-      </nav>
+      <div className="specialties">
+        <Marquee label="Featured services" variant="services" primary={serviceLinks()} repeat={serviceLinks(true)} />
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export function StudioIntro() {
     video.current?.play().catch(() => { /* Native controls remain available. */ });
   }
   return <>
-    <button type="button" className="intro-trigger" onClick={play} aria-haspopup="dialog" aria-label="Play studio intro">
+    <button type="button" className="studio-button" onClick={play} aria-haspopup="dialog" aria-label="Play studio intro">
       <Play size={17} fill="currentColor" aria-hidden="true"/><span>Play studio intro</span>
     </button>
     <dialog className="studio-media-dialog intro-film" ref={dialog} aria-label="Studio introduction" onClose={() => {

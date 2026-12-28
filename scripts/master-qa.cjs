@@ -95,7 +95,7 @@ async function inspect(browser, name, matrix) {
     await page.goto(origin + "/");
     check(name + " light palette", await page.locator("body").evaluate(element => getComputedStyle(element).backgroundColor === "rgb(244, 243, 240)"));
     check(name + " reduced motion", await page.locator(".studio-marquee-track").evaluateAll(elements =>
-      elements.length === 2 && elements.every(element => getComputedStyle(element).animationName === "none")));
+      elements.length === 3 && elements.every(element => getComputedStyle(element).animationName === "none")));
     await page.locator(".mobile-filter select").selectOption("portraits");
     check(name + " mobile work filter", await page.locator(".selected-grid article").count() === 1);
   }

@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
-import { StudioIntro } from "@/components/layout/StudioIntro";
 import { studioMedia } from "@/content/visuals";
 
 const frames = [
@@ -28,9 +26,8 @@ const frames = [
 
 export function StudioFrames({ children, actions }: { children: ReactNode; actions: ReactNode }) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [topicFocused, setTopicFocused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const stage = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number }>();
   const frame = frames[index];
@@ -60,13 +57,12 @@ export function StudioFrames({ children, actions }: { children: ReactNode; actio
   }, []);
 
   useEffect(() => {
-    if (!visible || paused || hovered) return;
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % frames.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [visible, paused, hovered]);
+    if (!visible || topicFocused) return;
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % frames.length), 2500);
+    return () => window.clearTimeout(timer);
+  }, [visible, topicFocused, index]);
 
   function step(delta: number) {
-    setPaused(true);
     setIndex(current => (current + frames.length + delta) % frames.length);
   }
 
@@ -76,22 +72,22 @@ export function StudioFrames({ children, actions }: { children: ReactNode; actio
         {children}
         <div className="frame-topic">
           <span>In focus</span>
-          <Link href={frame.href} onFocus={() => setPaused(true)}>
+          <Link href={frame.href}
+            onFocus={() => setTopicFocused(true)}
+            onBlur={() => setTopicFocused(false)}
+            aria-keyshortcuts="ArrowLeft ArrowRight"
+            onKeyDown={event => {
+              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                step(event.key === "ArrowLeft" ? -1 : 1);
+              }
+            }}>
             <strong key={index}>{frame.label}</strong>
           </Link>
         </div>
       </header>
       <figure className="hero-photo" ref={stage} aria-label="Studio highlights" aria-roledescription="carousel"
-        onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-        onKeyDown={event => {
-          if (event.target instanceof Element && event.target.closest("dialog")) return;
-          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-            event.preventDefault();
-            step(event.key === "ArrowLeft" ? -1 : 1);
-          }
-        }}
         onTouchStart={event => {
-          if (event.target instanceof Element && event.target.closest("button,dialog")) return;
           const touch = event.touches[0];
           start.current = { x: touch.clientX, y: touch.clientY };
         }}
@@ -108,16 +104,7 @@ export function StudioFrames({ children, actions }: { children: ReactNode; actio
             fill sizes="(max-width: 760px) 94vw, (max-width: 1280px) 47vw, 600px" />
         ))}
         <span className="frame-marks" aria-hidden="true" />
-        <StudioIntro />
-        <div className="frame-controls">
-          <button onClick={() => step(-1)} aria-label="Previous highlight"><ArrowLeft size={18} /></button>
-          <button className="frame-play" onClick={() => setPaused(p => !p)}
-            aria-label={paused ? "Resume highlights" : "Pause highlights"}>
-            {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
-          </button>
-          <button onClick={() => step(1)} aria-label="Next highlight"><ArrowRight size={18} /></button>
-        </div>
-        <figcaption className="sr-only" aria-live={paused ? "polite" : "off"}>
+        <figcaption className="sr-only" aria-live={topicFocused ? "polite" : "off"}>
           {frame.label}, {index + 1} of {frames.length}
         </figcaption>
       </figure>

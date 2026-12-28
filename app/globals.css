@@ -78,7 +78,7 @@ main > :last-child { padding-bottom: var(--space); }
   display: flex; align-items: center; gap: 10px;
 }
 .studio-actions, .work-category-links, .category-service-links { flex-wrap: wrap; gap: 12px 22px; margin-top: 24px; }
-.studio-button, .studio-floating-booking, .footer-project-cta, .studio-text-link, .studio-icon-button, .intro-trigger, .scroll-link {
+.studio-button, .studio-floating-booking, .footer-project-cta, .studio-text-link, .studio-icon-button, .scroll-link {
   display: inline-flex; justify-content: center; align-items: center; gap: 9px;
   min-height: 44px; font-size: 14px; font-weight: 500; line-height: 1.3;
 }

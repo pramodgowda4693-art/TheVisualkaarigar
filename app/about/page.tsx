@@ -5,6 +5,7 @@ import { FAQPreview } from "@/components/home/FAQPreview";
 import { StudioStory } from "@/components/home/StudioStory";
 import { StudioExperience } from "@/components/home/StudioExperience";
 import { BehindTheLens, StudioExperienceNotes } from "@/components/home/StudioEditorial";
+import { StudioIntro } from "@/components/layout/StudioIntro";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { siteConfig } from "@/content/site";
 const title = "The Studio & Kartik Shigli";
@@ -16,7 +17,9 @@ export default function AboutPage() {
       { ...webPageSchema("/about", title, description), "@type": "AboutPage" },
       { "@type": "Person", "@id": absoluteUrl("/about#kartik-shigli"), name: siteConfig.contact.leadCreative, jobTitle: "Lead Creative", worksFor: { "@id": organizationId } },
     ]} />
-    <PageMasthead eyebrow="The Studio" title={<>Meet <em>Team TVK.</em></>} description="We’re a four-person photography and cinematography studio led by Kartik Shigli. We look for honest expressions, beautiful light and the small details that make a story yours." />
+    <PageMasthead eyebrow="The Studio" title={<>Meet <em>Team TVK.</em></>} description="We’re a four-person photography and cinematography studio led by Kartik Shigli. We look for honest expressions, beautiful light and the small details that make a story yours.">
+      <StudioIntro />
+    </PageMasthead>
     <StudioStory showLink={false} />
     <StudioExperience />
     <BehindTheLens />

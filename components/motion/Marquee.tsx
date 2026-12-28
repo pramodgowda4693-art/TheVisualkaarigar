@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 export function Marquee({ label, variant, primary, repeat }: {
   label: string;
-  variant: "photos" | "logos";
+  variant: "photos" | "logos" | "services";
   primary: ReactNode;
   repeat: ReactNode;
 }) {
@@ -19,7 +19,7 @@ export function Marquee({ label, variant, primary, repeat }: {
       element.toggleAttribute("data-on-screen", entry.isIntersecting);
     });
     const sizes = new ResizeObserver(() => {
-      const rate = variant === "photos" ? 22 : 16;
+      const rate = { photos: 22, logos: 16, services: 36 }[variant];
       element.style.setProperty("--marquee-duration", `${track.offsetWidth / rate}s`);
     });
     observer.observe(element);

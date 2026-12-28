@@ -13,7 +13,6 @@ import { BehindTheLens, QuotePreview, StudioExperienceNotes, StudioIntroduction,
 import { GalleryPreview } from "@/components/home/GalleryPreview";
 import { ClientVoices } from "@/components/home/ClientVoices";
 import { siteConfig } from "@/content/site";
-import { JournalPreview } from "@/components/journal/JournalPreview";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { pageMetadata, webPageSchema } from "@/lib/seo";
 
@@ -56,7 +55,6 @@ export default function HomePage() {
       <ClientVoices />
       <QuotePreview />
       <FAQPreview expanded />
-      <JournalPreview />
       <section className="home-enquiry studio-section" aria-labelledby="home-enquiry-title">
         <div className="site-shell home-enquiry-layout">
           <div>
