@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./journal.css";
 import "./opening.css";
+import "./motion.css";
+import { StudioAtmosphere } from "@/components/motion/StudioAtmosphere";
 import { HeroScopedNavbar } from "@/components/layout/HeroScopedNavbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/content/site";
@@ -89,6 +91,7 @@ export default function RootLayout({
           <Suspense fallback={null}>{children}</Suspense>
         </main>
         <Suspense fallback={null}><FloatingBooking /></Suspense>
+        <StudioAtmosphere />
         <Footer />
         <Analytics />
       </body>

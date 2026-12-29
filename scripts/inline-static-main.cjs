@@ -18,8 +18,12 @@ function inlineMain(html) {
       !html.slice(0, script).endsWith("</div>") ||
       !html.slice(finish + call.length, end).match(/^;?$/)) return html;
   const segment = html.slice(start + startTag.length, script - "</div>".length);
-  if (!segment.includes("<h1") || html.indexOf("$RC(", finish + call.length) >= 0 ||
-      !html.startsWith("<script>$RB=", script) || segment.includes("$RC(")) return html;
+  // A streamed navbar can register React's helper first. In that case this
+  // segment has a standalone call and its script can be removed independently.
+  const standalone = script + "<script>".length === finish;
+  const lastWithHelper = html.startsWith("<script>$RB=", script) &&
+    html.indexOf("$RC(", script) === finish && html.indexOf("$RC(", finish + call.length) < 0;
+  if (!segment.includes("<h1") || !(standalone || lastWithHelper) || segment.includes("$RC(")) return html;
   const page = html.slice(0, start) + html.slice(end + "</script>".length);
   const main = placeholder[0].split("<!--")[0] + "<!--$-->" + segment + "<!--/$--></main>";
   return page.replace(placeholder[0], () => main);

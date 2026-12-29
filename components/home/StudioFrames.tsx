@@ -87,6 +87,18 @@ export function StudioFrames({ children, actions }: { children: ReactNode; actio
         </div>
       </header>
       <figure className="hero-photo" ref={stage} aria-label="Studio highlights" aria-roledescription="carousel"
+        onPointerMove={event => {
+          if (event.pointerType !== "mouse") return;
+          const box = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - box.left) / box.width - .5;
+          const y = (event.clientY - box.top) / box.height - .5;
+          event.currentTarget.style.setProperty("--tilt-x", `${-y * 5}deg`);
+          event.currentTarget.style.setProperty("--tilt-y", `${x * 6}deg`);
+        }}
+        onPointerLeave={event => {
+          event.currentTarget.style.removeProperty("--tilt-x");
+          event.currentTarget.style.removeProperty("--tilt-y");
+        }}
         onTouchStart={event => {
           const touch = event.touches[0];
           start.current = { x: touch.clientX, y: touch.clientY };

@@ -1,12 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ResponsivePhoto } from "@/components/media/ResponsivePhoto";
 import { ArrowLeft, ArrowRight, X, ZoomIn } from "lucide-react";
 import type { MediaAsset } from "@/content/projects";
 import { imagePosition } from "@/lib/media";
 
-export function ProjectGallery({ photos, initialCount = 18, embedded = false }: { photos: MediaAsset[]; initialCount?: number; embedded?: boolean }) {
+type GalleryPhoto = MediaAsset & {
+  feature?: { slug: string; title: string; rows: number };
+};
+
+export function ProjectGallery({ photos, initialCount = 18, embedded = false }: { photos: GalleryPhoto[]; initialCount?: number; embedded?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -15,6 +20,7 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
   const [open, setOpen] = useState(false);
   const [photoState, setPhotoState] = useState<"loading" | "ready" | "error">("loading");
   const photo = photos[selected];
+  const wall = !!photos[0]?.feature;
 
   useEffect(() => {
     if (!open || photoState !== "ready" || photos.length < 2) return;
@@ -49,9 +55,11 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
 
   return (
     <section className={`${embedded ? "embedded-photo-essay" : "studio-section"} studio-photo-essay`} aria-label="Photography viewer">
-      <div className="site-shell studio-photo-essay__grid">
+      <div className={wall ? "photo-wall" : "site-shell studio-photo-essay__grid"}>
         {photos.slice(0, visible).map((item, index) => (
-          <button key={item.id} type="button" className="case-photo" data-wide={(item.width ?? 0) > (item.height ?? 0) || undefined} aria-label={`View photo — ${item.alt}`} onClick={(event) => {
+          <button key={item.id} type="button" className="case-photo"
+            style={item.feature && { gridRowEnd: `span ${item.feature.rows}` }}
+            data-wide={!wall && (item.width ?? 0) > (item.height ?? 0) || undefined} aria-label={`View photo — ${item.alt}`} onClick={(event) => {
             opener.current = event.currentTarget;
             setSelected(index);
             setPhotoState("loading");
@@ -59,8 +67,10 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
             dialog.current?.showModal();
           }}>
             <ResponsivePhoto src={item.src} alt={item.alt} width={item.width ?? 1440} height={item.height ?? 960}
-              sizes={(item.width ?? 0) > (item.height ?? 0) ? "(max-width: 700px) 92vw, (max-width: 1300px) 46vw, 592px" : "(max-width: 700px) 46vw, (max-width: 1300px) 23vw, 288px"}
+              sizes={wall ? "(max-width: 600px) 46vw, (max-width: 1023px) 32vw, (max-width: 1320px) 15vw, 200px" :
+                (item.width ?? 0) > (item.height ?? 0) ? "(max-width: 700px) 92vw, (max-width: 1300px) 46vw, 592px" : "(max-width: 700px) 46vw, (max-width: 1300px) 23vw, 288px"}
               style={{ objectPosition: imagePosition(item) }} />
+            {item.feature && <strong aria-hidden="true">{item.feature.title}</strong>}
             <span aria-hidden="true"><ZoomIn size={18} /></span>
           </button>
         ))}
@@ -95,7 +105,13 @@ export function ProjectGallery({ photos, initialCount = 18, embedded = false }: 
             </div>
             <div className="case-lightbox__controls">
               <button type="button" className="studio-icon-button" aria-label="Previous photo" onClick={() => move(-1)}><ArrowLeft size={19} aria-hidden="true" /></button>
-              <p aria-live="polite">{photo.alt} <span>{selected + 1} / {photos.length}</span></p>
+              <p aria-live="polite">
+                {photo.alt}
+                <span>{selected + 1} / {photos.length}</span>
+                {photo.feature && <Link href={`/work/${photo.feature.slug}`} className="studio-text-link" aria-label={`View project · ${photo.feature.title}`}>
+                  View project ↗
+                </Link>}
+              </p>
               <button type="button" className="studio-icon-button" aria-label="Next photo" onClick={() => move(1)}><ArrowRight size={19} aria-hidden="true" /></button>
             </div>
           </>

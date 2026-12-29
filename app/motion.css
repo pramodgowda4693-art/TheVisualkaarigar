@@ -1,0 +1,149 @@
+/* The illustrations sit on the paper, behind the content. */
+body { isolation: isolate; }
+.studio-backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.studio-backdrop svg {
+  position: absolute; width: clamp(40px, 4vw, 70px); height: auto;
+  color: #594b3b; opacity: .135; rotate: -15deg; animation: drift 10s ease-in-out infinite alternate;
+}
+.studio-backdrop svg:nth-child(even) { color: var(--accent); animation-delay: -7s; animation-duration: 13s; }
+.studio-backdrop svg:nth-child(3n) { animation-delay: -4s; rotate: 18deg; }
+.studio-backdrop svg:nth-child(1) { left: 1%; top: 20%; }
+.studio-backdrop svg:nth-child(2) { left: 31%; top: 11%; }
+.studio-backdrop svg:nth-child(3) { left: 45%; top: 22%; }
+.studio-backdrop svg:nth-child(4) { left: 76%; top: 10%; rotate: 12deg; }
+.studio-backdrop svg:nth-child(5) { right: 1.5%; top: 34%; }
+.studio-backdrop svg:nth-child(6) { left: 37%; top: 46%; rotate: -21deg; }
+.studio-backdrop svg:nth-child(7) { left: 4%; top: 60%; }
+.studio-backdrop svg:nth-child(8) { left: 52%; top: 62%; rotate: 14deg; }
+.studio-backdrop svg:nth-child(9) { right: 11%; top: 62%; }
+.studio-backdrop svg:nth-child(10) { left: 25%; top: 80%; }
+.studio-backdrop svg:nth-child(11) { right: 3%; top: 88%; rotate: 22deg; }
+@keyframes drift { to { translate: 3px -15px; transform: rotate(9deg); } }
+
+/* A single, persistent link to the callback form. */
+.studio-floating-booking {
+  position: fixed; z-index: 20; right: clamp(18px,2.4vw,40px); bottom: calc(env(safe-area-inset-bottom) + 24px);
+  min-height: 54px; padding-inline: 23px; font-size: 16px; font-weight: 600; gap: 11px;
+  border: 1px solid #fff8; border-radius: 999px;
+  box-shadow: 0 4px 10px #2918081c, 0 12px 38px #25180b38;
+  translate: 0 calc(-1 * var(--lift,0px));
+  transition: translate .36s var(--motion-ease), transform .45s var(--motion-ease), background .25s, box-shadow .3s;
+}
+.studio-floating-booking::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  pointer-events: none; border: 1px solid var(--foreground); animation: call-ring 2.8s ease-out infinite;
+}
+@keyframes call-ring {
+  0%, 12% { transform: scale(1); opacity: .55; }
+  62%, 100% { transform: scale(1.1,1.28); opacity: 0; }
+}
+.studio-floating-booking svg { transition: transform .4s var(--motion-ease); }
+.studio-floating-booking:is(:hover,:focus-visible) { background: var(--vermilion); transform: translateY(-3px); }
+.studio-floating-booking:is(:hover,:focus-visible) svg { transform: rotate(-12deg) scale(1.12); }
+body:has(dialog[open]) .studio-floating-booking { visibility: hidden; }
+/* Leave room for the hosting badge when present. */
+html:has([data-netlify-site-id]) .studio-floating-booking { bottom: calc(env(safe-area-inset-bottom) + 74px); }
+@media (max-width: 940px) {
+  .studio-floating-booking {
+    z-index: 26; right: calc(var(--gutter) + 108px); top: 13px; bottom: auto !important;
+    min-height: 42px; font-size: 14px; padding-inline: 14px; gap: 7px; translate: none;
+    box-shadow: 0 4px 11px #29180818;
+  }
+  .studio-floating-booking::after { animation: none; border-color: #10101033; }
+}
+@media (max-width: 760px) {
+  .studio-floating-booking { top: 10px; }
+  .studio-backdrop svg { width: 36px; opacity: .11; }
+  .studio-backdrop svg:nth-child(1) { left: 85%; top: 13%; }
+  .studio-backdrop svg:nth-child(2) { left: 67%; top: 39%; }
+  .studio-backdrop svg:nth-child(3) { left: 1%; top: 74%; }
+  .studio-backdrop svg:nth-child(4) { left: 60%; top: 85%; }
+  .studio-backdrop svg:nth-child(6), .studio-backdrop svg:nth-child(9), .studio-backdrop svg:nth-child(10) { display: none; }
+}
+
+@media (max-width: 470px) {
+  body:has(.studio-floating-booking) .studio-brand__wordmark { display: none; }
+}
+@media (max-width: 360px) {
+  .studio-floating-booking { padding-inline: 10px; font-size: 13px; right: calc(var(--gutter) + 102px); }
+}
+.booking-shell:target { scroll-margin-top: -12px; }
+body:has(.booking-shell) .studio-backdrop { opacity: .5; }
+
+/* Opening titles and viewfinder */
+#home-title .kinetic-word { overflow: clip; vertical-align: top; padding-bottom: .05em; margin-bottom: -.05em; }
+@keyframes headline-in { from { opacity: 0; transform: translateY(104%) rotate(4deg); } }
+.hero-summary, .hero-location, .frame-topic, .studio-hero .studio-actions { animation: rise .8s var(--motion-ease) .23s backwards; }
+.frame-topic { animation-delay: .32s; }
+.studio-hero .studio-actions { animation-delay: .4s; }
+.frame-topic a::after { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .1; } }
+.hero-photo {
+  animation: develop 1s cubic-bezier(.19,1,.32,1) backwards;
+  transform: perspective(1150px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition: transform .55s var(--motion-ease); box-shadow: 0 18px 45px -22px #33180060;
+}
+@keyframes develop {
+  from { opacity: .2; clip-path: inset(15% 10% round 20px); transform: translateY(28px) scale(.92); }
+  to { clip-path: inset(0 round var(--radius)); }
+}
+.frame-marks { transition: inset .5s var(--motion-ease); }
+@media (hover: hover) {
+  .hero-photo:hover .frame-marks { inset: 12px; }
+}
+
+/* Twelve vertical units per column width, with room for portrait and landscape crops. */
+.photo-wall {
+  display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); grid-auto-rows: calc(100cqi / 72);
+  margin: -5px; padding: 0;
+}
+#selected-work .embedded-photo-essay { container-type: inline-size; }
+.photo-wall .case-photo {
+  min-width: 0; min-height: 0; margin: 5px; aspect-ratio: auto;
+  transition: transform .44s var(--motion-ease), box-shadow .44s;
+}
+.photo-wall .case-photo strong {
+  position: absolute; bottom: 0; inset-inline: 0; padding: 46px 12px 12px;
+  background: linear-gradient(transparent, #000b); color: white; text-align: left; line-height: 1.2; font-size: 14px;
+  opacity: 0; transform: translateY(6px); transition: opacity .32s, transform .32s;
+}
+.photo-wall .case-photo span { top: 10px; bottom: auto; }
+.photo-wall .case-photo:is(:hover,:focus-visible) strong { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .photo-wall .case-photo:hover { z-index: 1; transform: translateY(-5px) scale(1.035); box-shadow: 0 12px 26px #21090535; }
+  .photo-wall .case-photo:hover img { transform: scale(1.07); }
+}
+.case-lightbox__controls .studio-text-link { color: var(--peach); }
+.case-lightbox__controls .studio-text-link:hover { color: var(--surface); }
+.case-lightbox__image .studio-lightbox-photo-ready { animation: enlarge .48s var(--motion-ease); }
+@keyframes enlarge { from { transform: scale(.94); } }
+@media (max-width:1023px) {
+  .photo-wall { grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: calc(100cqi / 36); }
+}
+@media (max-width:600px) {
+  .photo-wall { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: calc(100cqi / 24); margin: -3px; }
+  .photo-wall .case-photo { margin: 3px; }
+}
+
+/* Enhance visible content after hydration. Content stays readable if JS is unavailable. */
+[data-revealed] { animation: rise .75s var(--motion-ease) var(--stagger) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.case-photo[data-revealed], .project-card[data-revealed] {
+  --angle: -3deg; animation: print-in .84s cubic-bezier(.2,.82,.2,1) var(--stagger) backwards;
+}
+.case-photo:nth-child(even), .project-card:nth-child(even) { --angle: 3deg; }
+@keyframes print-in {
+  from { opacity: 0; transform: translateY(64px) rotate(var(--angle)) scale(.78); }
+  65% { opacity: 1; transform: translateY(-3px) rotate(0deg) scale(1.015); }
+  to { transform: none; }
+}
+.studio-menu[open] .studio-menu__links a { animation: rise .5s var(--motion-ease) calc(var(--menu-item) * 45ms) backwards; }
+.studio-button svg, .project-caption svg, .work-category-copy svg { transition: transform .3s var(--motion-ease); }
+:is(.studio-button, .project-link, .work-category-card):hover svg { transform: translate(2px,-2px); }
+[data-motion-paused] *:not(.studio-marquee-track), [data-motion-paused] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { transform: none; }
+}
+[data-motion-paused] .hero-photo { transform: none; }

@@ -114,7 +114,6 @@ main > :last-child { padding-bottom: var(--space); }
     color: var(--accent); border: 1px solid; min-height: 40px; border-radius: 25px; padding: 6px 16px;
   }
   .header-tools:not(:has(.header-book)) .call:hover { background: var(--rose); }
-  body:has(.header-book) .studio-floating-booking { display: none; }
 }
 .header-bar { height: 68px; font-size: 14px; font-weight: 500; }
 .header-bar nav { gap: clamp(16px, 2vw, 30px); }
@@ -136,11 +135,6 @@ main > :last-child { padding-bottom: var(--space); }
 .header-tools:has(.header-book) .call span, .menu-trigger { display: none; }
 .header-tools:has(.header-book) .call { justify-content: center; width: 40px; }
 .header-book { min-height: 40px; padding: 9px 16px; }
-.studio-floating-booking {
-  position: fixed; bottom: max(env(safe-area-inset-bottom), 18px); right: 20px; z-index: 15;
-  box-shadow: 0 0 0 3px var(--background); transition: opacity .2s, visibility .2s, background .2s;
-}
-.studio-floating-booking[data-shown=false], body:has(dialog[open]) .studio-floating-booking { visibility: hidden; opacity: 0; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgb(16 16 16 / .62); }
 .studio-menu {
@@ -415,7 +409,6 @@ summary { cursor: pointer; }
   .section-heading { margin-bottom: 18px; gap: 8px 16px; }
   .studio-actions { margin-top: 19px; gap: 8px 17px; }
   .studio-button { padding-inline: 16px; }
-  .studio-floating-booking { font-size: 14px; padding-inline: 15px; }
   #selected-work { padding-top: 24px; }
   .studio-filter { gap: 4px; }
   .studio-filter :is(a,button) { padding: 9px 10px; }

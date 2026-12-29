@@ -96,8 +96,22 @@ async function inspect(browser, name, matrix) {
     check(name + " light palette", await page.locator("body").evaluate(element => getComputedStyle(element).backgroundColor === "rgb(244, 243, 240)"));
     check(name + " reduced motion", await page.locator(".studio-marquee-track").evaluateAll(elements =>
       elements.length === 3 && elements.every(element => getComputedStyle(element).animationName === "none")));
+    const wall = page.locator(".photo-wall");
+    check(name + " featured photos", await wall.locator("button").count() === 18);
+    await wall.locator("button").first().click();
+    const viewer = page.locator("#selected-work dialog[open]");
+    await viewer.waitFor();
+    const project = viewer.locator(".studio-text-link");
+    const firstProject = await project.getAttribute("href");
+    await page.keyboard.press("ArrowRight");
+    check(name + " selected photo project link", firstProject.startsWith("/work/") && firstProject !== await project.getAttribute("href"));
+    await page.keyboard.press("Escape");
     await page.locator(".mobile-filter select").selectOption("portraits");
     check(name + " mobile work filter", await page.locator(".selected-grid article").count() === 1);
+    await page.getByRole("link", { name: "Book a call", exact: true }).click();
+    await page.getByRole("heading", { name: "Request a call with Kartik." }).waitFor();
+    check(name + " callback form", page.url().endsWith("/book?call=1#enquiry") &&
+      await page.locator("#enquiry-phone").evaluate(input => input.required));
   }
   await context.close();
 }
