@@ -37,13 +37,13 @@ export function StudioFrames({ children, actions }: { children: ReactNode; actio
     const root = document.documentElement;
     let onscreen = false;
     const update = () => setVisible(onscreen && !document.hidden && !media.matches &&
-      !root.hasAttribute("data-motion-paused") && !document.querySelector("dialog[open]"));
+      !root.hasAttribute("data-motion-paused") && !root.hasAttribute("data-tvk-intro") && !document.querySelector("dialog[open]"));
     const view = new IntersectionObserver(([entry]) => {
       onscreen = entry.isIntersecting;
       update();
     }, { threshold: .3 });
     const observer = new MutationObserver(update);
-    observer.observe(root, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-motion-paused", "data-tvk-intro"] });
     document.querySelectorAll("dialog").forEach(el => observer.observe(el, { attributes: true, attributeFilter: ["open"] }));
     view.observe(stage.current!);
     media.addEventListener("change", update);

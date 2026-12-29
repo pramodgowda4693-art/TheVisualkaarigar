@@ -11,6 +11,7 @@ import { siteConfig } from "@/content/site";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { absoluteUrl, organizationId, websiteId } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/Analytics";
+import { HomePreloader } from "@/components/motion/HomePreloader";
 import { MotionPreference } from "@/components/motion/MotionPause";
 import { FloatingBooking } from "@/components/layout/FloatingBooking";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
         {/* Inline scripts belong in the body so hosting-added whitespace in the head
             cannot change which nodes React associates with them. */}
         <MotionPreference />
+        <HomePreloader />
         <StructuredData nodes={[{
           "@type": "Organization",
           "@id": organizationId,

@@ -1,3 +1,20 @@
+/* Only cover the page while the first homepage visit plays the studio ident. */
+html[data-tvk-intro] { overflow: hidden; }
+#tvk-preloader { display: none; }
+[data-tvk-intro] #tvk-preloader {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: grid; place-items: center;
+  background: var(--background); transition: opacity 340ms ease-in-out;
+}
+#tvk-preloader video {
+  width: min(570px, 96vw, 115vh); width: min(570px, 96vw, 115svh);
+  /* Keep white video pixels on the same paper tone across decoder color ranges. */
+  height: auto; filter: brightness(1.1); mix-blend-mode: darken;
+}
+[data-tvk-intro="loading"] #tvk-preloader video { opacity: 0; }
+[data-tvk-intro]:not([data-tvk-intro="leaving"]) body * { animation-play-state: paused !important; }
+[data-tvk-intro="leaving"] #tvk-preloader { opacity: 0; pointer-events: none; }
+
 /* The hero uses a faint viewfinder grid, fading before the service links. */
 .opening { position: relative; isolation: isolate; }
 .opening::before {
